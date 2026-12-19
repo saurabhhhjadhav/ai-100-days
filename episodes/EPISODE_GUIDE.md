@@ -1,7 +1,8 @@
 # How every episode is written
 
-One concept per video. ~30-40 s after the 1.15x voice speed-up (about 70-90 spoken words, 6-8 lines).
-Never squeeze two concepts or a list of uses into one video: pick the ONE example that makes the idea click.
+One concept per video, explained CLEARLY. Length follows the concept: 40-80 s after the 1.15x voice speed-up
+(about 100-200 spoken words, 8-16 lines). Clarity beats shortness: if a step is needed to understand, keep it;
+if a line is filler, cut it. Never squeeze two concepts or a list of uses into one video: pick the ONE example that makes it click.
 
 ## The 5 beats
 1. **Hook** (first 3 s, line 0): a DIFFERENT kind of opening every day, chosen for the topic, so the feed never feels repetitive.
@@ -17,7 +18,7 @@ Never squeeze two concepts or a list of uses into one video: pick the ONE exampl
    - **What-if:** "Kya ho agar…" (sparingly).
    Never open with "Aaj hum seekhenge…". The opening scene must be about THIS topic (no generic robot wave).
 2. **The twist / real problem** (line 1-2): "Wait… yeh toh already ho raha hai" or the problem this concept solves.
-3. **The idea, simply** (2-3 lines): one analogy from daily Indian life (cricket, reels, chai, exams, traffic, UPI, Swiggy).
+3. **The idea, step by step** (3-8 lines, as many as clarity needs): one analogy from daily Indian life (cricket, reels, chai, exams, traffic, UPI, Swiggy).
    No jargon without explaining it in the same line.
 4. **How it solves the problem in the real world** (1-2 lines): one concrete, true use. Check facts; no hype, no health claims.
 5. **Takeaway + tomorrow** (last 1-2 lines): a one-line rule to remember, then "Kal: <next topic>. Follow karo!".
