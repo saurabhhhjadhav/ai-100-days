@@ -1,0 +1,323 @@
+{
+  "day": 13,
+  "topic": "Loss Function",
+  "badge": "DAY 13 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "AI KO KAISE PATA CHALTA HAI WOH GALAT HAI?",
+    "sub": "DAY 13 / 100"
+  },
+  "lines": [
+    {
+      "text": "AI ne ek ghar ki price boli: 50 lakh. Asli price nikli 80 lakh. Toh AI kitna galat tha?",
+      "tts": "AI ने एक घर की price बोली: 50 लाख। असली price निकली 80 लाख। तो AI कितना गलत था?",
+      "caps": "AI KI *PRICE: 50 LAKH | *ASLI: 80 LAKH | KITNA *GALAT?",
+      "scenes": [
+        {
+          "type": "versus",
+          "big": true,
+          "head": {
+            "text": "GALTI = ?",
+            "at": "kitna"
+          },
+          "left": {
+            "title": "AI KA GUESS",
+            "at": "ai",
+            "color": "#2F7CF6"
+          },
+          "right": {
+            "title": "ASLI PRICE",
+            "at": "asli",
+            "color": "#10A37F"
+          },
+          "rows": [
+            {
+              "l": "₹50 L",
+              "r": "₹80 L",
+              "lat": "50",
+              "rat": "80"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Jo number ye batata hai ki model kitna galat hai, use kehte hain loss. Aur jo formula use nikalta hai, woh loss function.",
+      "tts": "जो number ये बताता है कि model कितना गलत है, उसे कहते हैं loss। और जो formula उसे निकालता है, वो loss function।",
+      "caps": "KITNA *GALAT | KEHTE HAIN *LOSS | *LOSS FUNCTION",
+      "scenes": [
+        {
+          "type": "board",
+          "title": "// loss function",
+          "typeAt": "jo",
+          "code": [
+            "guess = 50 lakh",
+            "asli  = 80 lakh",
+            "galti = asli - guess",
+            "      = 30 lakh  <- LOSS"
+          ],
+          "tag": {
+            "text": "LOSS = kitna galat",
+            "at": "loss",
+            "color": "#E5534B"
+          },
+          "stick": {
+            "pose": "point",
+            "x": 190
+          }
+        }
+      ]
+    },
+    {
+      "text": "Sabse common tareeka: galti ka square. Galti 30, toh loss 900. Galti sirf 3, toh loss 9. Yaani badi galti ki bahut badi saza.",
+      "tts": "सबसे common तरीका: गलती का square। गलती 30, तो loss 900। गलती सिर्फ़ 3, तो loss 9। यानी बड़ी गलती की बहुत बड़ी सज़ा।",
+      "caps": "GALTI KA *SQUARE | GALTI 30 → *900 | GALTI 3 → *9 | BADI *SAZA",
+      "scenes": [
+        {
+          "type": "versus",
+          "head": {
+            "text": "LOSS = GALTI²",
+            "at": "sabse"
+          },
+          "left": {
+            "title": "GALTI",
+            "at": "sabse",
+            "color": "#2F7CF6"
+          },
+          "right": {
+            "title": "LOSS",
+            "at": "square",
+            "color": "#E5534B"
+          },
+          "rows": [
+            {
+              "l": "30",
+              "r": "900",
+              "lat": "30",
+              "rat": "toh"
+            },
+            {
+              "l": "3",
+              "r": "9",
+              "lat": "sirf",
+              "rat": "yaani"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Graph pe dekho: har dot asli price hai, line model ka guess. Ye laal lines hain galtiyan.",
+      "tts": "Graph पे देखो: हर dot असली price है, line model का guess। ये लाल lines हैं गलतियाँ।",
+      "caps": "HAR *DOT ASLI | LINE = *GUESS | LAAL = *GALTIYAN",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "graph",
+          "line": {
+            "at": "line"
+          },
+          "residuals": {
+            "at": "laal"
+          },
+          "mode": "trend",
+          "n": 14,
+          "axes": [
+            "ghar ka size",
+            "price"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isko kehte hain mean squared error. Saare examples ki galtiyon ke square ka average.",
+      "tts": "इसको कहते हैं mean squared error। सारे examples की गलतियों के square का average।",
+      "caps": "*MEAN SQUARED ERROR | GALTIYON KA *AVERAGE",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "isko",
+          "line": {
+            "at": "isko"
+          },
+          "residuals": {
+            "at": "isko"
+          },
+          "loss": {
+            "text": "MSE = average(galti²)",
+            "at": "mean"
+          },
+          "mode": "trend",
+          "n": 14,
+          "axes": [
+            "ghar ka size",
+            "price"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Training ka poora khel bas itna hai: weights aise badlo ki loss kam ho jaaye.",
+      "tts": "Training का पूरा खेल बस इतना है: weights ऐसे बदलो कि loss कम हो जाए।",
+      "caps": "TRAINING KA *KHEL | WEIGHTS *BADLO | LOSS *KAM",
+      "scenes": [
+        {
+          "type": "graph",
+          "label": "Loss",
+          "start": 900,
+          "to": 12,
+          "unit": "",
+          "shape": "drop",
+          "xlabels": [
+            "Shuru",
+            "",
+            "Training ke baad"
+          ],
+          "at": "weights",
+          "dur": 2.4,
+          "stick": {
+            "pose": "think",
+            "end": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Har kaam ka loss alag hota hai. Price jaise number ke liye squared error. Spam ya normal jaise category ke liye cross-entropy.",
+      "tts": "हर काम का loss अलग होता है। Price जैसे number के लिए squared error। Spam या normal जैसी category के लिए cross-entropy।",
+      "caps": "LOSS *ALAG | NUMBER: *SQUARED ERROR | CATEGORY: *CROSS-ENTROPY",
+      "scenes": [
+        {
+          "type": "versus",
+          "left": {
+            "title": "REGRESSION",
+            "at": "har",
+            "color": "#10A37F"
+          },
+          "right": {
+            "title": "CLASSIFICATION",
+            "at": "har",
+            "color": "#8E44AD"
+          },
+          "rows": [
+            {
+              "label": "output",
+              "l": "Price (number)",
+              "r": "Spam? (category)",
+              "lat": "price",
+              "rat": "spam"
+            },
+            {
+              "label": "loss",
+              "l": "Squared error",
+              "r": "Cross-entropy",
+              "lat": "squared",
+              "rat": "cross-entropy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aur ChatGPT jaise models? Unka loss hai: agla word kitna galat guess kiya.",
+      "tts": "और ChatGPT जैसे models? उनका loss है: अगला word कितना गलत guess किया।",
+      "caps": "*CHATGPT JAISE? | AGLA *WORD | KITNA *GALAT",
+      "scenes": [
+        {
+          "type": "board",
+          "title": "// agla word",
+          "typeAt": "aur",
+          "code": [
+            "Input: \"Chai bahut ___\"",
+            "Guess: \"thandi\"  (10%)",
+            "Sahi:  \"garam\"",
+            "Loss bada -> weights badlo"
+          ],
+          "strikeLine": 1,
+          "strikeAt": "galat",
+          "stick": {
+            "pose": "point",
+            "after": "shock",
+            "x": 190
+          }
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: loss ek number hai jo batata hai model kitna galat hai. Training ka matlab: is number ko neeche laana.",
+      "tts": "तो याद रखो: loss एक number है जो बताता है model कितना गलत है। Training का मतलब: इस number को नीचे लाना।",
+      "caps": "LOSS = *GALTI KA NUMBER | NUMBER *NEECHE LAAO",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "neeche"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "neeche"
+              }
+            ],
+            "bubble": {
+              "text": "Loss kam = smart!",
+              "at": "training"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: loss ko neeche kaise laate hain? Andhere mein pahaad se utarne ka tareeka: Gradient Descent. Follow karo!",
+      "tts": "कल: loss को नीचे कैसे लाते हैं? अँधेरे में पहाड़ से उतरने का तरीका: Gradient Descent। Follow करो!",
+      "caps": "*KAL | *PAHAAD SE UTARNA | *GRADIENT DESCENT | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 13,
+          "to": 14,
+          "pill": "GRADIENT DESCENT",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Mean squared error and cross-entropy: standard loss functions (Goodfellow et al., Deep Learning, 2016)",
+    "Language models are trained with next-token cross-entropy loss"
+  ],
+  "post": {
+    "title": "AI ko kaise pata chalta hai woh galat hai? Loss Function | Day 13/100 #shorts",
+    "description": "Day 13/100: Loss Function. Ek number jo batata hai model kitna galat hai: squared error, MSE, cross-entropy, aur ChatGPT ka next-word loss. Kal: Gradient Descent! #AI #LossFunction #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "LossFunction",
+      "MachineLearning",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

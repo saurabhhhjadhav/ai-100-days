@@ -1,0 +1,351 @@
+{
+  "day": 12,
+  "topic": "Parameters & Weights",
+  "badge": "DAY 12 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "175 BILLION KNOBS: PARAMETERS KYA HAIN?",
+    "sub": "DAY 12 / 100"
+  },
+  "lines": [
+    {
+      "text": "175 billion! GPT-3 ke andar itne chhote knobs hain, aur har knob bas ek number hai.",
+      "tts": "175 billion! GPT-3 के अंदर इतने छोटे knobs हैं, और हर knob बस एक number है।",
+      "caps": "*175 BILLION! | CHHOTE *KNOBS | HAR KNOB *NUMBER",
+      "scenes": [
+        {
+          "type": "knobs",
+          "count": {
+            "text": "175,000,000,000",
+            "at": "175"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Inhe kehte hain parameters. Ek parameter yaani model ki ek setting, jo training mein set hoti hai.",
+      "tts": "इन्हें कहते हैं parameters। एक parameter यानी model की एक setting, जो training में set होती है।",
+      "caps": "*PARAMETERS | EK *SETTING | TRAINING MEIN *SET",
+      "scenes": [
+        {
+          "type": "knobs",
+          "count": {
+            "text": "PARAMETERS",
+            "at": "parameters"
+          },
+          "turnAt": "training"
+        }
+      ]
+    },
+    {
+      "text": "Do tarah ke parameters hote hain: weights aur bias. Day 5 yaad hai? Dhoop plus 2, exam minus 6. Wahi weights the.",
+      "tts": "दो तरह के parameters होते हैं: weights और bias। Day 5 याद है? धूप plus 2, exam minus 6। वही weights थे।",
+      "caps": "*WEIGHTS AUR BIAS | DAY 5 *YAAD? | DHOOP *+2 | EXAM *-6",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "do",
+              "wAt": "weights"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "do",
+              "wAt": "weights"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "do",
+              "wAt": "weights"
+            }
+          ],
+          "bias": {
+            "value": 2,
+            "at": "bias"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Weight batata hai kaunsa input kitna zaroori hai. Bias batata hai shuruaat kahan se karni hai.",
+      "tts": "Weight बताता है कौनसा input कितना ज़रूरी है। Bias बताता है शुरुआत कहाँ से करनी है।",
+      "caps": "WEIGHT: *KITNA ZAROORI | BIAS: *SHURUAAT",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "weight",
+              "wAt": "weight"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "weight",
+              "wAt": "weight"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "weight",
+              "wAt": "weight"
+            }
+          ],
+          "bias": {
+            "value": 2,
+            "at": "bias"
+          },
+          "sum": {
+            "at": "bias",
+            "instant": true
+          }
+        }
+      ]
+    },
+    {
+      "text": "Ab ginti karo. Ek chhote network mein 4 inputs, 5 neurons: 20 weights aur 5 bias. Yaani 25 parameters.",
+      "tts": "अब गिनती करो। एक छोटे network में 4 inputs, 5 neurons: 20 weights और 5 bias। यानी 25 parameters।",
+      "caps": "*GINTI KARO | 4 INPUTS, *5 NEURONS | *20 WEIGHTS + 5 | *25 PARAMETERS",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "layers": [
+            4,
+            5
+          ],
+          "weights": {
+            "at": "20"
+          },
+          "formula": {
+            "text": "4×5 + 5 = 25 parameters",
+            "at": "yaani"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Ab yahi ginti lakhon neurons aur saikdon layers pe karo. GPT-2 mein 1.5 billion parameters the. GPT-3 mein 175 billion.",
+      "tts": "अब यही गिनती लाखों neurons और सैकड़ों layers पे करो। GPT-2 में 1.5 billion parameters थे। GPT-3 में 175 billion।",
+      "caps": "LAKHON *NEURONS | GPT-2: *1.5 BILLION | GPT-3: *175 BILLION",
+      "scenes": [
+        {
+          "type": "graph",
+          "label": "Parameters (billion)",
+          "unit": "",
+          "points": [
+            [
+              0,
+              1.5
+            ],
+            [
+              1,
+              175
+            ]
+          ],
+          "to": 175,
+          "xlabels": [
+            "2019",
+            "",
+            "2020"
+          ],
+          "at": "gpt-2",
+          "dur": 2.6,
+          "milestones": [
+            {
+              "x": 0.0,
+              "label": "GPT-2",
+              "sub": "1.5 B"
+            },
+            {
+              "x": 1.0,
+              "label": "GPT-3",
+              "sub": "175 B"
+            }
+          ],
+          "stick": {
+            "pose": "think",
+            "end": "shock"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Zyada parameters matlab model zyada patterns yaad rakh sakta hai. Par saath mein zyada memory, zyada GPU, aur zyada bijli.",
+      "tts": "ज़्यादा parameters मतलब model ज़्यादा patterns याद रख सकता है। पर साथ में ज़्यादा memory, ज़्यादा GPU, और ज़्यादा बिजली।",
+      "caps": "ZYADA *PATTERNS | ZYADA *MEMORY | ZYADA *GPU | ZYADA *BIJLI",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "layers": [
+            6,
+            9,
+            9,
+            9,
+            4
+          ],
+          "weights": {
+            "at": "zyada"
+          },
+          "pulse": [
+            "patterns"
+          ]
+        },
+        {
+          "type": "stick",
+          "bg": "wall",
+          "x": 200,
+          "y": 1040,
+          "s": 0.95,
+          "look": 1,
+          "prop": "gpu_hot",
+          "poses": [
+            {
+              "pose": "shock"
+            },
+            {
+              "pose": "fan",
+              "at": "bijli"
+            }
+          ],
+          "from": "par"
+        }
+      ]
+    },
+    {
+      "text": "Lekin sirf size se kuch nahi hota. DeepMind ka 70 billion wala Chinchilla, 280 billion wale Gopher se behtar nikla, kyunki usne zyada data padha.",
+      "tts": "लेकिन सिर्फ़ size से कुछ नहीं होता। DeepMind का 70 billion वाला Chinchilla, 280 billion वाले Gopher से बेहतर निकला, क्योंकि उसने ज़्यादा data पढ़ा।",
+      "caps": "SIRF *SIZE NAHI | *CHINCHILLA: 70B | *GOPHER: 280B | ZYADA *DATA",
+      "scenes": [
+        {
+          "type": "versus",
+          "head": {
+            "text": "SIZE HI SAB KUCH NAHI",
+            "at": "lekin"
+          },
+          "left": {
+            "title": "CHINCHILLA",
+            "at": "chinchilla",
+            "color": "#10A37F"
+          },
+          "right": {
+            "title": "GOPHER",
+            "at": "gopher",
+            "color": "#8E44AD"
+          },
+          "rows": [
+            {
+              "label": "parameters",
+              "l": "70 B",
+              "r": "280 B",
+              "lat": "70",
+              "rat": "280"
+            },
+            {
+              "label": "data padha",
+              "l": "1.4 T tokens",
+              "r": "300 B tokens",
+              "lat": "kyunki",
+              "rat": "data"
+            },
+            {
+              "label": "result",
+              "l": "BEHTAR",
+              "r": "Peeche",
+              "lat": "behtar",
+              "rat": "behtar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: parameters model ke seekhe hue numbers hain. Weights aur bias. Inki ginti batati hai model kitna bada hai.",
+      "tts": "तो याद रखो: parameters model के सीखे हुए numbers हैं। Weights और bias। इनकी गिनती बताती है model कितना बड़ा है।",
+      "caps": "SEEKHE HUE *NUMBERS | WEIGHTS AUR *BIAS | KITNA *BADA",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "bada"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "bada"
+              }
+            ],
+            "bubble": {
+              "text": "Parameters = numbers!",
+              "at": "numbers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: model ko kaise pata chalta hai ki woh kitna galat hai? Loss function. Follow karo!",
+      "tts": "कल: model को कैसे पता चलता है कि वो कितना गलत है? Loss function। Follow करो!",
+      "caps": "*KAL | KITNA *GALAT? | *LOSS FUNCTION | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 12,
+          "to": 13,
+          "pill": "LOSS FUNCTION",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "GPT-2 1.5B (Radford et al., 2019); GPT-3 175B (Brown et al., 2020)",
+    "Chinchilla 70B / 1.4T tokens beat Gopher 280B / 300B tokens: Hoffmann et al., 2022 (DeepMind)"
+  ],
+  "post": {
+    "title": "175 billion knobs! Parameters & Weights kya hain? | Day 12/100 #shorts",
+    "description": "Day 12/100: Parameters & Weights. Model ke seekhe hue numbers: weights + bias. 25 parameters se 175 billion tak, aur kyun size hi sab kuch nahi (Chinchilla vs Gopher). Kal: Loss Function! #AI #Parameters #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "Parameters",
+      "Weights",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

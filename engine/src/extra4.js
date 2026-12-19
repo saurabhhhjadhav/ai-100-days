@@ -236,10 +236,10 @@ export const EXTRA4 = {
           else { ctx.moveTo(X(0.05), Y(0.98)); ctx.lineTo(X(0.98), Y(0.05)); }
           ctx.stroke(); ctx.setLineDash([]); ctx.restore(); }
         // residuals
-        if (ra != null && lt > ra) pts.forEach((q, i) => { const s0 = clamp((lt - ra - i * 0.03) / 0.25); if (s0 <= 0) return; const v = curve(q.x); line([[X(q.x), Y(q.y)], [X(q.x), lerp(Y(q.y), Y(v), s0)]], '#E5534B', 4); });
+        if (ra != null && lt > ra) pts.forEach((q, i) => { const s0 = clamp((lt - ra - i * 0.03) / 0.25); if (s0 <= 0) return; const v = curve(q.x); line([[X(q.x), Y(q.y)], [X(q.x), lerp(Y(q.y), Y(v), s0)]], '#E5534B', 9); });
         // points
         pts.forEach((q, i) => { const a = sa + i * 0.03; if (lt < a) return; const s0 = eob(seg(lt, a, a + 0.25));
-          let col = '#8A8F99', x = q.x, y = q.y;
+          let col = p.mode === 'trend' ? '#2F7CF6' : '#8A8F99', x = q.x, y = q.y;
           if (la != null && lt > la) col = COLS[q.c]; if (ga != null && lt > ga) col = COLS[q.c];
           if (ga != null && lt < ga) { x = lerp(q.x, 0.5 + (R(i + 7) - 0.5) * 0.9, 0); }
           circle(X(x), Y(y), 17 * s0, col); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(X(x), Y(y), 17 * s0, 0, 7); ctx.stroke();
@@ -312,6 +312,53 @@ export const EXTRA4 = {
         circle(X(x), Y(f(x)) - 30 - hop, 30, '#F5A623'); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(X(x), Y(f(x)) - 30 - hop, 30, 0, 7); ctx.stroke();
         if (la != null && lt > la) K.pill(p.label || (lr === 'big' ? 'BADE KADAM: kood raha hai!' : lr === 'small' ? 'CHHOTE KADAM: bahut slow' : 'SAHI KADAM'), 540, 330, 32, lr === 'good' ? '#10A37F' : '#E5534B', '#FFFFFF', pop(lt, la));
         txt('step ' + (i + 1), 930, 330, 30, INK, 900, 'right');
+      } };
+  },
+
+  /** input → MODEL box → output. {inputs:[{text,at}], box:{text,sub,at}, output:{text,at}} */
+  pipe(p, { at }) {
+    const ins = (p.inputs || []).map((q, i) => ({ ...q, a: A(at, q.at, 0.2 + i * 0.3) }));
+    const ba = p.box ? A(at, p.box.at, 0.1) : 0.1, oa = p.output ? A(at, p.output.at, 1.5) : null;
+    const cues = [[ba, 'ui:open']]; ins.forEach((q) => cues.push([q.a, 'ui:paste'])); if (oa != null) cues.push([oa - 0.5, 'ui:processing', { dur: 0.5 }], [oa, 'ui:complete']);
+    return { cam: [540, 720], zoom: 0.03, note: 'model as a function', cues,
+      draw(lt, d, t) {
+        paper('#F3F6FB', '#DCE3EE');
+        const n = Math.max(1, ins.length), BX = n > 1 ? 770 : 540, BY = n > 1 ? 600 : 690;
+        const iy = (i) => (n > 1 ? 380 + i * 170 : 400), ix = n > 1 ? 250 : 540;
+        ins.forEach((q, i) => { const k = pop(lt, q.a); if (k <= 0) return; const y = iy(i);
+          ctx.save(); ctx.translate(ix, y); ctx.scale(k, k); const w = n > 1 ? 420 : 520; card(-w / 2, -60, w, 120, '#FFFFFF', BLUE, 7, 24);
+          let fs = 46; ctx.font = `800 ${fs}px Inter`; while (ctx.measureText(q.text).width > w - 40 && fs > 24) { fs -= 2; ctx.font = `800 ${fs}px Inter`; } txt(q.text, 0, 2, fs, INK, 800); ctx.restore();
+          const x1 = n > 1 ? ix + 215 : 540, y1 = n > 1 ? y : y + 64, x2 = n > 1 ? BX - 250 : 540, y2 = n > 1 ? lerp(y, BY, 0.6) : BY - 150;
+          ctx.globalAlpha = clamp(k); arrow(x1, y1, x2, y2, BLUE, 6); ctx.globalAlpha = 1;
+          const fl = ((lt - q.a) % 1) / 1; if (oa == null || lt < oa) circle(lerp(x1, x2, fl), lerp(y1, y2, fl), 11, BLUE); });
+        const bk = pop(lt, ba, 0.35); if (bk > 0) { ctx.save(); ctx.translate(BX, BY); ctx.scale(bk, bk);
+          const busy = oa != null && lt > oa - 0.6 && lt < oa ? 1 : 0, sh = busy ? Math.sin(lt * 60) * 5 : 0; ctx.translate(sh, 0);
+          const bw = n > 1 ? 470 : 620, bh = 300;
+          rr(-bw / 2 + 12, -bh / 2 + 14, bw, bh, 40); ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fill(); rr(-bw / 2, -bh / 2, bw, bh, 40); ctx.fillStyle = GREEN; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
+          for (let g = 0; g < 2; g++) { ctx.save(); ctx.translate((g ? 1 : -1) * (bw / 2 - 80), -bh / 2 + 70); ctx.rotate(lt * (g ? -2 : 2)); for (let k2 = 0; k2 < 8; k2++) { ctx.rotate(Math.PI / 4); rr(-9, -50, 18, 22, 4); ctx.fillStyle = '#0B6E55'; ctx.fill(); } circle(0, 0, 36, '#0B6E55'); circle(0, 0, 13, GREEN); ctx.restore(); }
+          const T = (p.box && p.box.text) || 'MODEL'; let fs = 84; ctx.font = `900 ${fs}px Inter`; while (ctx.measureText(T).width > bw - 60) { fs -= 4; ctx.font = `900 ${fs}px Inter`; }
+          txt(T, 0, 20, fs, '#FFFFFF', 900); if (p.box && p.box.sub) txt(p.box.sub, 0, 100, 32, '#D9F5EA', 800); ctx.restore(); }
+        if (oa != null && lt > oa) { const k = pop(lt, oa, 0.35), oy = n > 1 ? 1000 : 1035; arrow(BX, BY + 158, BX, oy - 72, INK, 9);
+          ctx.save(); ctx.translate(BX, oy); ctx.scale(k, k); card(-230, -62, 460, 124, YEL, INK, 8, 28); txt(p.output.text, 0, 3, 60, INK, 900); ctx.restore(); }
+      } };
+  },
+
+  /** a wall of knobs (parameters) that turn during training. {count:{text,at}, turnAt, settleAt} */
+  knobs(p, { at }) {
+    const ca = p.count ? A(at, p.count.at, 0.2) : null, ta = A(at, p.turnAt, null), sa2 = 0.1;
+    const cues = [[sa2, 'ui:drop']]; if (ca != null) cues.push([ca, 'ui:badge']); if (ta != null) cues.push([ta, 'ui:processing', { dur: 1.6 }], [ta + 1.8, 'ui:complete']);
+    const R = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    return { cam: [540, 720], zoom: 0.03, note: 'parameters as knobs', cues,
+      draw(lt, d, t) {
+        paper('#F7F4EC');
+        const cols = 6, rows = 6, cs = 128, gx = 540 - cols * cs / 2 + cs / 2, gy = 420;
+        for (let i = 0; i < cols * rows; i++) { const c = i % cols, r = Math.floor(i / cols), x = gx + c * cs, y = gy + r * cs, a = sa2 + i * 0.012; if (lt < a) continue; const k = eob(seg(lt, a, a + 0.25));
+          let ang = (R(i) - 0.5) * 4; if (ta != null && lt > ta) { const u = clamp((lt - ta) / 1.8); ang = lerp(ang + Math.sin(lt * 9 + i) * 1.2 * (1 - u), (R(i + 40) - 0.5) * 2.6, eo(u)); }
+          ctx.save(); ctx.translate(x, y); ctx.scale(k, k); circle(0, 4, 50, 'rgba(0,0,0,0.15)'); circle(0, 0, 50, '#FFFFFF'); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.stroke();
+          for (let m = -3; m <= 3; m++) { const aa = -Math.PI / 2 + m * 0.4; line([[Math.cos(aa) * 40, Math.sin(aa) * 40], [Math.cos(aa) * 48, Math.sin(aa) * 48]], '#B8B0A0', 3); }
+          ctx.rotate(ang * 0.6); line([[0, 0], [0, -36]], ang > 0 ? BLUE : RED, 8); circle(0, 0, 9, INK); ctx.restore(); }
+        if (ca != null) { const k = pop(lt, ca); if (k > 0) { ctx.save(); ctx.translate(540, 300); ctx.scale(k, k); K.pill(p.count.text, 0, 0, 46, INK, YEL, 1); ctx.restore(); } }
+        if (ta != null && lt > ta) K.pill(lt < ta + 1.8 ? 'TRAINING: knobs ghoom rahe hain…' : 'SET HO GAYE!', 540, 1110, 30, lt < ta + 1.8 ? '#F5A623' : GREEN, lt < ta + 1.8 ? INK : '#FFFFFF', 1);
       } };
   },
 };

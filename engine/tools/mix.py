@@ -176,7 +176,7 @@ SCENE_SFX = {
  ('hierarchy', 'pop'): 'progress-step', ('phones', 'pop'): 'unlock',
  ('netdiagram', 'pop'): 'select', ('netdiagram', 'slide'): 'streaming', ('netdiagram', 'sparkle'): 'connect',
  ('neurons', 'sparkle'): 'streaming', ('neuron', 'pop'): 'select', ('versus', 'pop'): 'snap',
- ('table', 'pop'): 'paste', ('gallery', 'pop'): 'snap', ('gallery', 'slide'): 'drop', ('gallery', 'sparkle'): 'badge',
+ ('table', 'pop'): 'paste', ('route', 'pop'): 'notification', ('gallery', 'pop'): 'snap', ('gallery', 'slide'): 'drop', ('gallery', 'sparkle'): 'badge',
 }
 UI_LEVEL = {'typing': -19, 'processing': -20, 'streaming': -20, 'reaction': -16, 'paste': -17, 'snap': -16, 'select': -16, 'drop': -16}
 _cache = {}

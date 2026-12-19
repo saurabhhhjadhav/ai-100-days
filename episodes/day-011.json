@@ -1,0 +1,288 @@
+{
+  "day": 11,
+  "topic": "What is a Model?",
+  "badge": "DAY 11 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "AI MODEL ASAL MEIN HOTA KYA HAI?",
+    "sub": "DAY 11 / 100"
+  },
+  "lines": [
+    {
+      "text": "Google Maps ne tumhe bataya: 23 minute lagenge. Par ye number aaya kahan se?",
+      "tts": "Google Maps ने तुम्हें बताया: 23 minute लगेंगे। पर ये number आया कहाँ से?",
+      "caps": "GOOGLE *MAPS | *23 MINUTE | AAYA *KAHAN SE?",
+      "scenes": [
+        {
+          "type": "route",
+          "stops": [
+            {
+              "label": "Ghar",
+              "at": "google"
+            },
+            {
+              "label": "Office",
+              "at": "kahan",
+              "color": "#E5534B"
+            }
+          ],
+          "eta": {
+            "from": 23,
+            "to": 23,
+            "unit": "min",
+            "dp": 0,
+            "label": "ETA"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Ek model se. Aur model kuch aur nahi, bas ek function hai: input do, output lo.",
+      "tts": "एक model से। और model कुछ और नहीं, बस एक function है: input दो, output लो।",
+      "caps": "EK *MODEL | BAS EK *FUNCTION | *INPUT DO | *OUTPUT LO",
+      "scenes": [
+        {
+          "type": "pipe",
+          "box": {
+            "text": "MODEL",
+            "sub": "f(input) = output",
+            "at": "ek"
+          },
+          "inputs": [
+            {
+              "text": "INPUT",
+              "at": "input"
+            }
+          ],
+          "output": {
+            "text": "OUTPUT",
+            "at": "output"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Maps ke case mein input hai: kaunsa raasta, kitna traffic, kaunsa time. Output: 23 minute.",
+      "tts": "Maps के case में input है: कौनसा रास्ता, कितना traffic, कौनसा time। Output: 23 minute।",
+      "caps": "INPUT: *RAASTA | *TRAFFIC | *TIME | OUTPUT: *23 MIN",
+      "scenes": [
+        {
+          "type": "pipe",
+          "box": {
+            "text": "MAPS MODEL",
+            "at": "maps"
+          },
+          "inputs": [
+            {
+              "text": "Raasta: MG Road",
+              "at": "raasta"
+            },
+            {
+              "text": "Traffic: bhaari",
+              "at": "traffic"
+            },
+            {
+              "text": "Time: shaam 6 baje",
+              "at": "time"
+            }
+          ],
+          "output": {
+            "text": "23 min",
+            "at": "output"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Andar kya hai? Woh numbers, jo training mein seekhe gaye. Yaani weights. Model ki file mein bas yahi numbers save hote hain.",
+      "tts": "अंदर क्या है? वो numbers, जो training में सीखे गए। यानी weights। Model की file में बस यही numbers save होते हैं।",
+      "caps": "ANDAR *KYA HAI? | *NUMBERS | YAANI *WEIGHTS | FILE MEIN *SAVE",
+      "scenes": [
+        {
+          "type": "board",
+          "title": "// model.bin ke andar",
+          "typeAt": "numbers",
+          "code": [
+            "0.82  -1.37   0.05   2.41",
+            "-0.66   0.19   1.08  -0.92",
+            "0.33  -2.10   0.71   0.48",
+            "... aur crore-on numbers"
+          ],
+          "stick": {
+            "pose": "point",
+            "x": 190
+          }
+        }
+      ]
+    },
+    {
+      "text": "Isiliye kehte hain: model yaani architecture plus weights. Dhaancha, aur usme bhare hue numbers.",
+      "tts": "इसीलिए कहते हैं: model यानी architecture plus weights। ढाँचा, और उसमें भरे हुए numbers।",
+      "caps": "*ARCHITECTURE | PLUS *WEIGHTS | *DHAANCHA + NUMBERS",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "labels": [
+            {
+              "text": "INPUT",
+              "at": "architecture"
+            },
+            {
+              "text": "HIDDEN",
+              "at": "architecture"
+            },
+            {
+              "text": "OUTPUT",
+              "at": "architecture"
+            }
+          ],
+          "weights": {
+            "at": "weights"
+          },
+          "formula": {
+            "text": "MODEL = ARCHITECTURE + WEIGHTS",
+            "at": "dhaancha"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Ek model ek hi kaam seekhta hai. Spam pakadne wala model traffic nahi bata sakta.",
+      "tts": "एक model एक ही काम सीखता है। Spam पकड़ने वाला model traffic नहीं बता सकता।",
+      "caps": "EK HI *KAAM | SPAM *MODEL | TRAFFIC *NAHI",
+      "scenes": [
+        {
+          "type": "versus",
+          "left": {
+            "title": "SPAM MODEL",
+            "at": "ek",
+            "color": "#E5534B"
+          },
+          "right": {
+            "title": "MAPS MODEL",
+            "at": "ek",
+            "color": "#2F7CF6"
+          },
+          "rows": [
+            {
+              "label": "input",
+              "l": "Email",
+              "r": "Raasta + traffic",
+              "lat": "spam",
+              "rat": "traffic"
+            },
+            {
+              "label": "output",
+              "l": "Spam / Normal",
+              "r": "23 min",
+              "lat": "pakadne",
+              "rat": "bata"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Size mein bhi bada farak hai. Phone ka model kuch MB ka hota hai, par GPT-3 ke 175 billion weights ki file lagbhag 350 GB ki hai.",
+      "tts": "Size में भी बड़ा फ़र्क है। Phone का model कुछ MB का होता है, पर GPT-3 के 175 billion weights की file लगभग 350 GB की है।",
+      "caps": "BADA *FARAK | PHONE: *KUCH MB | GPT-3: *350 GB",
+      "scenes": [
+        {
+          "type": "stack",
+          "title": "Model ki file",
+          "unitPerDrive": 25,
+          "items": [
+            {
+              "label": "Phone · ~10 MB",
+              "value": 1,
+              "at": "phone",
+              "color": "#10A37F"
+            },
+            {
+              "label": "GPT-3 · ~350 GB",
+              "value": 350,
+              "at": "gpt-3",
+              "color": "#F2A65A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Toh agli baar koi bole 'AI model', samajh jaana: ek function, jiske andar seekhe hue numbers hain.",
+      "tts": "तो अगली बार कोई बोले 'AI model', समझ जाना: एक function, जिसके अंदर सीखे हुए numbers हैं।",
+      "caps": "AGLI *BAAR | EK *FUNCTION | SEEKHE HUE *NUMBERS",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "numbers"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "numbers"
+              }
+            ],
+            "bubble": {
+              "text": "Function + Numbers!",
+              "at": "function"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: in numbers ko kehte hain parameters. Inki ginti se pata chalta hai model kitna bada hai. Follow karo!",
+      "tts": "कल: इन numbers को कहते हैं parameters। इनकी गिनती से पता चलता है model कितना बड़ा है। Follow करो!",
+      "caps": "*KAL | *PARAMETERS | KITNA *BADA | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 11,
+          "to": 12,
+          "pill": "PARAMETERS & WEIGHTS",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "GPT-3: 175B parameters, Brown et al., 2020 (≈350 GB at 16-bit)",
+    "Google Maps ETA uses machine learning (Google/DeepMind blog, 2020)"
+  ],
+  "post": {
+    "title": "AI Model asal mein hota kya hai? 🤖 | Day 11/100 AI Concepts #shorts",
+    "description": "Day 11/100: What is a Model? Ek function: input do, output lo. Andar sirf seekhe hue numbers (weights). Google Maps ETA se GPT-3 ki 350 GB file tak. Kal: Parameters! #AI #MachineLearning #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "AIModel",
+      "MachineLearning",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}
