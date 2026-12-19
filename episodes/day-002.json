@@ -67,9 +67,9 @@
       ]
     },
     {
-      "text": "Machine Learning bilkul yahi hai. Computer bhi galti karke seekhta hai.",
-      "tts": "Machine Learning बिल्कुल यही है। Computer भी गलती करके सीखता है।",
-      "caps": "MACHINE *LEARNING | BILKUL *YAHI | GALTI KARKE *SEEKHTA",
+      "text": "Machine Learning bilkul yahi hai. Computer ko rules nahi, examples diye jaate hain.",
+      "tts": "Machine Learning बिल्कुल यही है। Computer को rules नहीं, examples दिए जाते हैं।",
+      "caps": "MACHINE *LEARNING | RULES *NAHI | *EXAMPLES",
       "scenes": [
         {
           "type": "stick",
@@ -79,7 +79,7 @@
             },
             {
               "pose": "point",
-              "at": "computer"
+              "at": "examples"
             }
           ],
           "sign": {
@@ -92,92 +92,171 @@
             "enter": "right",
             "poses": [
               {
-                "pose": "shock"
+                "pose": "stand"
               },
               {
                 "pose": "cheer",
-                "at": "seekhta"
+                "at": "examples"
               }
-            ],
-            "bubble": {
-              "text": "Galti se seekhunga!",
-              "at": "galti"
-            }
+            ]
           }
         }
       ]
     },
     {
-      "text": "Maan lo hume ek model banana hai jo bataye ki email spam hai ya nahi.",
-      "tts": "मान लो हमें एक model बनाना है जो बताए कि email spam है या नहीं।",
-      "caps": "MAAN *LO | EK *MODEL | EMAIL *SPAM | YA *NAHI?",
+      "text": "Purani programming mein hum rule likhte the: agar email mein lottery likha hai, toh spam.",
+      "tts": "पुरानी programming में हम rule लिखते थे: अगर email में lottery लिखा है, तो spam।",
+      "caps": "PURANI *PROGRAMMING | HUM *RULE LIKHTE | LOTTERY = *SPAM",
       "scenes": [
         {
-          "type": "stick",
-          "bg": "wall",
-          "x": 540,
-          "y": 1060,
-          "s": 0.95,
-          "prop": "emails",
-          "poses": [
-            {
-              "pose": "think"
-            },
-            {
-              "pose": "point",
-              "at": "spam"
-            }
-          ]
+          "type": "board",
+          "title": "// purana tareeka",
+          "typeAt": "rule",
+          "code": [
+            "def check(email):",
+            "  if \"lottery\" in email:",
+            "    return \"SPAM\"",
+            "  return \"NORMAL\""
+          ],
+          "stick": {
+            "pose": "point",
+            "x": 190
+          }
         }
       ]
     },
     {
-      "text": "Hum use hazaaron purane emails dikhate hain, jinpe pehle se likha hai spam ya normal.",
-      "tts": "हम उसे हज़ारों पुराने emails दिखाते हैं जिन पर पहले से लिखा है spam या normal।",
-      "caps": "*HAZAARON EMAILS | PEHLE SE *LIKHA | SPAM YA *NORMAL",
+      "text": "Par spammer ne spelling badal di, L zero T T E R Y. Aur rule fail.",
+      "tts": "पर spammer ने spelling बदल दी, L zero T T E R Y. और rule fail।",
+      "caps": "SPELLING *BADAL DI | *L0TTERY | RULE *FAIL",
+      "scenes": [
+        {
+          "type": "board",
+          "title": "// purana tareeka",
+          "code": [
+            "def check(email):",
+            "  if \"lottery\" in email:",
+            "    return \"SPAM\"",
+            "  return \"NORMAL\""
+          ],
+          "typeAt": "par",
+          "strikeLine": 1,
+          "strikeAt": "fail",
+          "tag": {
+            "text": "\"L0TTERY\" → NORMAL ?!",
+            "at": "spelling",
+            "color": "#E5534B"
+          },
+          "stick": {
+            "pose": "point",
+            "after": "shock",
+            "x": 190
+          },
+          "instant": true
+        }
+      ]
+    },
+    {
+      "text": "Machine Learning mein hum model ko hazaaron emails dikhate hain, jinpe pehle se label laga hai: spam ya normal.",
+      "tts": "Machine Learning में हम model को हज़ारों emails दिखाते हैं, जिन पर पहले से label लगा है: spam या normal।",
+      "caps": "*HAZAARON EMAILS | PEHLE SE *LABEL | SPAM YA *NORMAL",
       "scenes": [
         {
           "type": "stick",
           "bg": "wall",
           "x": 870,
           "y": 1080,
-          "s": 0.9,
+          "s": 0.8,
           "prop": "emails",
           "many": true,
           "head": "chatbot",
+          "label": "MODEL",
           "poses": [
             {
               "pose": "stand"
             },
             {
               "pose": "explain",
-              "at": "likha"
+              "at": "label"
             }
-          ],
-          "label": "MODEL"
+          ]
         }
       ]
     },
     {
-      "text": "Model har email pe guess karta hai. Galat hua toh apne andar ki settings thodi badalta hai.",
-      "tts": "Model हर email पे guess करता है। गलत हुआ तो अपने अंदर की settings थोड़ी बदलता है।",
-      "caps": "MODEL *GUESS KARTA | *GALAT HUA? | SETTINGS *BADALTA",
+      "text": "Aur model khud dhoondhta hai ki spam ki pehchaan kya hai. Words, sender, links, bhejne ka time.",
+      "tts": "और model खुद ढूँढता है कि spam की पहचान क्या है। Words, sender, links, भेजने का time।",
+      "caps": "MODEL *KHUD | SPAM KI *PEHCHAAN | WORDS *SENDER LINKS",
       "scenes": [
         {
-          "type": "breakdown",
-          "preset": "model",
-          "at": "model",
-          "focus": {
-            "layer": 2,
-            "at": "settings"
+          "type": "emailx",
+          "parts": [
+            {
+              "name": "Sender",
+              "value": "prize@l0ttery-win.xyz",
+              "score": 0.9,
+              "at": "words"
+            },
+            {
+              "name": "Subject (words)",
+              "value": "Aapne ₹10 lakh jeete!!!",
+              "score": 0.85,
+              "at": "sender"
+            },
+            {
+              "name": "Links",
+              "value": "bit.ly/claim-now",
+              "score": 0.7,
+              "at": "links"
+            },
+            {
+              "name": "Bheja gaya",
+              "value": "3:12 AM",
+              "score": 0.4,
+              "at": "time"
+            }
+          ],
+          "verdict": {
+            "text": "SPAM 97%",
+            "at": "time"
           }
         }
       ]
     },
     {
-      "text": "Aise lakhon baar. Guess, galti, sudhaar.",
-      "tts": "ऐसे लाखों बार। Guess, गलती, सुधार।",
-      "caps": "*LAKHON BAAR | GUESS GALTI *SUDHAAR",
+      "text": "Har email pe woh guess karta hai. Galat hua, toh andar ke weights thode adjust karta hai.",
+      "tts": "हर email पे वो guess करता है। गलत हुआ, तो अंदर के weights थोड़े adjust करता है।",
+      "caps": "*GUESS KARTA | *GALAT HUA? | WEIGHTS *ADJUST",
+      "scenes": [
+        {
+          "type": "breakdown",
+          "preset": "model",
+          "at": "har",
+          "focus": {
+            "layer": 2,
+            "at": "weights"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Aur ye loop lakhon baar chalta hai. Har round, thoda better.",
+      "tts": "और ये loop लाखों बार चलता है। हर round, थोड़ा better।",
+      "caps": "YE *LOOP | *LAKHON BAAR | HAR ROUND *BETTER",
+      "scenes": [
+        {
+          "type": "loop",
+          "rounds": 100000,
+          "errFrom": 60,
+          "errTo": 3,
+          "dur": 3.4
+        }
+      ]
+    },
+    {
+      "text": "Galtiyan girti jaati hain. Isi process ko kehte hain training.",
+      "tts": "गलतियाँ गिरती जाती हैं। इसी process को कहते हैं training।",
+      "caps": "GALTIYAN *GIRTI | ISI KO *TRAINING",
       "scenes": [
         {
           "type": "graph",
@@ -191,8 +270,8 @@
             "",
             "Baad"
           ],
-          "at": "aise",
-          "dur": 2.8,
+          "at": "galtiyan",
+          "dur": 2.6,
           "stick": {
             "pose": "think",
             "end": "cheer"
@@ -201,9 +280,50 @@
       ]
     },
     {
-      "text": "Isi ko kehte hain training. Aur isi tarah Gmail ka spam filter bhi seekhta hai.",
-      "tts": "इसी को कहते हैं training। और इसी तरह Gmail का spam filter भी सीखता है।",
-      "caps": "ISI KO *TRAINING | GMAIL KA *SPAM FILTER | BHI *SEEKHTA",
+      "text": "Aur yahi trained model aaj tumhare inbox se pehle har email ko check karta hai.",
+      "tts": "और यही trained model आज तुम्हारे inbox से पहले हर email को check करता है।",
+      "caps": "TRAINED *MODEL | INBOX SE *PEHLE | HAR EMAIL *CHECK",
+      "scenes": [
+        {
+          "type": "filter",
+          "n": 7
+        }
+      ]
+    },
+    {
+      "text": "Aur data jitna zyada, model utna smart. GPT-2 ne lagbhag 40 GB text padha tha, aur GPT-3 ne lagbhag 570 GB.",
+      "tts": "और data जितना ज़्यादा, model उतना smart। GPT-2 ने लगभग 40 GB text पढ़ा था, और GPT-3 ने लगभग 570 GB।",
+      "caps": "DATA *ZYADA | MODEL *SMART | GPT-2: *40 GB | GPT-3: *570 GB",
+      "scenes": [
+        {
+          "type": "stack",
+          "title": "Kitna text padha?",
+          "unitPerDrive": 40,
+          "items": [
+            {
+              "label": "GPT-2 · 40 GB",
+              "value": 40,
+              "at": "gpt-2",
+              "color": "#5BC0EB"
+            },
+            {
+              "label": "GPT-3 · 570 GB",
+              "value": 570,
+              "at": "gpt-3",
+              "color": "#F2A65A"
+            }
+          ],
+          "tag": {
+            "text": "14× zyada data",
+            "at": "570"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: rules hum nahi likhte. Machine data se khud seekhti hai.",
+      "tts": "तो याद रखो: rules हम नहीं लिखते। Machine data से खुद सीखती है।",
+      "caps": "YAAD *RAKHO | RULES HUM *NAHI | DATA SE *KHUD",
       "scenes": [
         {
           "type": "stick",
@@ -214,49 +334,26 @@
             },
             {
               "pose": "cheer",
-              "at": "gmail"
-            }
-          ],
-          "sign": {
-            "text": "TRAINING ✓",
-            "at": "training"
-          },
-          "stick2": {
-            "head": "chatbot",
-            "label": "SPAM FILTER",
-            "poses": [
-              {
-                "pose": "stand"
-              },
-              {
-                "pose": "cheer",
-                "at": "seekhta"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "text": "Yaad rakho: rules hum nahi likhte. Machine data se khud seekhti hai.",
-      "tts": "याद रखो: rules हम नहीं लिखते। Machine data से खुद सीखती है।",
-      "caps": "YAAD *RAKHO | RULES HUM *NAHI | DATA SE *KHUD",
-      "scenes": [
-        {
-          "type": "stick",
-          "poses": [
-            {
-              "pose": "explain"
-            },
-            {
-              "pose": "point",
-              "at": "machine"
+              "at": "khud"
             }
           ],
           "mouth": "talk",
           "bubble": {
             "text": "Rules nahi, DATA!",
             "at": "data"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "khud"
+              }
+            ]
           }
         }
       ]
@@ -296,5 +393,9 @@
       "shorts"
     ]
   },
-  "welcomeAfter": 1
+  "welcomeAfter": 1,
+  "sources": [
+    "GPT-2 training data (WebText, ~40 GB): Radford et al. 2019, 'Language Models are Unsupervised Multitask Learners'",
+    "GPT-3 training data (filtered Common Crawl ~570 GB): Brown et al. 2020, 'Language Models are Few-Shot Learners'"
+  ]
 }

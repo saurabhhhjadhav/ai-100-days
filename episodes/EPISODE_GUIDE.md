@@ -37,3 +37,13 @@ signs, props: cycle, emails, gpu_hot), `breakdown` (dark exploded view: presets 
 being talked about), `graph` (number counts up/down with labelled milestones; `start`, `to`, `unit`, `shape: drop`).
 Welcome, end card, follow and thumbnail are stickman versions automatically.
 RULE: every line's picture shows exactly what that line says. Add a new prop when a topic needs one.
+
+## On-topic visuals (from Day 2 premium)
+Show the ACTUAL thing being talked about, not a metaphor. Available scenes:
+- `board` whiteboard code typing (old rule-based code, `strikeLine`), `emailx` email anatomy + spam verdict, `filter` emails → SPAM/INBOX,
+  `loop` Guess → Check → Adjust with error bar, `stack` data size as stacked drives, `hierarchy` pixels → edges → shapes → face,
+  `phones` real phone screens (face unlock, photos, voice), `netdiagram` live neural net (labels, cat → pixels, weights blue/red,
+  formula, output bars, training accuracy), `neurons` firing brain neurons with a counter.
+- `tree` / `steps` / `space` / `route` ONLY when the line literally is about choices / growth / space / a route on a map.
+- Never use 3D film styles; never mix in other plugin looks. Facts with sources in `sources`.
+- Every episode: unique first two words vs the last 6 episodes (pipeline checks), 40-80 s, one concept, endcard teases tomorrow.

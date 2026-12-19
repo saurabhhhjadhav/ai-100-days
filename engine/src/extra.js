@@ -18,6 +18,7 @@ const POSES = {
   shrug: { L: [[-62, -30], [-90, -60]], R: [[62, -30], [90, -60]], legs: [[-38, 155], [38, 155]] },
   explain: { L: [[-55, -20], [-100, -10]], R: [[55, -20], [100, -10]], legs: [[-38, 155], [38, 155]] },
   fan: { L: [[-42, -5], [-52, 45]], R: [[60, -60], [120, -110]], legs: [[-38, 155], [38, 155]] },
+  hold: { L: [[-42, -5], [-52, 45]], R: [[60, -30], [112, -95]], legs: [[-38, 155], [38, 155]] },
   type: { L: [[-30, 0], [30, 12]], R: [[40, -5], [80, 12]], legs: [[-60, 150], [40, 150]] },
 };
 const mixPose = (a, b, k) => { const m = (p, q) => [lerp(p[0], q[0], k), lerp(p[1], q[1], k)];
@@ -32,7 +33,9 @@ export function stickman(x, y, s, o = {}) {
   ctx.scale(s * (1 + squash * 0.12), s * (1 - squash * 0.12));
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const breathe = Math.sin(lt * 2.4) * 3, bob = walk ? Math.abs(Math.sin(lt * 12)) * -10 : breathe;
-  const limb = (pts) => line(pts, INK, 15);
+  const bs = Math.floor(t * 7.5); let bi = 0;
+  const J = (q) => { bi++; return [q[0] + (rnd(bs * 131 + bi * 7) - 0.5) * 3.4, q[1] + (rnd(bs * 197 + bi * 13) - 0.5) * 3.4]; };
+  const limb = (pts) => line(pts.map(J), INK, 15);
   const sw = walk ? Math.sin(lt * 12) * 38 : 0;
   limb([[0, 40], [P.legs[0][0] + sw, P.legs[0][1]]]); limb([[0, 40], [P.legs[1][0] - sw, P.legs[1][1]]]);
   limb([[0, -80 + bob], [0, 40]]);
@@ -54,7 +57,7 @@ export function stickman(x, y, s, o = {}) {
     if (label) { ctx.save(); ctx.font = '900 40px Inter'; const w = ctx.measureText(label).width + 40; rr(-w / 2, hy - 150, w, 58, 29); ctx.fillStyle = INK; ctx.fill(); ctx.fillStyle = '#7CF5D2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, hy - 120); ctx.restore(); }
   } else {
     ctx.save(); ctx.translate(0, hy); ctx.rotate(look * 0.06 + Math.sin(lt * 1.7) * 0.03);
-    ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 11; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse((rnd(bs * 17) - 0.5) * 2.5, (rnd(bs * 29) - 0.5) * 2.5, 72 + (rnd(bs * 41) - 0.5) * 2.2, 72 + (rnd(bs * 53) - 0.5) * 2.2, 0, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 11; ctx.strokeStyle = INK; ctx.stroke();
     const ex = look * 12, bl = (t % 3.3) < 0.1;
     if (bl) { line([[-30 + ex, -8], [-14 + ex, -8]], INK, 7); line([[14 + ex, -8], [30 + ex, -8]], INK, 7); }
     else if (pose === 'shock') { circle(-22 + ex, -10, 14, INK); circle(22 + ex, -10, 14, INK); circle(-18 + ex, -14, 4.5, '#fff'); circle(26 + ex, -14, 4.5, '#fff'); }
@@ -140,6 +143,29 @@ export function envelope(x, y, s, tag, color, rot = 0) {
   ctx.restore();
 }
 
+/** phone that scans a face and unlocks. scan 0..1, unlocked bool */
+export function faceUnlockPhone(x, y, s, lt, scan, unlocked) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-160 + 10, -300 + 12, 320, 600, 44); ctx.fillStyle = INK; ctx.fill();
+  rr(-160, -300, 320, 600, 44); ctx.fillStyle = '#2C3348'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
+  rr(-138, -270, 276, 540, 30); ctx.fillStyle = unlocked ? '#BDE7FF' : '#1B2233'; ctx.fill();
+  // face on screen (camera view)
+  ctx.save(); ctx.globalAlpha = unlocked ? 0.35 : 1; circle(0, -40, 78, '#FFFFFF'); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(0, -40, 78, 0, 7); ctx.stroke();
+  circle(-26, -52, 8, INK); circle(26, -52, 8, INK); ctx.beginPath(); ctx.arc(0, -30, 26, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke(); ctx.restore();
+  if (!unlocked) { // scan brackets + sweep line + dots
+    ctx.strokeStyle = '#7CF5D2'; ctx.lineWidth = 7; const b = 110;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ctx.beginPath(); ctx.moveTo(sx * b, -40 + sy * (b - 30)); ctx.lineTo(sx * b, -40 + sy * b); ctx.lineTo(sx * (b - 30), -40 + sy * b); ctx.stroke(); }
+    const ly = -150 + ((lt * 1.6) % 1) * 220; ctx.globalAlpha = 0.8; line([[-100, ly], [100, ly]], '#7CF5D2', 4); ctx.globalAlpha = 1;
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; if (i / 14 < scan) circle(Math.cos(a) * 92, -40 + Math.sin(a) * 92, 5, '#7CF5D2'); }
+  }
+  // lock icon
+  ctx.save(); ctx.translate(0, 170); const op = unlocked ? 1 : 0;
+  rr(-34, -10, 68, 54, 10); ctx.fillStyle = unlocked ? '#10A37F' : '#FFFFFF'; ctx.fill();
+  ctx.strokeStyle = unlocked ? '#10A37F' : '#FFFFFF'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(op * 26, -12 - op * 10, 22, Math.PI, 0); ctx.stroke(); ctx.restore();
+  if (unlocked) { ctx.font = '900 40px Inter'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('UNLOCKED', 0, 245); }
+  ctx.restore();
+}
+
 export function thermometer(x, y, s, v) {   // v 0..1
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   rr(-34, -260, 68, 290, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
@@ -164,9 +190,11 @@ function cartoonWorld(lt, kind = 'room') {
   fillAll(wall);
   ctx.fillStyle = floor; ctx.fillRect(-300, 1150, W + 600, 900); line([[-300, 1150], [W + 300, 1150]], INK, 10);
   ctx.globalAlpha = 0.08; for (let x = -300; x < W + 300; x += 120) line([[x, 1150], [x - 200, 1920]], INK, 4); ctx.globalAlpha = 1;  // floor planks
+  ctx.save(); for (let i = 0; i < 14; i++) { const x = (rnd(i) * W + lt * (8 + rnd(i + 3) * 14)) % W, y = 200 + rnd(i + 7) * 900 + Math.sin(lt * 0.8 + i) * 18; ctx.globalAlpha = 0.18; circle(x, y, 2 + rnd(i + 11) * 3, '#FFFFFF'); } ctx.restore();
   if (kind === 'wall') return;
   const deco = ROOMV % 3;
-  if (deco === 0) { rr(660, 250, 290, 310, 18); ctx.fillStyle = '#9ED8F5'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); line([[805, 250], [805, 560]], INK, 8); line([[660, 405], [950, 405]], INK, 8); }
+  if (deco === 0) { ctx.save(); ctx.globalAlpha = 0.10 + 0.03 * Math.sin(lt * 0.7); ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.moveTo(660, 560); ctx.lineTo(950, 560); ctx.lineTo(760, 1150); ctx.lineTo(340, 1150); ctx.closePath(); ctx.fill(); ctx.restore();
+    rr(660, 250, 290, 310, 18); ctx.fillStyle = '#9ED8F5'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); line([[805, 250], [805, 560]], INK, 8); line([[660, 405], [950, 405]], INK, 8); }
   if (deco === 1) { line([[640, 470], [960, 470]], INK, 12); const cs = ['#E5534B', '#4FA3E8', '#F5C04A', '#5BBE7A', '#9B7BE0'];
     for (let i = 0; i < 6; i++) { rr(660 + i * 46, 470 - 90 - (i % 2) * 20, 36, 90 + (i % 2) * 20, 6); ctx.fillStyle = cs[i % 5]; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); } }
   if (deco === 2) { rr(690, 260, 240, 170, 12); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
@@ -206,6 +234,13 @@ const DECOR = {
   plain: null,
 };
 const PRESETS = {
+  deepnet: { title: 'DEEP NETWORK / LAYERS', w: 280, d: 200, layers: [
+    { name: 'Output', note: '"Ye tum ho!"', kind: 'screen', top: '#3A3F4D' },
+    { name: 'Layer 4', note: 'poora chehra', kind: 'board', top: '#1F5C43' },
+    { name: 'Layer 3', note: 'aankh, naak, hoth', kind: 'ram', top: '#1E3A2E' },
+    { name: 'Layer 2', note: 'shapes', kind: 'board', top: '#1F5C43' },
+    { name: 'Layer 1', note: 'edges / lines', kind: 'board', top: '#1F5C43' },
+    { name: 'Input', note: 'photo ke pixels', kind: 'drives', top: '#2B2F3A' } ] },
   model: { title: 'AI MODEL / ANDAR SE', w: 280, d: 200, layers: [
     { name: 'Output', note: 'SPAM ya NORMAL', kind: 'screen', top: '#3A3F4D' },
     { name: 'Hidden layers', note: 'pattern dhoondhte', kind: 'board', top: '#1F5C43' },
@@ -246,6 +281,7 @@ export const EXTRA = {
         if (p.prop === 'emails') { const n = p.many ? 10 : 2; for (let k = 0; k < n; k++) { const q = pop(lt, (p.many ? 0.15 * k : 0.2 + 0.4 * k), 0.3); if (q <= 0) continue;
           const spam = k % 2 === 0, ex = p.many ? 170 + (k % 5) * 185 : 400 + k * 330, ey = p.many ? 360 + Math.floor(k / 5) * 230 : 520;
           envelope(ex, ey, (p.many ? 0.62 : 1.05) * q, spam ? 'SPAM' : 'NORMAL', spam ? '#E5534B' : '#3FAE6A', (k % 3 - 1) * 0.08); } }
+        if (p.prop === 'faceunlock') { const ua = at2(p.unlockAt); faceUnlockPhone(760, 620, 0.95, lt, clamp(lt / Math.max(0.5, ua)), lt > ua); }
         if (p.prop === 'gpu_hot') { const hv = clamp(lt / 1.6); gpuCard(560, 640, 0.95, lt, hv); thermometer(800, 980, 0.8, hv); }
         const x1 = p.x || (p.stick2 ? 330 : 540), pa = poseAt(P1, lt);
         stickman(enterX(p.enter, lt, x1), p.y || 990, p.s || 1.2, { ...pa, t, lt, mouth: p.mouth, head: p.head, label: p.label, look: p.look ?? (p.stick2 ? 1 : 0),
@@ -369,12 +405,14 @@ export const EXTRA = {
     const a = at(p.at, 0.2), dur = p.dur || 2.4;
     const fmt = (v) => { if (p.unit === 'B') return (v / 1e9).toFixed(v < 1e10 ? 1 : 0) + 'B'; if (p.unit === 'M') return (v / 1e6).toFixed(1) + 'M'; if (p.unit === '%') return Math.round(v) + '%'; if (p.unit === 'K') return Math.round(v / 1e3).toLocaleString('en-IN') + 'K'; return Math.round(v).toLocaleString('en-IN'); };
     const curve = (u) => (p.shape === 'linear' ? u : p.shape === 'drop' ? 1 - Math.pow(1 - u, 3.2) : Math.pow(u, 3.2));
-    const top = Math.max(p.start || 0, p.to), yv = (q) => ((p.start || 0) + (p.to - (p.start || 0)) * curve(q)) / top;
+    const P = p.points; const pv = (q) => { if (!P) return (p.start || 0) + (p.to - (p.start || 0)) * curve(q);
+      for (let i = 0; i < P.length - 1; i++) if (q <= P[i + 1][0]) { const f = (q - P[i][0]) / (P[i + 1][0] - P[i][0]); const e = f * f * (3 - 2 * f); return lerp(P[i][1], P[i + 1][1], e); } return P[P.length - 1][1]; };
+    const top = P ? Math.max(...P.map((q) => q[1])) : Math.max(p.start || 0, p.to), yv = (q) => pv(q) / top;
     return { cam: [540, 860], zoom: 0.03, note: 'graph', cues: [[a, 'slide', { dur }], [a + dur, 'pop']],
       draw(lt, d, t) {
         const dark = !!p.dark, bg = dark ? '#0B0C10' : '#FFFFFF', fg = dark ? '#FFFFFF' : '#111111', mute = dark ? '#5C6170' : '#B5B9C2';
         fillAll(bg);
-        const u = eio(seg(lt, a, a + dur)), from = p.start || 0, val = from + (p.to - from) * curve(u);
+        const u = eio(seg(lt, a, a + dur)), val = pv(u);
         ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         ctx.font = '600 40px Inter'; ctx.fillStyle = mute; ctx.fillText(p.label || '', 90, 330);
         ctx.font = '900 150px Inter'; ctx.fillStyle = fg; ctx.fillText(fmt(val), 82, 480);

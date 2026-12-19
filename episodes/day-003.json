@@ -1,0 +1,343 @@
+{
+  "day": 3,
+  "topic": "Deep Learning",
+  "badge": "DAY 3 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "PHONE NE CHEHRA KAISE PEHCHANA?",
+    "sub": "DAY 3 / 100"
+  },
+  "lines": [
+    {
+      "text": "Aaj subah tumne phone uthaya aur woh khud unlock ho gaya. Usne tumhara chehra pehchana kaise?",
+      "tts": "आज सुबह तुमने phone उठाया और वो खुद unlock हो गया। उसने तुम्हारा चेहरा पहचाना कैसे?",
+      "caps": "AAJ *SUBAH | PHONE *UTHAYA | KHUD *UNLOCK | CHEHRA *KAISE?",
+      "scenes": [
+        {
+          "type": "stick",
+          "x": 300,
+          "enter": "left",
+          "prop": "faceunlock",
+          "unlockAt": "unlock",
+          "poses": [
+            {
+              "pose": "stand"
+            },
+            {
+              "pose": "point",
+              "at": "phone"
+            },
+            {
+              "pose": "shock",
+              "at": "unlock"
+            },
+            {
+              "pose": "think",
+              "at": "pehchana"
+            }
+          ],
+          "bg": "wall"
+        }
+      ]
+    },
+    {
+      "text": "Iska jawab hai Deep Learning. Kal humne dekha Machine Learning, yaani examples se seekhna.",
+      "tts": "इसका जवाब है Deep Learning। कल हमने देखा Machine Learning, यानी examples से सीखना।",
+      "caps": "JAWAB *HAI | *DEEP LEARNING | KAL: *MACHINE LEARNING | *EXAMPLES SE",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "point",
+              "at": "kal"
+            }
+          ],
+          "sign": {
+            "text": "DEEP LEARNING",
+            "at": "deep"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "wave",
+                "at": "kal"
+              }
+            ],
+            "bubble": {
+              "text": "Examples se seekha!",
+              "at": "examples"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Deep Learning usi ka ek powerful hissa hai, jo bahut saari layers wale neural networks use karta hai.",
+      "tts": "Deep Learning उसी का एक powerful हिस्सा है, जो बहुत सारी layers वाले neural networks use करता है।",
+      "caps": "USI KA *HISSA | BAHUT SAARI *LAYERS | NEURAL *NETWORKS",
+      "scenes": [
+        {
+          "type": "breakdown",
+          "preset": "deepnet",
+          "at": "hissa"
+        }
+      ]
+    },
+    {
+      "text": "Aur har layer pichli layer se thoda zyada samajhti hai. Dekho tumhara chehra kaise pehchana gaya.",
+      "tts": "और हर layer पिछली layer से थोड़ा ज़्यादा समझती है। देखो तुम्हारा चेहरा कैसे पहचाना गया।",
+      "caps": "HAR *LAYER | THODA *ZYADA | *DEKHO",
+      "scenes": [
+        {
+          "type": "hierarchy",
+          "stages": [
+            {
+              "at": "har"
+            }
+          ],
+          "names": [
+            [
+              "INPUT",
+              "photo ke pixels"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Pehli layer sirf edges dekhti hai. Agli, shapes. Phir aankh, naak, hoth jaise hisse. Aur aakhri layer, poora chehra.",
+      "tts": "पहली layer सिर्फ edges देखती है। अगली, shapes। फिर आँख, नाक, होंठ जैसे हिस्से। और आख़िरी layer, पूरा चेहरा।",
+      "caps": "PEHLI: *EDGES | AGLI: *SHAPES | *AANKH NAAK | POORA *CHEHRA",
+      "scenes": [
+        {
+          "type": "hierarchy",
+          "show": 1,
+          "stages": [
+            {
+              "at": "pehli"
+            },
+            {
+              "at": "edges"
+            },
+            {
+              "at": "shapes"
+            },
+            {
+              "at": "aankh"
+            },
+            {
+              "at": "poora"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isiliye ise deep kehte hain, layers ki gehraai. 2012 mein AlexNet mein sirf 8 layers thi, aur 2015 mein ResNet mein 152!",
+      "tts": "इसीलिए इसे deep कहते हैं, layers की गहराई। 2012 में AlexNet में सिर्फ 8 layers थी, और 2015 में ResNet में 152!",
+      "caps": "ISIILIYE *DEEP | LAYERS KI *GEHRAAI | ALEXNET: *8 | RESNET: *152!",
+      "scenes": [
+        {
+          "type": "graph",
+          "label": "Network mein layers",
+          "unit": "",
+          "points": [
+            [
+              0,
+              8
+            ],
+            [
+              0.67,
+              19
+            ],
+            [
+              1,
+              152
+            ]
+          ],
+          "to": 152,
+          "xlabels": [
+            "2012",
+            "2013",
+            "2014",
+            "2015"
+          ],
+          "at": "deep",
+          "dur": 3.0,
+          "milestones": [
+            {
+              "x": 0.0,
+              "label": "AlexNet",
+              "sub": "8 layers"
+            },
+            {
+              "x": 0.67,
+              "label": "VGG",
+              "sub": "19"
+            },
+            {
+              "x": 1.0,
+              "label": "ResNet",
+              "sub": "152 layers"
+            }
+          ],
+          "stick": {
+            "pose": "think",
+            "end": "shock"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Itni layers ko train karne ke liye chahiye bahut saara data aur bahut saari GPU power.",
+      "tts": "इतनी layers को train करने के लिए चाहिए बहुत सारा data और बहुत सारी GPU power।",
+      "caps": "TRAIN KARNE *KE LIYE | BAHUT *DATA | *GPU POWER",
+      "scenes": [
+        {
+          "type": "stack",
+          "title": "Training ka khana",
+          "unitPerDrive": 1,
+          "items": [
+            {
+              "label": "DATA",
+              "value": 12,
+              "at": "data",
+              "color": "#5BC0EB"
+            }
+          ]
+        },
+        {
+          "type": "stick",
+          "from": "gpu",
+          "bg": "wall",
+          "x": 200,
+          "y": 1040,
+          "s": 0.95,
+          "look": 1,
+          "poses": [
+            {
+              "pose": "shock"
+            },
+            {
+              "pose": "fan",
+              "at": "power"
+            }
+          ],
+          "prop": "gpu_hot"
+        }
+      ]
+    },
+    {
+      "text": "Aur aaj yahi technology face unlock, Google Photos ki search, aur voice assistants ke peeche hai.",
+      "tts": "और आज यही technology face unlock, Google Photos की search, और voice assistants के पीछे है।",
+      "caps": "*FACE UNLOCK | GOOGLE *PHOTOS | *VOICE ASSISTANTS",
+      "scenes": [
+        {
+          "type": "phones",
+          "apps": [
+            {
+              "kind": "face",
+              "label": "Face unlock",
+              "at": "face"
+            },
+            {
+              "kind": "photos",
+              "label": "Photos search",
+              "at": "photos"
+            },
+            {
+              "kind": "voice",
+              "label": "Voice assistant",
+              "at": "voice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: Machine Learning examples se seekhta hai, aur Deep Learning layer dar layer, gehraai se.",
+      "tts": "तो याद रखो: Machine Learning examples से सीखता है, और Deep Learning layer दर layer, गहराई से।",
+      "caps": "YAAD *RAKHO | ML: *EXAMPLES | DL: *LAYER DAR LAYER",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "gehraai"
+            }
+          ],
+          "mouth": "talk",
+          "bubble": {
+            "text": "Layer dar layer!",
+            "at": "layer"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "DEEP MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "gehraai"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: Neural Network, yaani deep learning ka dimaag. Follow karo!",
+      "tts": "कल: Neural Network, यानी deep learning का दिमाग। Follow करो!",
+      "caps": "*KAL | NEURAL *NETWORK | KA *DIMAAG | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 3,
+          "to": 4,
+          "pill": "NEURAL NETWORK",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "from": "follow",
+          "followAt": "follow",
+          "bellAt": "karo"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "AlexNet (Krizhevsky et al., 2012): 8 learned layers",
+    "VGG-19 (Simonyan & Zisserman, 2014): 19 layers",
+    "ResNet-152 (He et al., 2015): 152 layers"
+  ],
+  "post": {
+    "title": "Phone ne tumhara chehra kaise pehchana? 🤖 | Deep Learning | Day 3/100 #shorts",
+    "description": "Day 3/100: Deep Learning. Layer dar layer: pixels → edges → shapes → aankh-naak → poora chehra. AlexNet (8 layers) se ResNet (152) tak. Kal: Neural Network! #AI #DeepLearning #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "DeepLearning",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

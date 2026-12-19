@@ -1,0 +1,285 @@
+{
+  "day": 4,
+  "topic": "Neural Network",
+  "badge": "DAY 4 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "NEURAL NETWORK ASAL MEIN KYA HAI?",
+    "sub": "DAY 4 / 100"
+  },
+  "lines": [
+    {
+      "text": "Neural network naam sunke lagta hai ki computer ke andar asli dimaag hai. Par sach thoda alag hai.",
+      "tts": "Neural network नाम सुनके लगता है कि computer के अंदर असली दिमाग है। पर सच थोड़ा अलग है।",
+      "caps": "NEURAL *NETWORK | ASLI *DIMAAG? | SACH *ALAG HAI",
+      "scenes": [
+        {
+          "type": "stick",
+          "enter": "left",
+          "poses": [
+            {
+              "pose": "stand"
+            },
+            {
+              "pose": "think",
+              "at": "dimaag"
+            },
+            {
+              "pose": "shrug",
+              "at": "sach"
+            }
+          ],
+          "sign": {
+            "text": "COMPUTER MEIN DIMAAG?",
+            "at": "computer"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI",
+            "enter": "right",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "shock",
+                "at": "dimaag"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Hamare dimaag mein lagbhag 86 billion neurons hain jo ek doosre ko signals bhejte hain. Neural network isi idea se inspired hai.",
+      "tts": "हमारे दिमाग में लगभग 86 billion neurons हैं जो एक दूसरे को signals भेजते हैं। Neural network इसी idea से inspired है।",
+      "caps": "*86 BILLION | NEURONS *SIGNALS | ISI SE *INSPIRED",
+      "scenes": [
+        {
+          "type": "neurons",
+          "count": 86000000000,
+          "label": "neurons (lagbhag) · signals bhejte hain",
+          "at": "lagbhag"
+        }
+      ]
+    },
+    {
+      "text": "Par asal mein ye bas numbers ka ek jaal hai, jiske teen hisse hain: input layer, hidden layers, aur output layer.",
+      "tts": "पर असल में ये बस numbers का एक जाल है, जिसके तीन हिस्से हैं: input layer, hidden layers, और output layer।",
+      "caps": "NUMBERS KA *JAAL | *INPUT | *HIDDEN | *OUTPUT",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "labels": [
+            {
+              "text": "INPUT",
+              "at": "input"
+            },
+            {
+              "text": "HIDDEN LAYERS",
+              "at": "hidden"
+            },
+            {
+              "text": "OUTPUT",
+              "at": "output"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Maan lo network ko batana hai ki photo mein billi hai ya kutta. Photo ke pixels input mein jaate hain, aur har pixel ek number hai.",
+      "tts": "मान लो network को बताना है कि photo में बिल्ली है या कुत्ता। Photo के pixels input में जाते हैं, और हर pixel एक number है।",
+      "caps": "BILLI YA *KUTTA? | PHOTO KE *PIXELS | HAR PIXEL *NUMBER",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "input": {
+            "kind": "cat",
+            "at": "billi"
+          },
+          "pulse": [
+            "pixels"
+          ],
+          "labels": [
+            {
+              "text": "INPUT",
+              "at": "maan"
+            },
+            {
+              "text": "HIDDEN LAYERS",
+              "at": "maan"
+            },
+            {
+              "text": "OUTPUT",
+              "at": "maan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Har connection ka ek weight hota hai, yaani woh signal kitna important hai. Blue matlab badhao, laal matlab ghatao.",
+      "tts": "हर connection का एक weight होता है, यानी वो signal कितना important है। Blue मतलब बढ़ाओ, लाल मतलब घटाओ।",
+      "caps": "HAR CONNECTION *WEIGHT | KITNA *IMPORTANT | *BLUE BADHAO | *LAAL GHATAO",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "input": {
+            "kind": "cat",
+            "at": "har"
+          },
+          "weights": {
+            "at": "weight"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Har neuron apne inputs ko weights se multiply karke jodta hai, aur result aage bhej deta hai.",
+      "tts": "हर neuron अपने inputs को weights से multiply करके जोड़ता है, और result आगे भेज देता है।",
+      "caps": "*MULTIPLY | *JODTA HAI | AAGE *BHEJTA",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "input": {
+            "kind": "cat",
+            "at": "har"
+          },
+          "weights": {
+            "at": "har"
+          },
+          "pulse": [
+            "multiply"
+          ],
+          "formula": {
+            "text": "x₁·w₁ + x₂·w₂ + … + b",
+            "at": "multiply"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Layer dar layer ye signal output tak pahunchta hai, aur jawab aata hai: billi 92 percent, kutta 8 percent.",
+      "tts": "Layer दर layer ये signal output तक पहुँचता है, और जवाब आता है: बिल्ली 92 percent, कुत्ता 8 percent।",
+      "caps": "LAYER DAR *LAYER | *OUTPUT TAK | BILLI *92%",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "input": {
+            "kind": "cat",
+            "at": "layer"
+          },
+          "weights": {
+            "at": "layer"
+          },
+          "pulse": [
+            "layer"
+          ],
+          "outputs": [
+            {
+              "text": "BILLI",
+              "value": 0.92,
+              "at": "billi"
+            },
+            {
+              "text": "KUTTA",
+              "value": 0.08,
+              "at": "kutta"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Shuru mein saare weights random hote hain, isliye jawab galat aata hai. Training mein hazaaron photos dekh kar yahi weights sahi kiye jaate hain.",
+      "tts": "शुरू में सारे weights random होते हैं, इसलिए जवाब गलत आता है। Training में हज़ारों photos देख कर यही weights सही किए जाते हैं।",
+      "caps": "SHURU MEIN *RANDOM | JAWAB *GALAT | *TRAINING | WEIGHTS *SAHI",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "weights": {
+            "at": "shuru"
+          },
+          "train": {
+            "at": "training"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Toh neural network koi jaadu ka dimaag nahi. Ye numbers ka jaal hai jo examples se apne weights theek karta hai.",
+      "tts": "तो neural network कोई जादू का दिमाग नहीं। ये numbers का जाल है जो examples से अपने weights ठीक करता है।",
+      "caps": "JAADU *NAHI | NUMBERS KA *JAAL | WEIGHTS *THEEK",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "theek"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "NEURAL NET",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "theek"
+              }
+            ],
+            "bubble": {
+              "text": "Main numbers ka jaal hoon!",
+              "at": "numbers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: ek single neuron ke andar kya hota hai, asli maths ke saath. Follow karo!",
+      "tts": "कल: एक single neuron के अंदर क्या होता है, असली maths के साथ। Follow करो!",
+      "caps": "*KAL | SINGLE *NEURON | ASLI *MATHS | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 4,
+          "to": 5,
+          "pill": "EK NEURON KA MATHS",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "from": "follow",
+          "followAt": "follow",
+          "bellAt": "karo"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "~86 billion neurons in the human brain: Azevedo et al., 2009 (J. Comp. Neurol.)"
+  ],
+  "post": {
+    "title": "Neural Network asal mein kya hai? 🧠 | Day 4/100 AI Concepts #shorts",
+    "description": "Day 4/100: Neural Network. Dimaag nahi, numbers ka jaal: input → hidden layers → output, weights, aur training. Kal: ek neuron ka asli maths! #AI #NeuralNetwork #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "NeuralNetwork",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}
