@@ -52,7 +52,9 @@ def elevenlabs(ep, out_mp3):
                           headers={'xi-api-key': key, 'Content-Type': 'application/json'},
                           json={'text': text, 'model_id': model, 'voice_settings': vs}, timeout=180)
         if r.ok: break
-        log(f'ElevenLabs error {r.status_code}: {r.text[:300]}'); time.sleep(5 * (attempt + 1))
+        log(f'ElevenLabs error {r.status_code}: {r.text[:300]}')
+        if r.status_code in (400, 401, 402, 403, 404, 422): raise SystemExit(f'ElevenLabs refused the request ({r.status_code}); fix the key, voice or plan, then re-run')
+        time.sleep(5 * (attempt + 1))
     else: raise SystemExit('ElevenLabs failed 3 times')
     j = r.json(); out_mp3.write_bytes(base64.b64decode(j['audio_base64']))
     al = j.get('normalized_alignment') if j.get('normalized_alignment') and len(j['normalized_alignment']['characters']) == len(text) else j['alignment']
