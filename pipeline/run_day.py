@@ -117,7 +117,7 @@ def elevenlabs(ep, out_mp3):
     if not voice: raise SystemExit('ELEVENLABS_VOICE_ID is not set')
     model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
     # steady, clean narrator: high stability, no style exaggeration (stops random breaths / wobbles)
-    vs = ep.get('voice_settings', {'stability': 0.72, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True})
+    vs = ep.get('voice_settings', {'stability': 0.62, 'similarity_boost': 0.8, 'style': 0.1, 'use_speaker_boost': True})
     texts = [tts_text(ln['tts']) for ln in ep['lines']]
     audio_parts, lines, t = [], [], 0.0
     for i, tx in enumerate(texts):
