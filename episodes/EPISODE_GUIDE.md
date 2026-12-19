@@ -4,8 +4,17 @@ One concept per video. ~30-40 s after the 1.15x voice speed-up (about 70-90 spok
 Never squeeze two concepts or a list of uses into one video: pick the ONE example that makes the idea click.
 
 ## The 5 beats
-1. **Hook: "Kya ho agar…?" / a surprising question** (first 3 s, line 0). Something from the viewer's own life:
-   "Kya ho agar tumhara phone bina bataye samajh jaaye…", "Kabhi socha ChatGPT galat kyun bolta hai?".
+1. **Hook** (first 3 s, line 0): a DIFFERENT kind of opening every day, chosen for the topic, so the feed never feels repetitive.
+   Rotate through these styles and never use the same style two days in a row ("Kya ho agar…" at most once a week):
+   - **Shocking fact:** "ChatGPT ne aaj tak ek bhi word 'padha' nahi hai."
+   - **Myth bust:** "Sab sochte hain AI sochta hai. Galat."
+   - **You did this today:** "Aaj subah tumne phone unlock kiya… face se. Kaise?"
+   - **Challenge the viewer:** "3 second mein batao: yeh photo asli hai ya AI?"
+   - **Mini story / scenario:** "Rahul ne AI se essay likhwaya… aur teacher ne pakad liya."
+   - **Wrong answer:** "AI se pucho 'strawberry mein kitne r?'… aur dekho kya hota hai."
+   - **Big number:** "GPT ko padhane mein itna text laga, jitna tum 1000 saal mein na padh pao."
+   - **POV / comparison:** "Ek bachcha aur ek AI, dono ko billi pehchanna sikhao…"
+   - **What-if:** "Kya ho agar…" (sparingly).
    Never open with "Aaj hum seekhenge…". The opening scene must be about THIS topic (no generic robot wave).
 2. **The twist / real problem** (line 1-2): "Wait… yeh toh already ho raha hai" or the problem this concept solves.
 3. **The idea, simply** (2-3 lines): one analogy from daily Indian life (cricket, reels, chai, exams, traffic, UPI, Swiggy).

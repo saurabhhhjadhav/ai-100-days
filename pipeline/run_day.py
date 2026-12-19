@@ -108,6 +108,12 @@ def main():
     epf = ROOT / 'episodes' / f'day-{day:03d}.json'
     if not epf.exists(): raise SystemExit(f'No episode file for day {day}: {epf.name}. Add it (or the series is finished).')
     ep = json.loads(epf.read_text()); validate(ep)
+    # variety check: today's opening must not start like any of the previous 6 episodes
+    first = lambda e: ' '.join(norm(w) for w in e['lines'][0]['text'].split()[:2])
+    for back in range(1, 7):
+        pf = ROOT / 'episodes' / f'day-{day - back:03d}.json'
+        if pf.exists() and first(json.loads(pf.read_text())) == first(ep):
+            raise SystemExit(f'opening of day {day} starts like day {day - back} ("{first(ep)}"): write a different hook')
     log(f'day {day}: {ep.get("topic")}')
 
     if BUILD.exists(): shutil.rmtree(BUILD)
