@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE, BUILD, RENDERS, STATE = ROOT / 'engine', ROOT / 'build', ROOT / 'renders', ROOT / 'state' / 'progress.json'
-OUTRO = 1.3
+OUTRO = 0.9
 norm = lambda w: re.sub(r"[^a-z0-9']+", '', w.lower())
 
 
@@ -122,8 +122,15 @@ def main():
         tts_times = [[(s * f, e * f) for s, e in tw] for tw in tts_times]
     else:
         tts_times = elevenlabs(ep, mp3); audio_dur = duration(mp3)
+    speed = float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.15')))
+    if not a.estimate and abs(speed - 1) > 0.01:
+        fast = BUILD / 'data' / 'voice_fast.mp3'
+        sh('ffmpeg', '-v', 'error', '-y', '-i', str(mp3), '-filter:a', f'atempo={speed}', '-b:a', '160k', str(fast))
+        fast.replace(mp3); audio_dur = duration(mp3)
+        tts_times = [[(s0 / speed, e0 / speed) for s0, e0 in tw] for tw in tts_times]
+        log(f'voice sped up x{speed}')
     if not a.estimate:
-        chars = sum(len(l['tts']) for l in ep['lines']); exp = chars / 14.0
+        chars = sum(len(l['tts']) for l in ep['lines']); exp = chars / 14.0 / speed
         log(f'voice {audio_dur:.1f}s (expected ~{exp:.0f}s)')
         if not (0.45 * exp < audio_dur < 2.2 * exp): raise SystemExit('voice length looks wrong: refusing to publish')
         sh('ffmpeg', '-v', 'error', '-y', '-i', str(mp3), '-ar', '48000', '-ac', '2', str(BUILD / 'data' / 'narration.wav'))
