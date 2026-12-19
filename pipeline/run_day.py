@@ -37,36 +37,104 @@ def validate(ep):
 
 
 # ---------- voice ----------
-def elevenlabs(ep, out_mp3):
+SR_V = 44100
+
+def _decode(mp3_bytes):
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-ac', '1', '-ar', str(SR_V), '-f', 'f32le', 'pipe:1'], input=mp3_bytes, capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+def tts_text(t):
+    """What ElevenLabs reads: ellipses become full stops (they cause hesitations), spaces tidied."""
+    t = t.replace('…', '.').replace('...', '.')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def _tts_line(text, prev, nxt, key, voice, model, vs):
     import requests
-    key, voice = os.environ['ELEVENLABS_API_KEY'], os.environ.get('ELEVENLABS_VOICE_ID')
-    if not voice: raise SystemExit('ELEVENLABS_VOICE_ID is not set')
-    model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
-    vs = ep.get('voice_settings', {'stability': 0.5, 'similarity_boost': 0.75, 'style': 0.25, 'use_speaker_boost': True})
-    text, ranges = '', []
-    for ln in ep['lines']:
-        if text: text += ' '
-        ranges.append((len(text), len(text) + len(ln['tts']))); text += ln['tts']
+    body = {'text': text, 'model_id': model, 'voice_settings': vs}
+    if prev: body['previous_text'] = prev
+    if nxt: body['next_text'] = nxt
     for attempt in range(3):
         r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128',
-                          headers={'xi-api-key': key, 'Content-Type': 'application/json'},
-                          json={'text': text, 'model_id': model, 'voice_settings': vs}, timeout=180)
+                          headers={'xi-api-key': key, 'Content-Type': 'application/json'}, json=body, timeout=120)
         if r.ok: break
         log(f'ElevenLabs error {r.status_code}: {r.text[:300]}')
         if r.status_code in (400, 401, 402, 403, 404, 422): raise SystemExit(f'ElevenLabs refused the request ({r.status_code}); fix the key, voice or plan, then re-run')
         time.sleep(5 * (attempt + 1))
     else: raise SystemExit('ElevenLabs failed 3 times')
-    j = r.json(); out_mp3.write_bytes(base64.b64decode(j['audio_base64']))
-    al = j.get('normalized_alignment') if j.get('normalized_alignment') and len(j['normalized_alignment']['characters']) == len(text) else j['alignment']
-    if len(al['characters']) != len(text): log('warning: alignment length differs from text; mapping by position')
-    cs, ce = al['character_start_times_seconds'], al['character_end_times_seconds']
-    n = len(cs); scale = n / len(text)
-    lines = []
-    for (a, b), ln in zip(ranges, ep['lines']):
-        # spoken words in the tts line with their times
-        tw = [(m.start() + a, m.end() + a) for m in re.finditer(r'\S+', ln['tts'])]
-        tw = [(cs[min(n - 1, int(s * scale))], ce[min(n - 1, int((e - 1) * scale))]) for s, e in tw]
-        lines.append(tw)
+    j = r.json(); audio = _decode(base64.b64decode(j['audio_base64']))
+    al = j['alignment']; cs, ce, ch = al['character_start_times_seconds'], al['character_end_times_seconds'], al['characters']
+    words, cur = [], None
+    for i, c in enumerate(ch):
+        if c.strip():
+            if cur is None: cur = [cs[i], ce[i]]
+            else: cur[1] = ce[i]
+        elif cur is not None: words.append(tuple(cur)); cur = None
+    if cur is not None: words.append(tuple(cur))
+    return audio, words
+
+
+def _clean_line(audio, words, text):
+    """Premium polish: silence breaths/noise between words, shorten hesitation pauses, trim the ends.
+    Returns new audio + remapped word times."""
+    import numpy as np
+    if not words: return audio, words
+    pad = 0.035
+    keep_gap = []            # max pause allowed after word k
+    toks = text.split()
+    for k in range(len(words)):
+        w = toks[k] if k < len(toks) else ''
+        keep_gap.append(0.30 if re.search(r'[.?!।]$', w) else 0.16 if w.endswith(',') or w.endswith(':') else 0.07)
+    segs = []                # (src_start, src_end) pieces to keep, in order
+    t0 = max(0.0, words[0][0] - 0.03)
+    newtimes, out_t = [], 0.0
+    for k, (s, e) in enumerate(words):
+        if k == 0: seg_s = t0
+        else: seg_s = s - pad
+        nxt = words[k + 1][0] if k + 1 < len(words) else e + 0.05
+        gap = max(0.0, nxt - e - 2 * pad)
+        seg_e = e + pad + min(gap, keep_gap[k]) if k + 1 < len(words) else e + 0.06
+        if k + 1 < len(words): seg_e = min(seg_e, nxt - pad)
+        newtimes.append((out_t + (s - seg_s), out_t + (s - seg_s) + (e - s)))
+        segs.append((seg_s, seg_e, e + pad)); out_t += max(0.0, seg_e - seg_s)
+    pieces = []
+    for seg_s, seg_e, speech_end in segs:
+        a, b = int(max(0, seg_s) * SR_V), int(min(len(audio) / SR_V, seg_e) * SR_V)
+        x = audio[a:b].copy()
+        se = int((speech_end - seg_s) * SR_V)             # after the word: only silence (breaths gone)
+        if 0 < se < len(x):
+            f = min(int(0.012 * SR_V), len(x) - se)
+            x[se:se + f] *= np.linspace(1, 0, f); x[se + f:] = 0
+        pieces.append(x)
+    return np.concatenate(pieces), newtimes
+
+
+def elevenlabs(ep, out_mp3):
+    import numpy as np
+    key, voice = os.environ['ELEVENLABS_API_KEY'], os.environ.get('ELEVENLABS_VOICE_ID')
+    if not voice: raise SystemExit('ELEVENLABS_VOICE_ID is not set')
+    model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
+    # steady, clean narrator: high stability, no style exaggeration (stops random breaths / wobbles)
+    vs = ep.get('voice_settings', {'stability': 0.72, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True})
+    texts = [tts_text(ln['tts']) for ln in ep['lines']]
+    audio_parts, lines, t = [], [], 0.0
+    for i, tx in enumerate(texts):
+        prev = ' '.join(texts[max(0, i - 2):i]); nxt = texts[i + 1] if i + 1 < len(texts) else ''
+        a, w = _tts_line(tx, prev, nxt, key, voice, model, vs)
+        a, w = _clean_line(a, w, tx)
+        lines.append([(s + t, e + t) for s, e in w])
+        gap = 0.30 if re.search(r'[.?!।]$', tx) else 0.12
+        audio_parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
+        log(f'  line {i}: {len(a) / SR_V:.1f}s')
+    full = np.concatenate(audio_parts)
+    raw = out_mp3.with_suffix('.raw.f32'); raw.write_bytes(full.astype(np.float32).tobytes())
+    # broadcast polish: rumble cut, gentle compression, loudness to -16 LUFS
+    sh('ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR_V), '-ac', '1', '-i', str(raw),
+       '-af', 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,loudnorm=I=-16:TP=-1.5:LRA=7',
+       '-ar', str(SR_V), '-b:a', '192k', str(out_mp3))
+    raw.unlink()
     return lines
 
 
