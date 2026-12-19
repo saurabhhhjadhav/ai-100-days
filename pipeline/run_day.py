@@ -28,6 +28,24 @@ def sh(*cmd, cwd=None):
 def duration(f): return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)).strip())
 
 
+WELCOMES = [   # rotated by day so it never sounds copy-pasted
+    ('Welcome to Day {n} of the 100 Days AI Challenge!', 'Welcome to Day {n} of the 100 Days AI Challenge!', 'WELCOME TO *DAY {n} | 100 DAYS *AI CHALLENGE'),
+    ('Swagat hai Day {n} mein, 100 Days AI Challenge ka!', 'स्वागत है Day {n} में, 100 Days AI Challenge का!', 'SWAGAT HAI *DAY {n} | 100 DAYS *AI CHALLENGE'),
+    ('Yeh hai Day {n}, 100 Days AI Challenge ka!', 'ये है Day {n}, 100 Days AI Challenge का!', 'YEH HAI *DAY {n} | 100 DAYS *AI CHALLENGE'),
+]
+
+
+def add_welcome(ep):
+    """Insert the series welcome line right after the hook (episode can set "welcomeAfter": <line index> or "welcome": false)."""
+    if ep.get('welcome') is False or not ep.get('day'): return ep
+    n = ep['day']; text, tts, caps = WELCOMES[n % len(WELCOMES)]
+    line = {'text': text.format(n=n), 'tts': tts.format(n=n), 'caps': caps.format(n=n),
+            'scenes': [{'type': 'welcome', 'day': n}], 'auto': 'welcome'}
+    k = int(ep.get('welcomeAfter', 0)) + 1
+    ep['lines'] = ep['lines'][:k] + [line] + ep['lines'][k:]
+    return ep
+
+
 def validate(ep):
     assert ep.get('lines'), 'episode has no lines'
     for i, ln in enumerate(ep['lines']):
@@ -176,7 +194,7 @@ def main():
     day = a.day or state['next_day']
     epf = ROOT / 'episodes' / f'day-{day:03d}.json'
     if not epf.exists(): raise SystemExit(f'No episode file for day {day}: {epf.name}. Add it (or the series is finished).')
-    ep = json.loads(epf.read_text()); validate(ep)
+    ep = add_welcome(json.loads(epf.read_text())); validate(ep)
     # variety check: today's opening must not start like any of the previous 6 episodes
     first = lambda e: ' '.join(norm(w) for w in e['lines'][0]['text'].split()[:2])
     for back in range(1, 7):

@@ -64,6 +64,19 @@ const POSE = {
 };
 
 export const SCENES = {
+  /** series welcome after the hook: DAY n + challenge pill + waving robot. {day} */
+  welcome(p, { at }) {
+    const a = at('day', 0.2);
+    return { cam: [540, 700], zoom: 0.08, note: `welcome day ${p.day}`, cues: [[a, 'pop'], [a + 0.5, 'sparkle', { dur: 0.6 }]],
+      draw(lt, d, t) {
+        background('cyan', t, lt);
+        const q = lt > a ? eob(seg(lt, a, a + 0.3)) : 0;
+        if (q > 0) bigText(`DAY ${p.day}`, 540, 420, 220, C.white, -0.04, q);
+        K.pill('100 DAYS AI CHALLENGE', 540, 640, 54, C.ink, C.yellow, pop(lt, a + 0.35));
+        A.robot({ x: 540, y: 1060, s: 0.5, eyes: 'happy', mouth: 'grin', t, armR: 2.5 + Math.sin(lt * 9) * 0.3, armL: 0.15 });
+      } };
+  },
+
   /** thumbnail cover (first ~0.4 s): big title, day pill, robot. {title, sub, bg} */
   cover(p) {
     return { cam: [540, 760], zoom: 0, note: 'cover / thumbnail', cues: [],

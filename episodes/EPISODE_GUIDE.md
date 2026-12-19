@@ -17,6 +17,8 @@ if a line is filler, cut it. Never squeeze two concepts or a list of uses into o
    - **POV / comparison:** "Ek bachcha aur ek AI, dono ko billi pehchanna sikhao…"
    - **What-if:** "Kya ho agar…" (sparingly).
    Never open with "Aaj hum seekhenge…". The opening scene must be about THIS topic (no generic robot wave).
+1b. **Welcome (automatic):** the pipeline inserts "Welcome to Day N of the 100 Days AI Challenge!" (3 rotating Hinglish versions)
+   right after the hook. If the hook needs 2 lines (question + answer), set `"welcomeAfter": 1`. Don't write it yourself.
 2. **The twist / real problem** (line 1-2): "Wait… yeh toh already ho raha hai" or the problem this concept solves.
 3. **The idea, step by step** (3-8 lines, as many as clarity needs): one analogy from daily Indian life (cricket, reels, chai, exams, traffic, UPI, Swiggy).
    No jargon without explaining it in the same line.
