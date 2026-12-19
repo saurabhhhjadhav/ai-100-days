@@ -30,3 +30,10 @@ if a line is filler, cut it. Never squeeze two concepts or a list of uses into o
 - Captions: 1-3 words per chunk, exactly one `*yellow` word, each chunk starts with a word that is spoken.
 - A new scene every line (the engine adds jump cuts inside long shots). Vary scene types; don't repeat the same scene twice in a row.
 - Opening frame must look good as a thumbnail: big word, phone, diagram, never an empty background.
+
+## Visual style (from Day 2): stickman world
+Scenes: `stick` (stickmen + ChatGPT-style chatbot character, pose timelines on words, enter left/right, typing bubbles,
+signs, props: cycle, emails, gpu_hot), `breakdown` (dark exploded view: presets server, gpu, model; `focus` glows the part
+being talked about), `graph` (number counts up/down with labelled milestones; `start`, `to`, `unit`, `shape: drop`).
+Welcome, end card, follow and thumbnail are stickman versions automatically.
+RULE: every line's picture shows exactly what that line says. Add a new prop when a topic needs one.

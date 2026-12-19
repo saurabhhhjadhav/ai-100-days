@@ -14,10 +14,24 @@
       "caps": "SACH *BATAO | CYCLE *CHALANA | KISI *RULEBOOK SE?",
       "scenes": [
         {
-          "type": "redx",
-          "text": "CYCLE KE 500 RULES",
-          "size": 74,
-          "at": "rulebook"
+          "type": "stick",
+          "enter": "left",
+          "x": 330,
+          "prop": "cycle",
+          "cycleX": 720,
+          "poses": [
+            {
+              "pose": "stand"
+            },
+            {
+              "pose": "think",
+              "at": "cycle"
+            }
+          ],
+          "sign": {
+            "text": "CYCLE KE 500 RULES?",
+            "at": "rulebook"
+          }
         }
       ]
     },
@@ -27,18 +41,25 @@
       "caps": "*NAHI NA | TUM *GIRE | *SAMBHLE | THODA *BETTER",
       "scenes": [
         {
-          "type": "steps",
-          "items": [
+          "type": "stick",
+          "x": 330,
+          "prop": "cycle",
+          "cycleX": 720,
+          "fallAt": "gire",
+          "poses": [
             {
-              "text": "GIRE",
+              "pose": "shrug"
+            },
+            {
+              "pose": "shock",
               "at": "gire"
             },
             {
-              "text": "SAMBHLE",
+              "pose": "stand",
               "at": "sambhle"
             },
             {
-              "text": "BETTER HUE",
+              "pose": "cheer",
               "at": "better"
             }
           ]
@@ -51,14 +72,38 @@
       "caps": "MACHINE *LEARNING | BILKUL *YAHI | GALTI KARKE *SEEKHTA",
       "scenes": [
         {
-          "type": "bigword",
-          "text": "MACHINE LEARNING",
-          "bg": "cyan"
-        },
-        {
-          "type": "xray",
-          "from": "computer",
-          "label": "GALTI → SEEKH"
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "point",
+              "at": "computer"
+            }
+          ],
+          "sign": {
+            "text": "MACHINE LEARNING",
+            "at": "machine"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI MODEL",
+            "enter": "right",
+            "poses": [
+              {
+                "pose": "shock"
+              },
+              {
+                "pose": "cheer",
+                "at": "seekhta"
+              }
+            ],
+            "bubble": {
+              "text": "Galti se seekhunga!",
+              "at": "galti"
+            }
+          }
         }
       ]
     },
@@ -68,20 +113,21 @@
       "caps": "MAAN *LO | EK *MODEL | EMAIL *SPAM | YA *NAHI?",
       "scenes": [
         {
-          "type": "compare",
-          "left": {
-            "label": "SPAM",
-            "sub": "₹10 lakh jeeto!",
-            "icon": "lock",
-            "color": "pink",
-            "at": "email"
-          },
-          "right": {
-            "label": "NORMAL",
-            "sub": "mummy ka email",
-            "icon": "chat",
-            "at": "spam"
-          }
+          "type": "stick",
+          "bg": "wall",
+          "x": 540,
+          "y": 1060,
+          "s": 0.95,
+          "prop": "emails",
+          "poses": [
+            {
+              "pose": "think"
+            },
+            {
+              "pose": "point",
+              "at": "spam"
+            }
+          ]
         }
       ]
     },
@@ -91,8 +137,24 @@
       "caps": "*HAZAARON EMAILS | PEHLE SE *LIKHA | SPAM YA *NORMAL",
       "scenes": [
         {
-          "type": "tiles",
-          "n": 100
+          "type": "stick",
+          "bg": "wall",
+          "x": 870,
+          "y": 1080,
+          "s": 0.9,
+          "prop": "emails",
+          "many": true,
+          "head": "chatbot",
+          "poses": [
+            {
+              "pose": "stand"
+            },
+            {
+              "pose": "explain",
+              "at": "likha"
+            }
+          ],
+          "label": "MODEL"
         }
       ]
     },
@@ -102,40 +164,13 @@
       "caps": "MODEL *GUESS KARTA | *GALAT HUA? | SETTINGS *BADALTA",
       "scenes": [
         {
-          "type": "network",
-          "layers": [
-            4,
-            6,
-            6,
-            2
-          ],
-          "labels": [
-            "EMAIL",
-            "MODEL",
-            "GUESS"
-          ],
-          "path": {
-            "at": "guess"
-          },
-          "outputs": [
-            {
-              "text": "SPAM 70%",
-              "hot": true,
-              "at": "guess"
-            },
-            {
-              "text": "NORMAL 30%",
-              "at": "guess"
-            }
-          ]
-        },
-        {
-          "type": "xray",
-          "from": "galat",
-          "gold": {
-            "at": "badalta"
-          },
-          "label": "SETTINGS ADJUST"
+          "type": "breakdown",
+          "preset": "model",
+          "at": "model",
+          "focus": {
+            "layer": 2,
+            "at": "settings"
+          }
         }
       ]
     },
@@ -145,21 +180,23 @@
       "caps": "*LAKHON BAAR | GUESS GALTI *SUDHAAR",
       "scenes": [
         {
-          "type": "flow",
-          "items": [
-            {
-              "text": "GUESS",
-              "at": "guess"
-            },
-            {
-              "text": "GALTI",
-              "at": "galti"
-            },
-            {
-              "text": "SUDHAAR ↻",
-              "at": "sudhaar"
-            }
-          ]
+          "type": "graph",
+          "label": "Galtiyan (error)",
+          "start": 100,
+          "to": 3,
+          "unit": "%",
+          "shape": "drop",
+          "xlabels": [
+            "Start",
+            "",
+            "Baad"
+          ],
+          "at": "aise",
+          "dur": 2.8,
+          "stick": {
+            "pose": "think",
+            "end": "cheer"
+          }
         }
       ]
     },
@@ -169,17 +206,33 @@
       "caps": "ISI KO *TRAINING | GMAIL KA *SPAM FILTER | BHI *SEEKHTA",
       "scenes": [
         {
-          "type": "stamp",
-          "text": "TRAINING",
-          "at": "training"
-        },
-        {
-          "type": "robot",
-          "from": "gmail",
-          "pose": "thumbs",
-          "pill": {
-            "text": "SPAM FILTER",
-            "at": "spam"
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "gmail"
+            }
+          ],
+          "sign": {
+            "text": "TRAINING ✓",
+            "at": "training"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "SPAM FILTER",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "seekhta"
+              }
+            ]
           }
         }
       ]
@@ -190,10 +243,21 @@
       "caps": "YAAD *RAKHO | RULES HUM *NAHI | DATA SE *KHUD",
       "scenes": [
         {
-          "type": "bigword",
-          "text": "DATA → SEEKH",
-          "sub": "rules nahi, examples",
-          "bg": "yellow"
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "point",
+              "at": "machine"
+            }
+          ],
+          "mouth": "talk",
+          "bubble": {
+            "text": "Rules nahi, DATA!",
+            "at": "data"
+          }
         }
       ]
     },

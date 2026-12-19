@@ -5,6 +5,7 @@
 import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, rnd, bigText, fillAll, line, circle, rr } from './core/lib.js';
 import * as K from './core/kit.js';
 import * as A from './core/ai.js';
+import { EXTRA } from './extra.js';
 
 const pop = (lt, a, d = 0.25) => (a == null ? 1 : lt > a ? eob(seg(lt, a, a + d)) : 0);
 const on = (lt, a) => a == null || lt > a;
@@ -361,3 +362,5 @@ export const SCENES = {
       } };
   },
 };
+
+Object.assign(SCENES, EXTRA);   // stickman style overrides welcome/endcard/follow/cover

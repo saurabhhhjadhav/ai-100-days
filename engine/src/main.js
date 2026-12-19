@@ -5,6 +5,7 @@ import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
 import { badge, setVariant } from './core/ai.js';
+import { setRoom } from './extra.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -37,7 +38,7 @@ function draw(t) {
     await document.fonts.load('900 100px Inter');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
-    setVariant(script.day || 0);
+    setVariant(script.day || 0); setRoom(script.day || 0);
     buildCaptions(script);
     const { shots, cues } = buildShots(script);
     shots.sort((a, b) => a.at - b.at);
