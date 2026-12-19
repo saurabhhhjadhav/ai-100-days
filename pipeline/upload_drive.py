@@ -29,7 +29,7 @@ def upload(path, fallback_name, title, description, tags):
     svc = service()
     fid = folder_id(svc, os.environ.get('DRIVE_FOLDER_NAME', 'AI Series - Ready to post'))
     name = (title or fallback_name).replace('/', '-').strip()
-    if not name.lower().endswith('.mp4'): name += '.mp4'
+    if name.lower().endswith('.mp4'): name = name[:-4]   # file name = YouTube title (no extension)
     body = {'name': name, 'parents': [fid], 'description': description,
             'properties': {'yt_title': (title or '')[:100], 'tags': ','.join(tags)[:100]}}
     f = svc.files().create(body=body, media_body=MediaFileUpload(str(path), mimetype='video/mp4', resumable=True), fields='id,webViewLink').execute()
