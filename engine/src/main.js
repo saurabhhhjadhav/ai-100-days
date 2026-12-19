@@ -23,13 +23,13 @@ function draw(t) {
   ctx.save(); ctx.translate(cx, cy); ctx.scale(punch * drift, punch * drift); ctx.translate(-cx, -cy);
   sh.draw(lt, d, t);
   ctx.restore();
-  badge(OP.script?.badge || '', 60, 96, clamp((t - 0.15) / 0.2));
+  if (!location.search.includes('cover=1')) badge(OP.script?.badge || '', 60, 96, clamp((t - 0.15) / 0.2));
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   if (i > 0 && lt < 0.12 && OP.script?.flash) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.55 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   // fade from / to black on the first and last 0.25 s
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.35));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
+  if (!location.search.includes('cover=1')) drawCaption(t);
 }
 
 (async () => {

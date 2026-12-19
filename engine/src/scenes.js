@@ -64,6 +64,22 @@ const POSE = {
 };
 
 export const SCENES = {
+  /** thumbnail cover (first ~0.4 s): big title, day pill, robot. {title, sub, bg} */
+  cover(p) {
+    return { cam: [540, 760], zoom: 0, note: 'cover / thumbnail', cues: [],
+      draw(lt, d, t) {
+        background(p.bg || 'yellow', 0, 0);
+        const words = String(p.title || '').toUpperCase().split(' ');
+        const lines = []; let cur = '';
+        words.forEach((w) => { if ((cur + ' ' + w).trim().length > 8 && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+        if (cur) lines.push(cur);
+        const size = lines.length > 2 ? 140 : 170;
+        lines.forEach((ln, j) => bigText(ln, 540, 330 + j * size * 1.05, size, j === lines.length - 1 ? (p.bg === 'yellow' || !p.bg ? C.cyan : C.yellow) : C.white, -0.03));
+        if (p.sub) K.pill(p.sub, 540, 330 + lines.length * size * 1.05 + 20, 52, C.ink, C.white, 1);
+        A.robot({ x: 540, y: 1260, s: 0.62, eyes: 'happy', mouth: 'grin', t: 0, armR: 2.5, armL: 0.15 });
+      } };
+  },
+
   /** Byte the robot. {bg, pose, size: full|close|small|left, pill:{text,at,color}, big:{text,at}, bubbles:[{text,at,color}], antenna} */
   robot(p, { at }) {
     const size = p.size || 'full';

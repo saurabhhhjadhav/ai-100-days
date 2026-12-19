@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE, BUILD, RENDERS, STATE = ROOT / 'engine', ROOT / 'build', ROOT / 'renders', ROOT / 'state' / 'progress.json'
 OUTRO = 0.9
+LEAD = 0.0      # seconds of silence before the voice
 norm = lambda w: re.sub(r"[^a-z0-9']+", '', w.lower())
 
 
@@ -207,13 +208,16 @@ def main():
         chars = sum(len(l['tts']) for l in ep['lines']); exp = chars / 14.0 / speed
         log(f'voice {audio_dur:.1f}s (expected ~{exp:.0f}s)')
         if not (0.45 * exp < audio_dur < 2.2 * exp): raise SystemExit('voice length looks wrong: refusing to publish')
-        sh('ffmpeg', '-v', 'error', '-y', '-i', str(mp3), '-ar', '48000', '-ac', '2', str(BUILD / 'data' / 'narration.wav'))
+        sh('ffmpeg', '-v', 'error', '-y', '-i', str(mp3), '-af', f'adelay={int(LEAD * 1000)}:all=1', '-ar', '48000', '-ac', '2', str(BUILD / 'data' / 'narration.wav'))
 
+    tts_times = [[(s0 + LEAD, e0 + LEAD) for s0, e0 in tw] for tw in tts_times]
+    audio_dur += LEAD
     words, lines = map_words(ep, tts_times)
     dur = round(max(audio_dur, lines[-1]['end']) + OUTRO, 3)
     (BUILD / 'data' / 'words.json').write_text(json.dumps(words, indent=1))
     (BUILD / 'data' / 'lines.json').write_text(json.dumps({'duration': dur, 'lines': lines}, indent=1))
     script = {k: ep[k] for k in ('badge', 'music', 'day', 'speed', 'flash') if k in ep}; script['title'] = ep.get('topic', ''); script['lines'] = ep['lines']
+    script['cover'] = ep.get('cover') or {'title': ep.get('topic', ''), 'sub': ep.get('badge', '')}
     (BUILD / 'script.json').write_text(json.dumps(script, ensure_ascii=False, indent=1))
 
     chk = sh('node', 'tools/capture.mjs', 'check', cwd=BUILD)
@@ -223,6 +227,11 @@ def main():
     RENDERS.mkdir(exist_ok=True)
     out = RENDERS / f'day-{day:03d}.mp4'
     sh('node', 'tools/capture.mjs', 'video', str(out), *(['--draft'] if a.draft else []), cwd=BUILD)
+    thumb_dir = BUILD / 'thumb'
+    r = subprocess.run(['node', 'tools/capture.mjs', 'frames', str(thumb_dir), '1.0'], cwd=BUILD, capture_output=True, text=True, env={**os.environ, 'QS': '&cover=1'})
+    thumb = RENDERS / f'day-{day:03d}-thumbnail.jpg'
+    if r.returncode == 0 and list(thumb_dir.glob('*.jpg')): shutil.copy(sorted(thumb_dir.glob('*.jpg'))[0], thumb)
+    else: log('thumbnail failed (video still fine):', (r.stderr or '')[-300:]); thumb = None
     sh('node', 'tools/capture.mjs', 'sheet', str(RENDERS / f'day-{day:03d}-sheet.jpg'), '1', '10', cwd=BUILD)
     vd = duration(out); log(f'rendered {out.name} ({vd:.1f}s, {out.stat().st_size / 1e6:.1f} MB)')
     if abs(vd - dur) > 1.0: raise SystemExit('rendered length does not match the timeline')
@@ -233,6 +242,10 @@ def main():
         post = ep.get('post', {})
         link = upload(out, f'Day {day:02d} - {ep.get("topic", "")}.mp4', post.get('title', ''), post.get('description', ''), post.get('tags', []))
         log('uploaded:', link)
+        if thumb:
+            from upload_drive import upload_thumbnail
+            try: log('thumbnail:', upload_thumbnail(thumb, f'Day {day:02d} - {ep.get("topic", "")} - thumbnail.jpg'))
+            except Exception as ex: log('thumbnail upload failed (video already posted):', ex)
         if not a.day or a.day == state['next_day']:
             state['next_day'] = day + 1
         state.setdefault('log', []).append({'day': day, 'topic': ep.get('topic'), 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'drive': link})

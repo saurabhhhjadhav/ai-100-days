@@ -6,6 +6,10 @@ import { SCENES } from './scenes.js';
 export function buildShots(script) {
   const S = [], CUES = [];
   const cue = (t, type, o = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...o });
+  if (script.cover && typeof location !== 'undefined' && location.search.includes('cover=1')) {
+    const c = SCENES.cover(script.cover, {}); c.id = 'cover'; c.at = 0;
+    return { shots: [c], cues: [] };            // thumbnail mode: the cover is the whole film
+  }
   script.lines.forEach((ln, i) => {
     const scenes = ln.scenes && ln.scenes.length ? ln.scenes : [{ type: 'robot', pose: 'talk' }];
     scenes.forEach((sc, k) => {

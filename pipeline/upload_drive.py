@@ -34,3 +34,11 @@ def upload(path, fallback_name, title, description, tags):
             'properties': {'yt_title': (title or '')[:100], 'tags': ','.join(tags)[:100]}}
     f = svc.files().create(body=body, media_body=MediaFileUpload(str(path), mimetype='video/mp4', resumable=True), fields='id,webViewLink').execute()
     return f['webViewLink']
+
+
+def upload_thumbnail(path, name):
+    """Thumbnails go to their OWN folder so the posting Zaps never see them."""
+    svc = service()
+    fid = folder_id(svc, os.environ.get('DRIVE_THUMB_FOLDER_NAME', 'AI Series - Thumbnails'))
+    f = svc.files().create(body={'name': name, 'parents': [fid]}, media_body=MediaFileUpload(str(path), mimetype='image/jpeg'), fields='webViewLink').execute()
+    return f['webViewLink']
