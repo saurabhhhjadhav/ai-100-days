@@ -1,0 +1,526 @@
+{
+  "day": 7,
+  "topic": "Data & Datasets",
+  "badge": "DAY 7 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "AI NE KUTTE KO KUTTA KYUN NAHI MAANA?",
+    "sub": "DAY 7 / 100"
+  },
+  "lines": [
+    {
+      "text": "Ek AI ko sirf safed kutton ki photos dikhao. Phir ek kaala kutta dikhao. Jawab aayega: ye kutta nahi hai!",
+      "tts": "एक AI को सिर्फ़ सफ़ेद कुत्तों की photos दिखाओ। फिर एक काला कुत्ता दिखाओ। जवाब आएगा: ये कुत्ता नहीं है!",
+      "caps": "SIRF *SAFED KUTTE | PHIR *KAALA | *KUTTA NAHI?!",
+      "scenes": [
+        {
+          "type": "gallery",
+          "tiles": [
+            {
+              "kind": "dog",
+              "color": "#FFFFFF",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#F4EBDD",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#FFFFFF",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#EFE6D6",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#FFFFFF",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#F4EBDD",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#FAF6EE",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#FFFFFF",
+              "label": "KUTTA"
+            }
+          ],
+          "showAt": "ek",
+          "test": {
+            "kind": "dog",
+            "color": "#2A2A2E",
+            "at": "kaala",
+            "answer": "KUTTA NAHI",
+            "ok": false,
+            "answerAt": "jawab"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Galti AI ki nahi thi. Galti data ki thi. AI wahi seekhta hai jo usne dekha hai.",
+      "tts": "गलती AI की नहीं थी। गलती data की थी। AI वही सीखता है जो उसने देखा है।",
+      "caps": "GALTI *DATA KI | WAHI *SEEKHTA | JO *DEKHA",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "point",
+              "at": "data"
+            }
+          ],
+          "sign": {
+            "text": "JO DEKHA, WOHI SEEKHA",
+            "at": "wahi"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI",
+            "enter": "right",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "shrug",
+                "at": "data"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Data matlab examples: photos, text, aawaz, numbers. Aur aise examples ka collection kehlata hai dataset.",
+      "tts": "Data मतलब examples: photos, text, आवाज़, numbers। और ऐसे examples का collection कहलाता है dataset।",
+      "caps": "DATA = *EXAMPLES | *PHOTOS | *TEXT | *AAWAZ | *DATASET",
+      "scenes": [
+        {
+          "type": "table",
+          "columns": [
+            "Type",
+            "Example"
+          ],
+          "widths": [
+            0.32,
+            0.68
+          ],
+          "labelCol": 0,
+          "rows": [
+            [
+              "Photo",
+              "billi.jpg"
+            ],
+            [
+              "Text",
+              "\"Aaj mausam achha hai\""
+            ],
+            [
+              "Aawaz",
+              "voice_note.mp3"
+            ],
+            [
+              "Number",
+              "₹45,000 salary"
+            ]
+          ],
+          "rowsAt": [
+            "photos",
+            "text",
+            "aawaz",
+            "numbers"
+          ],
+          "title": {
+            "text": "DATASET",
+            "at": "dataset"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Jaise spam dataset mein har row ek email hai, aur saath mein uska sahi jawab, jise label kehte hain.",
+      "tts": "जैसे spam dataset में हर row एक email है, और साथ में उसका सही जवाब, जिसे label कहते हैं।",
+      "caps": "HAR *ROW | SAHI *JAWAB | *LABEL",
+      "scenes": [
+        {
+          "type": "table",
+          "columns": [
+            "Email",
+            "Label"
+          ],
+          "rows": [
+            [
+              "Aapne ₹10 lakh jeete!!!",
+              "SPAM"
+            ],
+            [
+              "Kal meeting 11 baje",
+              "NORMAL"
+            ],
+            [
+              "Free iPhone, click karo",
+              "SPAM"
+            ],
+            [
+              "Mummy: khana kha liya?",
+              "NORMAL"
+            ]
+          ],
+          "rowsAt": [
+            "jaise",
+            "har",
+            "email",
+            "saath"
+          ],
+          "labelAt": "label",
+          "title": {
+            "text": "SPAM DATASET",
+            "at": "jaise"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Famous dataset ImageNet mein 1 crore 40 lakh se zyada photos hain, aur har photo pe insaano ne haath se label lagaya.",
+      "tts": "Famous dataset ImageNet में 1 करोड़ 40 लाख से ज़्यादा photos हैं, और हर photo पे इंसानों ने हाथ से label लगाया।",
+      "caps": "*IMAGENET | 1 CRORE *40 LAKH | HAATH SE *LABEL",
+      "scenes": [
+        {
+          "type": "gallery",
+          "many": true,
+          "tiles": [
+            {
+              "kind": "dog",
+              "color": "#E8B25C"
+            },
+            {
+              "kind": "cat",
+              "color": "#F2A65A"
+            },
+            {
+              "kind": "dog",
+              "color": "#2A2A2E"
+            },
+            {
+              "kind": "cat",
+              "color": "#8A8F99"
+            },
+            {
+              "kind": "dog",
+              "color": "#FFFFFF"
+            },
+            {
+              "kind": "cat",
+              "color": "#2A2A2E"
+            },
+            {
+              "kind": "dog",
+              "color": "#B07A45"
+            },
+            {
+              "kind": "cat",
+              "color": "#F4EBDD"
+            },
+            {
+              "kind": "dog",
+              "color": "#8A8F99"
+            },
+            {
+              "kind": "cat",
+              "color": "#E8B25C"
+            },
+            {
+              "kind": "dog",
+              "color": "#7A4E25"
+            }
+          ],
+          "showAt": "famous",
+          "count": {
+            "text": "14,000,000+ photos",
+            "at": "crore"
+          }
+        }
+      ]
+    },
+    {
+      "text": "2012 mein isi dataset pe AlexNet ne record toda. Galti 26 se seedha 15 percent. Wahin se deep learning ki lehar shuru hui.",
+      "tts": "2012 में इसी dataset पे AlexNet ने record तोड़ा। गलती 26 से सीधा 15 percent। वहीं से deep learning की लहर शुरू हुई।",
+      "caps": "*2012 | *ALEXNET | GALTI *26 → 15% | DEEP LEARNING KI *LEHAR",
+      "scenes": [
+        {
+          "type": "graph",
+          "label": "Galti (top-5 error)",
+          "unit": "%",
+          "start": 26,
+          "to": 15,
+          "shape": "drop",
+          "points": [
+            [
+              0,
+              26
+            ],
+            [
+              1,
+              15
+            ]
+          ],
+          "xlabels": [
+            "Doosra best",
+            "",
+            "AlexNet"
+          ],
+          "at": "2012",
+          "dur": 2.2,
+          "milestones": [
+            {
+              "x": 0.0,
+              "label": "Doosra best",
+              "sub": "26%"
+            },
+            {
+              "x": 1.0,
+              "label": "AlexNet",
+              "sub": "15%"
+            }
+          ],
+          "stick": {
+            "pose": "think",
+            "end": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Par dhyaan rakho: data mein galti, toh AI mein galti. Agar labels galat hain, model wahi galti ratt leta hai.",
+      "tts": "पर ध्यान रखो: data में गलती, तो AI में गलती। अगर labels गलत हैं, model वही गलती रट लेता है।",
+      "caps": "DATA MEIN *GALTI | LABELS *GALAT | WAHI GALTI *RATT",
+      "scenes": [
+        {
+          "type": "table",
+          "columns": [
+            "Email",
+            "Label"
+          ],
+          "rows": [
+            [
+              "Aapne ₹10 lakh jeete!!!",
+              "SPAM"
+            ],
+            [
+              "Kal meeting 11 baje",
+              "NORMAL"
+            ],
+            [
+              "Free iPhone, click karo",
+              "NORMAL"
+            ],
+            [
+              "Mummy: khana kha liya?",
+              "NORMAL"
+            ]
+          ],
+          "instant": true,
+          "labelAt": "par",
+          "bad": {
+            "row": 2,
+            "at": "galat",
+            "tag": "GALAT LABEL!"
+          },
+          "title": {
+            "text": "SPAM DATASET",
+            "at": "par"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Isko kehte hain garbage in, garbage out. Kachra daaloge, toh kachra hi niklega.",
+      "tts": "इसको कहते हैं garbage in, garbage out। कचरा डालोगे, तो कचरा ही निकलेगा।",
+      "caps": "*GARBAGE IN | *GARBAGE OUT | KACHRA *NIKLEGA",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "shrug",
+              "at": "kachra"
+            }
+          ],
+          "sign": {
+            "text": "GARBAGE IN → GARBAGE OUT",
+            "at": "garbage"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "shock",
+                "at": "out"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Ab wapas apne kutte pe aao. Data mein har rang ke kutte daalo, aur AI ab sahi pehchaanta hai.",
+      "tts": "अब वापस अपने कुत्ते पे आओ। Data में हर रंग के कुत्ते डालो, और AI अब सही पहचानता है।",
+      "caps": "WAPAS *KUTTE PE | HAR *RANG KE | AB *SAHI",
+      "scenes": [
+        {
+          "type": "gallery",
+          "tiles": [
+            {
+              "kind": "dog",
+              "color": "#FFFFFF",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#2A2A2E",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#B07A45",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#E8B25C",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#8A8F99",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#2A2A2E",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#F4EBDD",
+              "label": "KUTTA"
+            },
+            {
+              "kind": "dog",
+              "color": "#7A4E25",
+              "label": "KUTTA"
+            }
+          ],
+          "showAt": "ab",
+          "test": {
+            "kind": "dog",
+            "color": "#2A2A2E",
+            "at": "aur",
+            "answer": "KUTTA! 96%",
+            "ok": true,
+            "answerAt": "sahi"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: AI utna hi achha hai, jitna uska data.",
+      "tts": "तो याद रखो: AI उतना ही अच्छा है, जितना उसका data।",
+      "caps": "YAAD *RAKHO | UTNA HI *ACHHA | JITNA USKA *DATA",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "data"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "data"
+              }
+            ],
+            "bubble": {
+              "text": "Achha data = achha AI!",
+              "at": "achha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: Supervised Learning, yaani teacher ke saath padhai. Follow karo!",
+      "tts": "कल: Supervised Learning, यानी teacher के साथ पढ़ाई। Follow करो!",
+      "caps": "*KAL | *SUPERVISED LEARNING | TEACHER KE *SAATH | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 7,
+          "to": 8,
+          "pill": "SUPERVISED LEARNING",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "ImageNet: ~14 million labelled images, Deng et al., 2009 / image-net.org",
+    "AlexNet ILSVRC-2012 top-5 error 15.3% vs 26.2% runner-up: Krizhevsky et al., 2012"
+  ],
+  "post": {
+    "title": "AI ne kaale kutte ko kutta kyun nahi maana? Data & Datasets | Day 7/100 #shorts",
+    "description": "Day 7/100: Data & Datasets. AI wahi seekhta hai jo dekhta hai: labels, ImageNet ki 1.4 crore photos, aur garbage in, garbage out. Kal: Supervised Learning! #AI #Data #MachineLearning #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "Data",
+      "Dataset",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

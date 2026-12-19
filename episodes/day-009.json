@@ -1,0 +1,258 @@
+{
+  "day": 9,
+  "topic": "Unsupervised Learning",
+  "badge": "DAY 9 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "BINA TEACHER KE PADHAI: UNSUPERVISED LEARNING",
+    "sub": "DAY 9 / 100"
+  },
+  "lines": [
+    {
+      "text": "3 second mein batao: in dots ke kitne group hain? Koi label nahi, koi naam nahi.",
+      "tts": "3 second में बताओ: इन dots के कितने group हैं? कोई label नहीं, कोई नाम नहीं।",
+      "caps": "*3 SECOND | KITNE *GROUP? | KOI *LABEL NAHI",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "3",
+          "k": 3,
+          "n": 30,
+          "axes": [
+            "kab order karte",
+            "kitna kharch"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tumne turant teen group dekh liye na? Bas, yahi kaam unsupervised learning karta hai.",
+      "tts": "तुमने तुरंत तीन group देख लिए ना? बस, यही काम unsupervised learning करता है।",
+      "caps": "*TEEN GROUP | YAHI *UNSUPERVISED | LEARNING *KARTA HAI",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "tumne",
+          "groupAt": "teen",
+          "k": 3,
+          "n": 30,
+          "axes": [
+            "kab order karte",
+            "kitna kharch"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Kal humne dekha supervised learning, jisme har example ka jawab diya jaata hai. Yahan koi jawab nahi. Bas data.",
+      "tts": "कल हमने देखा supervised learning, जिसमें हर example का जवाब दिया जाता है। यहाँ कोई जवाब नहीं। बस data।",
+      "caps": "KAL: *SUPERVISED | YAHAN *KOI JAWAB NAHI | BAS *DATA",
+      "scenes": [
+        {
+          "type": "versus",
+          "left": {
+            "title": "SUPERVISED",
+            "at": "supervised",
+            "color": "#8E44AD"
+          },
+          "right": {
+            "title": "UNSUPERVISED",
+            "at": "yahan",
+            "color": "#10A37F"
+          },
+          "rows": [
+            {
+              "label": "data",
+              "l": "Example + Jawab",
+              "r": "Sirf Example",
+              "lat": "jisme",
+              "rat": "yahan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Model khud dhoondhta hai ki kaun se dots ek jaise hain, aur unhe ek group mein daal deta hai. Isse kehte hain clustering.",
+      "tts": "Model खुद ढूंढता है कि कौन से dots एक जैसे हैं, और उन्हें एक group में डाल देता है। इसे कहते हैं clustering।",
+      "caps": "MODEL *KHUD | EK *JAISE | EK *GROUP | *CLUSTERING",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "model",
+          "groupAt": "group",
+          "groupNames": [
+            "GROUP A",
+            "GROUP B",
+            "GROUP C"
+          ],
+          "k": 3,
+          "n": 30,
+          "axes": [
+            "kab order karte",
+            "kitna kharch"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Jaise koi shopping app apne customers ko groups mein baant-ta hai: raat ko order karne wale, weekend wale, aur discount dhoondhne wale.",
+      "tts": "जैसे कोई shopping app अपने customers को groups में बाँटता है: रात को order करने वाले, weekend वाले, और discount ढूंढने वाले।",
+      "caps": "SHOPPING *APP | *CUSTOMERS | *RAAT KO | *WEEKEND | *DISCOUNT",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "jaise",
+          "groupAt": "groups",
+          "groupNames": [
+            "RAAT KO",
+            "WEEKEND",
+            "DISCOUNT"
+          ],
+          "k": 3,
+          "n": 30,
+          "axes": [
+            "kab order karte",
+            "kitna kharch"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aur kisi ne pehle se nahi bataya tha ki ye groups hain. Model ne data mein khud pattern dhoondha.",
+      "tts": "और किसी ने पहले से नहीं बताया था कि ये groups हैं। Model ने data में खुद pattern ढूंढा।",
+      "caps": "PEHLE SE *NAHI BATAYA | KHUD *PATTERN",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "shrug"
+            },
+            {
+              "pose": "point",
+              "at": "model"
+            }
+          ],
+          "stick2": {
+            "head": "chatbot",
+            "label": "MODEL",
+            "poses": [
+              {
+                "pose": "think"
+              },
+              {
+                "pose": "cheer",
+                "at": "pattern"
+              }
+            ],
+            "bubble": {
+              "text": "Pattern mil gaya!",
+              "at": "pattern"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Isi tarah bank ajeeb transactions pakadte hain. Jo payment kisi group mein fit nahi hoti, woh shak ke ghere mein.",
+      "tts": "इसी तरह bank अजीब transactions पकड़ते हैं। जो payment किसी group में fit नहीं होती, वो शक के घेरे में।",
+      "caps": "AJEEB *TRANSACTIONS | GROUP MEIN *FIT NAHI | *SHAK",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "isi",
+          "groupAt": "isi",
+          "point": {
+            "at": "jo",
+            "x": 0.94,
+            "y": 0.5,
+            "cls": 1,
+            "answer": "SHAK! FRAUD?",
+            "ok": false,
+            "answerAt": "shak"
+          },
+          "k": 3,
+          "n": 30,
+          "axes": [
+            "payment ka time",
+            "amount"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: supervised mein jawab diye jaate hain. Unsupervised mein model khud groups dhoondhta hai.",
+      "tts": "तो याद रखो: supervised में जवाब दिए जाते हैं। Unsupervised में model खुद groups ढूंढता है।",
+      "caps": "SUPERVISED: *JAWAB DIYE | UNSUPERVISED: *KHUD DHOONDHO",
+      "scenes": [
+        {
+          "type": "versus",
+          "left": {
+            "title": "SUPERVISED",
+            "at": "toh",
+            "color": "#8E44AD"
+          },
+          "right": {
+            "title": "UNSUPERVISED",
+            "at": "toh",
+            "color": "#10A37F"
+          },
+          "rows": [
+            {
+              "label": "teacher",
+              "l": "Haan",
+              "r": "Nahi",
+              "lat": "supervised",
+              "rat": "unsupervised"
+            },
+            {
+              "label": "kaam",
+              "l": "Jawab seekho",
+              "r": "Group dhoondho",
+              "lat": "jawab",
+              "rat": "groups"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Kal: AI jo galti karke seekhta hai, inaam aur saza se. Reinforcement Learning. Follow karo!",
+      "tts": "कल: AI जो गलती करके सीखता है, इनाम और सज़ा से। Reinforcement Learning। Follow करो!",
+      "caps": "*KAL | INAAM AUR *SAZA | *REINFORCEMENT | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 9,
+          "to": 10,
+          "pill": "REINFORCEMENT LEARNING",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Unsupervised learning, clustering and anomaly detection: standard definitions (e.g. scikit-learn docs)"
+  ],
+  "post": {
+    "title": "Bina teacher ke padhai: Unsupervised Learning | Day 9/100 AI Concepts #shorts",
+    "description": "Day 9/100: Unsupervised Learning. Koi label nahi, model khud groups dhoondhta hai: clustering, customer groups, aur fraud pakadna. Kal: Reinforcement Learning! #AI #MachineLearning #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "UnsupervisedLearning",
+      "Clustering",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

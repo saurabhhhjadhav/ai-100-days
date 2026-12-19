@@ -91,8 +91,9 @@ function poseAt(list, lt) {
 /** speech bubble that types its text */
 function typeBubble(text, x, y, size, lt, a, tail = -1) {
   if (lt < a) return; const q = eob(clamp((lt - a) / 0.25)), n = Math.ceil(clamp((lt - a) / Math.max(0.4, text.length * 0.045)) * text.length);
+  ctx.font = `900 ${size}px Inter`; const w = ctx.measureText(text).width + size * 1.3, h = size * 2;
+  x = Math.max(60 + w / 2, Math.min(1020 - w / 2, x));
   ctx.save(); ctx.translate(x, y); ctx.scale(q, q); ctx.font = `900 ${size}px Inter`;
-  const w = ctx.measureText(text).width + size * 1.3, h = size * 2;
   rr(-w / 2, -h / 2, w, h, h * 0.45); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(tail * w * 0.18, h / 2 - 5); ctx.lineTo(tail * w * 0.34, h / 2 + size * 0.75); ctx.lineTo(tail * w * 0.02, h / 2 - 5); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(tail > 0 ? 0 : -w * 0.2, h / 2 - 12, w * 0.2, 9);
@@ -292,7 +293,7 @@ export const EXTRA = {
         if (p.bubble) typeBubble(p.bubble.text, p.bubble.x || 540, p.bubble.y || 420, p.bubble.size || 60, lt, ba, p.bubble.tail || -1);
         if (p.stick2?.bubble) typeBubble(p.stick2.bubble.text, 700, 600, 54, lt, b2, 1);
         if (p.sign) { const q = pop(lt, sa); if (q > 0) { ctx.save(); ctx.translate(540, 330); ctx.rotate(-0.04 + Math.sin(lt * 2) * 0.01); ctx.scale(q, q);
-          ctx.font = '900 64px Inter'; const w = ctx.measureText(p.sign.text).width + 90;
+          ctx.font = '900 64px Inter'; const w = ctx.measureText(p.sign.text).width + 90; const fit = Math.min(1, 860 / w); ctx.scale(fit, fit);
           rr(-w / 2 + 10, -70, w, 160, 22); ctx.fillStyle = INK; ctx.fill(); rr(-w / 2, -80, w, 160, 22); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
           ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.sign.text, 0, 4); ctx.restore(); } }
       } };

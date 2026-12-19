@@ -1,0 +1,426 @@
+{
+  "day": 10,
+  "topic": "Reinforcement Learning",
+  "badge": "DAY 10 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "AI NE KHUD SE KHEL KAR CHAMPION KO KAISE HARAYA?",
+    "sub": "DAY 10 / 100"
+  },
+  "lines": [
+    {
+      "text": "AlphaGo Zero ko kisi insaan ne Go ka ek bhi move nahi sikhaya. Phir bhi teen din mein usne purane champion AI ko 100-0 se hara diya.",
+      "tts": "AlphaGo Zero को किसी इंसान ने Go का एक भी move नहीं सिखाया। फिर भी तीन दिन में उसने पुराने champion AI को 100-0 से हरा दिया।",
+      "caps": "*ALPHAGO ZERO | EK BHI *MOVE NAHI | TEEN *DIN | *100-0",
+      "scenes": [
+        {
+          "type": "versus",
+          "left": {
+            "title": "ALPHAGO ZERO",
+            "at": "alphago",
+            "color": "#10A37F"
+          },
+          "right": {
+            "title": "PURANA CHAMPION",
+            "at": "alphago",
+            "color": "#E5534B"
+          },
+          "rows": [
+            {
+              "label": "insaan se seekhe moves",
+              "l": "0",
+              "r": "Crore-on",
+              "lat": "ek",
+              "rat": "move"
+            },
+            {
+              "label": "training",
+              "l": "3 din",
+              "r": "Mahino",
+              "lat": "teen",
+              "rat": "din"
+            },
+            {
+              "label": "match",
+              "l": "100 jeet",
+              "r": "0 jeet",
+              "lat": "100-0",
+              "rat": "100-0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Toh seekha kaise? Khud se laakhon games khel kar. Jeeta toh inaam, haara toh saza.",
+      "tts": "तो सीखा कैसे? खुद से लाखों games खेल कर। जीता तो इनाम, हारा तो सज़ा।",
+      "caps": "SEEKHA *KAISE? | LAAKHON *GAMES | JEETA: *INAAM | HAARA: *SAZA",
+      "scenes": [
+        {
+          "type": "loop",
+          "rounds": 4900000,
+          "errFrom": 80,
+          "errTo": 8,
+          "dur": 4.0
+        }
+      ]
+    },
+    {
+      "text": "Isse kehte hain reinforcement learning. Na examples, na jawab. Bas ek agent, ek duniya, aur score.",
+      "tts": "इसे कहते हैं reinforcement learning। ना examples, ना जवाब। बस एक agent, एक दुनिया, और score।",
+      "caps": "*REINFORCEMENT | NA *JAWAB | EK *AGENT | AUR *SCORE",
+      "scenes": [
+        {
+          "type": "gridworld",
+          "goalValue": 50,
+          "tries": [
+            {
+              "at": "agent",
+              "path": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Socho ek robot ek maze mein hai. Pehli baar woh seedha gaddhe mein gira: minus 10.",
+      "tts": "सोचो एक robot एक maze में है। पहली बार वो सीधा गड्ढे में गिरा: minus 10।",
+      "caps": "EK *ROBOT | *MAZE MEIN | *GADDHE MEIN | MINUS *10",
+      "scenes": [
+        {
+          "type": "gridworld",
+          "goalValue": 50,
+          "tries": [
+            {
+              "at": "pehli",
+              "path": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "fail": true
+            }
+          ],
+          "speed": 3.5
+        }
+      ]
+    },
+    {
+      "text": "Doosri baar thoda aage gaya. Teesri baar, aur aage. Har galti se woh seekh raha hai ki kaunsa raasta achha hai.",
+      "tts": "दूसरी बार थोड़ा आगे गया। तीसरी बार, और आगे। हर गलती से वो सीख रहा है कि कौनसा रास्ता अच्छा है।",
+      "caps": "*DOOSRI BAAR | *TEESRI BAAR | HAR *GALTI SE | ACHHA *RAASTA",
+      "scenes": [
+        {
+          "type": "gridworld",
+          "goalValue": 50,
+          "tryBase": 1,
+          "scoreBase": -10,
+          "tries": [
+            {
+              "at": "doosri",
+              "path": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "fail": true
+            },
+            {
+              "at": "teesri",
+              "path": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aur hazaaron tries ke baad, woh seedha khazane tak pahunchta hai. Bina kisi ke bataye.",
+      "tts": "और हज़ारों tries के बाद, वो सीधा ख़ज़ाने तक पहुँचता है। बिना किसी के बताए।",
+      "caps": "HAZAARON *TRIES | SEEDHA *KHAZANE TAK | BINA *BATAYE",
+      "scenes": [
+        {
+          "type": "gridworld",
+          "goalValue": 50,
+          "score": false,
+          "tryBase": 4999,
+          "speed": 7,
+          "tries": [
+            {
+              "at": "woh",
+              "path": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Yahi tareeka robots ko chalna sikhata hai, games jitwata hai, aur ChatGPT ko bhi behtar banata hai, jab insaan uske jawabon ko rate karte hain.",
+      "tts": "यही तरीका robots को चलना सिखाता है, games जितवाता है, और ChatGPT को भी बेहतर बनाता है, जब इंसान उसके जवाबों को rate करते हैं।",
+      "caps": "*ROBOTS CHALNA | *GAMES | *CHATGPT BHI | JAWABON KO *RATE",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "point",
+              "at": "chatgpt"
+            },
+            {
+              "pose": "cheer",
+              "at": "rate"
+            }
+          ],
+          "sign": {
+            "text": "ROBOTS · GAMES · CHATGPT",
+            "at": "robots"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "ChatGPT",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "rate"
+              }
+            ],
+            "bubble": {
+              "text": "Achha jawab? +1 reward",
+              "at": "rate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: reinforcement learning matlab try karo, score dekho, aur behtar ho jao. Bilkul tumhari tarah.",
+      "tts": "तो याद रखो: reinforcement learning मतलब try करो, score देखो, और बेहतर हो जाओ। बिल्कुल तुम्हारी तरह।",
+      "caps": "TRY *KARO | SCORE *DEKHO | *BEHTAR HO JAO | BILKUL *TUMHARI TARAH",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "behtar"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "AGENT",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "behtar"
+              }
+            ],
+            "bubble": {
+              "text": "Try → Score → Better!",
+              "at": "score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: aakhir ye model hota kya hai? Ek file? Ek dimaag? Follow karo!",
+      "tts": "कल: आख़िर ये model होता क्या है? एक file? एक दिमाग? Follow करो!",
+      "caps": "*KAL | MODEL HOTA *KYA HAI? | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 10,
+          "to": 11,
+          "pill": "MODEL KYA HAI?",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "AlphaGo Zero: no human game data; after 3 days (~4.9M self-play games) beat AlphaGo Lee 100-0. Silver et al., Nature, 2017",
+    "ChatGPT trained with RLHF: OpenAI, 2022"
+  ],
+  "post": {
+    "title": "AI ne khud se khel kar champion ko kaise haraya? Reinforcement Learning | Day 10/100 #shorts",
+    "description": "Day 10/100: Reinforcement Learning. Na examples, na jawab: bas try karo, inaam ya saza, aur behtar ho jao. AlphaGo Zero, robots aur ChatGPT. Kal: Model kya hai? #AI #ReinforcementLearning #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "ReinforcementLearning",
+      "AlphaGo",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "day": 6,
+  "topic": "Training vs Inference",
+  "badge": "DAY 6 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "AI SEEKHTA KAB HAI?",
+    "sub": "DAY 6 / 100"
+  },
+  "lines": [
+    {
+      "text": "GPT-4 ko train karne mein 100 million dollar se zyada lage. Par tumhare ek sawaal ka jawab? Bas kuch second.",
+      "tts": "GPT-4 को train करने में 100 million dollar से ज़्यादा लगे। पर तुम्हारे एक सवाल का जवाब? बस कुछ second।",
+      "caps": "GPT-4: *$100 MILLION | TUMHARE *SAWAAL? | BAS *KUCH SECOND",
+      "scenes": [
+        {
+          "type": "versus",
+          "big": true,
+          "left": {
+            "title": "GPT-4 BANANA",
+            "at": "gpt-4",
+            "color": "#E5534B"
+          },
+          "right": {
+            "title": "TUMHARA SAWAAL",
+            "at": "tumhare",
+            "color": "#10A37F"
+          },
+          "rows": [
+            {
+              "l": "$100M+",
+              "r": "2 sec",
+              "lat": "100",
+              "rat": "bas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Kyunki har AI ki zindagi ke do alag phase hote hain: training, aur inference.",
+      "tts": "क्योंकि हर AI की ज़िंदगी के दो अलग phase होते हैं: training, और inference।",
+      "caps": "DO ALAG *PHASE | *TRAINING | AUR *INFERENCE",
+      "scenes": [
+        {
+          "type": "versus",
+          "head": {
+            "text": "AI KI ZINDAGI: 2 PHASE",
+            "at": "kyunki"
+          },
+          "left": {
+            "title": "TRAINING",
+            "at": "training",
+            "pose": "type",
+            "label": "PADHAI"
+          },
+          "right": {
+            "title": "INFERENCE",
+            "at": "inference",
+            "label": "EXAM"
+          },
+          "rows": []
+        }
+      ]
+    },
+    {
+      "text": "Training matlab padhai. Model lakhon examples dekhta hai, guess karta hai, galti pakadta hai, aur weights theek karta hai.",
+      "tts": "Training मतलब पढ़ाई। Model लाखों examples देखता है, guess करता है, गलती पकड़ता है, और weights ठीक करता है।",
+      "caps": "TRAINING = *PADHAI | LAKHON *EXAMPLES | GALTI *PAKADTA | WEIGHTS *THEEK",
+      "scenes": [
+        {
+          "type": "loop",
+          "rounds": 1000000,
+          "errFrom": 70,
+          "errTo": 4,
+          "dur": 4.0
+        }
+      ]
+    },
+    {
+      "text": "Ye kaam hazaaron GPUs pe hafton, balki mahino tak chalta hai.",
+      "tts": "ये काम हज़ारों GPUs पे हफ़्तों, बल्कि महीनों तक चलता है।",
+      "caps": "HAZAARON *GPUS | HAFTON, *MAHINO TAK",
+      "scenes": [
+        {
+          "type": "breakdown",
+          "preset": "gpu",
+          "at": "hazaaron"
+        }
+      ]
+    },
+    {
+      "text": "GPT-3 ki training mein lagbhag 1,300 megawatt-hour bijli lagi, jitni sau se zyada American ghar poore saal mein use karte hain.",
+      "tts": "GPT-3 की training में लगभग 1,300 megawatt-hour बिजली लगी, जितनी सौ से ज़्यादा American घर पूरे साल में use करते हैं।",
+      "caps": "*1,300 MWh | BIJLI *LAGI | SAU SE *ZYADA GHAR | POORE *SAAL",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "wall",
+          "x": 200,
+          "y": 1040,
+          "s": 0.95,
+          "look": 1,
+          "prop": "gpu_hot",
+          "poses": [
+            {
+              "pose": "shock"
+            },
+            {
+              "pose": "fan",
+              "at": "bijli"
+            }
+          ],
+          "sign": {
+            "text": "≈1,300 MWh BIJLI",
+            "at": "1,300"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Training ke baad weights freeze ho jaate hain. Model ab aur nahi seekhta, bas use hota hai.",
+      "tts": "Training के बाद weights freeze हो जाते हैं। Model अब और नहीं सीखता, बस use होता है।",
+      "caps": "WEIGHTS *FREEZE | AUR *NAHI SEEKHTA | BAS *USE",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "weights": {
+            "at": "training"
+          },
+          "freeze": {
+            "at": "freeze"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Aur yahi hai inference, yaani exam ka din. Tum sawaal puchte ho, model apne seekhe hue weights se jawab nikaalta hai.",
+      "tts": "और यही है inference, यानी exam का दिन। तुम सवाल पूछते हो, model अपने सीखे हुए weights से जवाब निकालता है।",
+      "caps": "YAHI *INFERENCE | EXAM KA *DIN | TUM *SAWAAL | WEIGHTS SE *JAWAB",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "input": {
+            "kind": "cat",
+            "at": "tum"
+          },
+          "weights": {
+            "at": "aur"
+          },
+          "pulse": [
+            "model"
+          ],
+          "labels": [
+            {
+              "text": "INFERENCE",
+              "at": "inference"
+            }
+          ],
+          "outputs": [
+            {
+              "text": "BILLI",
+              "value": 0.95,
+              "at": "jawab"
+            },
+            {
+              "text": "KUTTA",
+              "value": 0.05,
+              "at": "jawab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Har baar jab tum ChatGPT se kuch puchte ho, ya phone tumhara chehra pehchanta hai, woh inference hai. Kuch hi pal mein.",
+      "tts": "हर बार जब तुम ChatGPT से कुछ पूछते हो, या phone तुम्हारा चेहरा पहचानता है, वो inference है। कुछ ही पल में।",
+      "caps": "*CHATGPT SE | PHONE KA *CHEHRA | WOH *INFERENCE | KUCH HI *PAL",
+      "scenes": [
+        {
+          "type": "phones",
+          "apps": [
+            {
+              "kind": "chat",
+              "label": "ChatGPT",
+              "at": "chatgpt"
+            },
+            {
+              "kind": "face",
+              "label": "Face unlock",
+              "at": "chehra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: training ek baar, mahino tak, crore-on ka kharcha. Inference har sawaal pe, pal bhar mein, bahut sasta.",
+      "tts": "तो याद रखो: training एक बार, महीनों तक, करोड़ों का खर्चा। Inference हर सवाल पे, पल भर में, बहुत सस्ता।",
+      "caps": "TRAINING *EK BAAR | CRORE-ON KA *KHARCHA | INFERENCE *HAR SAWAAL | BAHUT *SASTA",
+      "scenes": [
+        {
+          "type": "versus",
+          "left": {
+            "title": "TRAINING",
+            "at": "toh"
+          },
+          "right": {
+            "title": "INFERENCE",
+            "at": "toh"
+          },
+          "rows": [
+            {
+              "label": "kitni baar",
+              "l": "Ek baar",
+              "r": "Har sawaal",
+              "lat": "training",
+              "rat": "inference"
+            },
+            {
+              "label": "time",
+              "l": "Mahine",
+              "r": "Pal bhar",
+              "lat": "mahino",
+              "rat": "pal"
+            },
+            {
+              "label": "kharcha",
+              "l": "Crore-on",
+              "r": "Bahut sasta",
+              "lat": "crore-on",
+              "rat": "sasta"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Kal: AI ka khana, yaani data aur datasets. Follow karo!",
+      "tts": "कल: AI का खाना, यानी data और datasets। Follow करो!",
+      "caps": "*KAL | AI KA *KHANA | *DATASETS | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 6,
+          "to": 7,
+          "pill": "DATA & DATASETS",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "GPT-4 training cost over $100 million: Sam Altman, Wired, April 2023",
+    "GPT-3 training ≈1,287 MWh: Patterson et al., 2021 (Google/Berkeley)",
+    "Average US home ≈10.5 MWh per year: US EIA"
+  ],
+  "post": {
+    "title": "AI seekhta kab hai, jawab kab deta hai? Training vs Inference | Day 6/100 #shorts",
+    "description": "Day 6/100: Training vs Inference. Training = mahino ki padhai, crore-on ka kharcha. Inference = exam ka din, har sawaal pe pal bhar mein jawab. Kal: Data & Datasets! #AI #MachineLearning #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "Training",
+      "Inference",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

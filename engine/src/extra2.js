@@ -323,7 +323,7 @@ export const EXTRA3 = {
         fillAll('#EEF2FB'); ctx.fillStyle = '#D9E0EE'; ctx.fillRect(-300, 1170, W + 600, 900); line([[-300, 1170], [W + 300, 1170]], INK, 10);
         apps.forEach((q, i) => {
           const s0 = lt > q.a ? eob(seg(lt, q.a, q.a + 0.35)) : 0; if (s0 <= 0) return;
-          const x = 200 + i * 340, y = 640 - (i === 1 ? 40 : 0);
+          const x = 540 + (i - (apps.length - 1) / 2) * 340, y = 640 - (apps.length === 3 && i === 1 ? 40 : 0);
           ctx.save(); ctx.translate(x, y + (1 - s0) * 300); ctx.rotate((i - 1) * 0.05); ctx.globalAlpha = clamp(s0 * 1.5);
           rr(-140 + 8, -270 + 10, 280, 540, 36); ctx.fillStyle = INK; ctx.fill(); rr(-140, -270, 280, 540, 36); ctx.fillStyle = '#2C3348'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
           rr(-122, -248, 244, 496, 24); ctx.fillStyle = '#FFFFFF'; ctx.fill();
@@ -339,6 +339,10 @@ export const EXTRA3 = {
           if (q.kind === 'voice') { circle(0, -90, 60, '#4FA3E8'); rr(-18, -130, 36, 64, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); line([[0, -60], [0, -45]], '#FFFFFF', 6);
             for (let k = 0; k < 9; k++) { const h = 20 + 60 * Math.abs(Math.sin(lt * 8 + k * 0.9)); rr(-96 + k * 22, 40 - h / 2, 14, h, 7); ctx.fillStyle = '#4FA3E8'; ctx.fill(); }
             ctx.font = '800 28px Inter'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('"Kal ka mausam?"', 0, 150); }
+          if (q.kind === 'chat') { rr(-110, -232, 220, 44, 10); ctx.fillStyle = '#F0F2F6'; ctx.fill(); ctx.font = '800 22px Inter'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ChatGPT', 0, -210);
+            rr(-30, -160, 140, 62, 18); ctx.fillStyle = '#2F7CF6'; ctx.fill(); ctx.font = '700 20px Inter'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left'; ctx.fillText(q.ask || 'Capital of', -18, -140); ctx.fillText(q.ask2 || 'Japan?', -18, -116);
+            if (ll > 0.5) { rr(-110, -70, 170, 62, 18); ctx.fillStyle = '#E9ECF2'; ctx.fill(); ctx.fillStyle = INK; const rep = q.reply || 'Tokyo.'; ctx.font = '700 22px Inter'; ctx.fillText(rep.slice(0, Math.floor((ll - 0.5) * 18)), -96, -39); }
+            if (ll > 0.9) { ctx.font = '800 22px Inter'; ctx.fillStyle = '#10A37F'; ctx.textAlign = 'center'; ctx.fillText(q.ms || '⚡ 0.4 sec', 0, 60); } }
           ctx.restore();
           ctx.globalAlpha = clamp(s0); K.pill(q.label, x, 960, 34, INK, '#FFFFFF', 1); ctx.globalAlpha = 1;
         });
@@ -352,9 +356,9 @@ export const EXTRA3 = {
     const A = (w, d) => (w == null ? null : at(w, d));
     const lab = (p.labels || []).map((q) => ({ ...q, a: A(q.at, 0.3) }));
     const ia = p.input ? A(p.input.at, 0.2) : null, wa = p.weights ? A(p.weights.at, 0.8) : null, fa = p.formula ? A(p.formula.at, 1) : null, ta = p.train ? A(p.train.at, 0.5) : null;
-    const pulses = (p.pulse || []).map((w) => A(w, 0.5));
+    const pulses = (p.pulse || []).map((w) => A(w, 0.5)); const fz = p.freeze ? A(p.freeze.at, 0.8) : null; const back = (p.backward || []).map((w) => A(w, 0.5)); const err = p.error ? A(p.error.at, 0.5) : null;
     const outs = (p.outputs || []).map((q) => ({ ...q, a: A(q.at, 1.5) }));
-    const cues = []; lab.forEach((q) => cues.push([q.a, 'pop'])); pulses.forEach((a) => cues.push([a, 'slide', { dur: 1 }])); outs.forEach((q) => cues.push([q.a, 'pop']));
+    const cues = []; lab.forEach((q) => cues.push([q.a, 'pop'])); pulses.forEach((a) => cues.push([a, 'slide', { dur: 1 }])); (p.backward || []).forEach((w) => cues.push([A(w, 0.5), 'ui:undo'])); outs.forEach((q) => cues.push([q.a, 'pop']));
     if (wa != null) cues.push([wa, 'sparkle', { dur: 0.6 }]);
     const X0 = p.input ? 350 : 160, X1 = 920, Y0 = 400, Y1 = 1080;
     const pts = layers.map((n, i) => Array.from({ length: n }, (_, j) => [X0 + (X1 - X0) * i / (layers.length - 1), Y0 + (Y1 - Y0) * (j + 0.5) / n]));
@@ -380,6 +384,9 @@ export const EXTRA3 = {
         // pulses flowing forward
         pulses.forEach((pa) => { if (pa == null || lt < pa) return; const u = (lt - pa) / 1.4; if (u > 1) return; const fl = u * (layers.length - 1), l = Math.floor(fl), f = fl - l; if (l >= layers.length - 1) return;
           pts[l].forEach((p1, a) => pts[l + 1].forEach((p2, b) => { if ((a + b) % 2) return; circle(lerp(p1[0], p2[0], f), lerp(p1[1], p2[1], f), 8, '#F5A623'); })); });
+        back.forEach((pa) => { if (pa == null || lt < pa) return; const u = (lt - pa) / 1.4; if (u > 1) return; const fl = (1 - u) * (layers.length - 1), l = Math.floor(fl), f = fl - l; if (l >= layers.length - 1 || l < 0) return;
+          pts[l].forEach((p1, a) => pts[l + 1].forEach((p2, b) => { if ((a + b) % 2) return; circle(lerp(p1[0], p2[0], f), lerp(p1[1], p2[1], f), 9, '#E5534B'); })); });
+        if (err != null && lt > err) { const [ox, oy] = pts[layers.length - 1][0]; K.pill(p.error.text || 'GALTI!', Math.min(ox, 900), oy - 80, 30, '#E5534B', '#FFFFFF', pop(lt, err)); }
         // nodes
         const lit = (l) => pulses.some((pa) => pa != null && lt > pa && (lt - pa) / 1.4 * (layers.length - 1) >= l && (lt - pa) / 1.4 * (layers.length - 1) < l + 0.8);
         pts.forEach((L, l) => L.forEach(([x, y]) => { circle(x, y, 36, lit(l) ? '#FFD43B' : '#FFFFFF'); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, 36, 0, 7); ctx.stroke(); }));
@@ -405,6 +412,9 @@ export const EXTRA3 = {
           rr(bx + 170, by - 12, 150, 24, 12); ctx.fillStyle = '#E9E3D6'; ctx.fill(); rr(bx + 170, by - 12, Math.max(8, 150 * q.value * s0), 24, 12); ctx.fillStyle = i === 0 ? '#10A37F' : '#E5534B'; ctx.fill();
           ctx.fillStyle = INK; ctx.fillText(Math.round(q.value * 100 * s0) + '%', bx + 335, by);
           const [nx, ny] = pts[layers.length - 1][i] || [0, 0]; if (i === 0) { ctx.globalAlpha = 0.35; circle(nx, ny, 50, '#10A37F'); ctx.globalAlpha = 1; } });
+        if (fz != null && lt > fz) { const q = clamp((lt - fz) / 0.5); ctx.globalAlpha = 0.18 * q; ctx.fillStyle = '#7FD3FF'; ctx.fillRect(100, 300, 880, 840); ctx.globalAlpha = 1;
+          for (let k = 0; k < 14; k++) { const x = 140 + ((k * 137) % 800), y = 340 + ((k * 211) % 760); ctx.globalAlpha = 0.5 * q; line([[x - 14, y], [x + 14, y]], '#FFFFFF', 4); line([[x, y - 14], [x, y + 14]], '#FFFFFF', 4); ctx.globalAlpha = 1; }
+          K.pill(p.freeze.text || 'WEIGHTS FROZEN', 540, 1110, 40, '#1C7ED6', '#FFFFFF', pop(lt, fz)); }
         if (ta != null) { const acc = lerp(12, 92, eo(tr)); ctx.font = '800 34px Inter'; ctx.fillStyle = '#8A8170'; ctx.textAlign = 'left'; ctx.fillText('sahi jawab', 90, 1110);
           rr(300, 1094, 520, 32, 16); ctx.fillStyle = '#E9E3D6'; ctx.fill(); rr(300, 1094, 520 * acc / 100, 32, 16); ctx.fillStyle = acc > 70 ? '#10A37F' : '#F5A623'; ctx.fill();
           ctx.fillStyle = INK; ctx.fillText(Math.round(acc) + '%', 840, 1110); }

@@ -157,12 +157,46 @@ if mus and mus != 'none':
         lev = np.abs(voice.mean(1)); lev = signal.lfilter([1 - 0.9995], [1, -0.9995], lev); lev /= lev.max() + 1e-9
         m *= (1 - 0.55 * np.clip(lev * 3, 0, 1))[:, None]
     mix += m
-# effects
+# effects. Scene-aware: each scene's cue is voiced by a matching sound from the CC0 uisfx 'studio' pack (sfx/studio),
+# e.g. emails 'receive', code 'typing', a wrong answer 'error'. 'ui:<name>' in a scene picks a pack sound directly.
+# Anything not mapped (cut whooshes) stays procedural.
+import os
+PACK = os.environ.get('SFX_PACK', 'studio')
+SCENE_SFX = {
+ ('stick', 'pop'): 'reaction', ('stick', 'boing'): 'badge',
+ ('welcome', 'pop'): 'start', ('welcome', 'sparkle'): 'achievement',
+ ('endcard', 'zip'): 'forward', ('endcard', 'pop'): 'select',
+ ('follow', 'pop'): 'press', ('follow', 'boing'): 'notification',
+ ('breakdown', 'slide'): 'expand', ('breakdown', 'pop'): 'select',
+ ('graph', 'slide'): 'processing', ('graph', 'pop'): 'complete',
+ ('board', 'slide'): 'typing', ('board', 'slam'): 'delete', ('board', 'pop'): 'error',
+ ('emailx', 'pop'): 'receive', ('emailx', 'slam'): 'blocked',
+ ('loop', 'slide'): 'processing', ('loop', 'pop'): 'complete',
+ ('filter', 'pop'): 'drop', ('stack', 'slide'): 'drop', ('stack', 'sparkle'): 'badge',
+ ('hierarchy', 'pop'): 'progress-step', ('phones', 'pop'): 'unlock',
+ ('netdiagram', 'pop'): 'select', ('netdiagram', 'slide'): 'streaming', ('netdiagram', 'sparkle'): 'connect',
+ ('neurons', 'sparkle'): 'streaming', ('neuron', 'pop'): 'select', ('versus', 'pop'): 'snap',
+ ('table', 'pop'): 'paste', ('gallery', 'pop'): 'snap', ('gallery', 'slide'): 'drop', ('gallery', 'sparkle'): 'badge',
+}
+UI_LEVEL = {'typing': -19, 'processing': -20, 'streaming': -20, 'reaction': -16, 'paste': -17, 'snap': -16, 'select': -16, 'drop': -16}
+_cache = {}
+def pack_sound(name):
+    f = P / 'sfx' / PACK / (name + '.mp3')
+    if not f.exists(): return None
+    if f not in _cache: _cache[f] = load_audio(f).mean(1)
+    return _cache[f]
 for c in cj['cues']:
-    fn = FX.get(c['type'])
-    if not fn: print('unknown cue type, skipped:', c['type']); continue
-    x = fn(**({'d': c['dur']} if c.get('dur') else {}))
-    x = lp(x, 5000) * db(LEVEL[c['type']]) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
+    typ = c['type']; name = typ[3:] if typ.startswith('ui:') else SCENE_SFX.get((c.get('scene'), typ))
+    x = pack_sound(name) if name else None
+    if x is not None:
+        if c.get('dur') and len(x) > c['dur'] * SR * 1.2:
+            n0 = int(c['dur'] * SR * 1.2); x = x[:n0] * np.minimum(1, (n0 - np.arange(n0)) / (0.08 * SR))
+        x = x * db(UI_LEVEL.get(name, -14)) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9)
+    else:
+        fn = FX.get(typ)
+        if not fn: print('unknown cue type, skipped:', typ); continue
+        x = fn(**({'d': c['dur']} if c.get('dur') else {}))
+        x = lp(x, 5000) * db(LEVEL[typ]) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
     i = int(c['t'] * SR); n = min(len(x), N - i)
     if n > 0 and i >= 0: pan = c.get('pan', 0.0); mix[i:i + n, 0] += x[:n] * (1 - max(0, pan)); mix[i:i + n, 1] += x[:n] * (1 + min(0, pan))
 # master: gentle soft-clip, peak -1 dBFS

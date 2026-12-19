@@ -7,6 +7,7 @@ import * as K from './core/kit.js';
 import * as A from './core/ai.js';
 import { EXTRA } from './extra.js';
 import { EXTRA2, EXTRA3 } from './extra2.js';
+import { EXTRA4 } from './extra4.js';
 
 const pop = (lt, a, d = 0.25) => (a == null ? 1 : lt > a ? eob(seg(lt, a, a + d)) : 0);
 const on = (lt, a) => a == null || lt > a;
@@ -364,4 +365,4 @@ export const SCENES = {
   },
 };
 
-Object.assign(SCENES, EXTRA, EXTRA2, EXTRA3);   // stickman style overrides welcome/endcard/follow/cover
+Object.assign(SCENES, EXTRA, EXTRA2, EXTRA3, EXTRA4);   // stickman style overrides welcome/endcard/follow/cover

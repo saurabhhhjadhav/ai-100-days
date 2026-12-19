@@ -24,7 +24,7 @@ export function buildShots(script) {
       shot.at = st;
       S.push(shot);
       if (!(i === 0 && k === 0)) cue(st, 'whoosh');
-      (shot.cues || []).forEach(([dt, type, o]) => cue(st + dt, type, o));
+      (shot.cues || []).forEach(([dt, type, o]) => cue(st + dt, type, { ...(o || {}), scene: sc.type }));
     });
   });
   // Pace: any shot longer than MAX s gets jump cuts (same scene, new framing + punch-in) so the picture changes every ~2-3 s.

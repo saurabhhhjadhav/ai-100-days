@@ -1,0 +1,497 @@
+{
+  "day": 5,
+  "topic": "Neuron / Perceptron",
+  "badge": "DAY 5 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "EK NEURON KA ASLI MATHS",
+    "sub": "DAY 5 / 100"
+  },
+  "lines": [
+    {
+      "text": "Sunday ki shaam. Cricket khelne jaun ya padhai karun? Tumhara dimaag ye decision ek second mein le leta hai.",
+      "tts": "Sunday की शाम। Cricket खेलने जाऊँ या पढ़ाई करूँ? तुम्हारा दिमाग ये decision एक second में ले लेता है।",
+      "caps": "SUNDAY KI *SHAAM | *CRICKET | YA *PADHAI? | EK *SECOND MEIN",
+      "scenes": [
+        {
+          "type": "stick",
+          "enter": "left",
+          "bg": "wall",
+          "poses": [
+            {
+              "pose": "stand"
+            },
+            {
+              "pose": "think",
+              "at": "cricket"
+            },
+            {
+              "pose": "shrug",
+              "at": "padhai"
+            },
+            {
+              "pose": "point",
+              "at": "second"
+            }
+          ],
+          "sign": {
+            "text": "CRICKET YA PADHAI?",
+            "at": "cricket"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Aaj ek single neuron se yahi decision karwayenge, asli maths ke saath. Ise kehte hain perceptron.",
+      "tts": "आज एक single neuron से यही decision करवाएँगे, असली maths के साथ। इसे कहते हैं perceptron।",
+      "caps": "SINGLE *NEURON | ASLI *MATHS | *PERCEPTRON",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "point",
+              "at": "perceptron"
+            }
+          ],
+          "sign": {
+            "text": "1 NEURON = 1 DECISION",
+            "at": "single"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "PERCEPTRON",
+            "enter": "right",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "perceptron"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Teen inputs hain. Dhoop nikli hai: haan, yaani 1. Dost free hain: 1. Aur kal exam hai: woh bhi 1.",
+      "tts": "तीन inputs हैं। धूप निकली है: हाँ, यानी 1। Dost free हैं: 1। और कल exam है: वो भी 1।",
+      "caps": "TEEN *INPUTS | *DHOOP: 1 | DOST *FREE: 1 | KAL *EXAM: 1",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "dhoop"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "dost"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "exam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Har input ka ek weight hai, yaani woh kitna matter karta hai. Dhoop plus 2, dost plus 3, aur exam minus 6, kyunki exam sabse bhaari hai.",
+      "tts": "हर input का एक weight है, यानी वो कितना matter करता है। धूप plus 2, dost plus 3, और exam minus 6, क्योंकि exam सबसे भारी है।",
+      "caps": "HAR INPUT *WEIGHT | KITNA *MATTER | DHOOP *+2 | DOST *+3 | EXAM *-6",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "har",
+              "wAt": "dhoop"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "har",
+              "wAt": "dost"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "har",
+              "wAt": "exam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Neuron har input ko weight se multiply karke jodta hai. 1 into 2, plus 1 into 3, plus 1 into minus 6. Total aaya minus 1.",
+      "tts": "Neuron हर input को weight से multiply करके जोड़ता है। 1 into 2, plus 1 into 3, plus 1 into minus 6। Total आया minus 1।",
+      "caps": "*MULTIPLY KARKE | *JODTA HAI | TOTAL AAYA *-1",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "neuron",
+              "wAt": "neuron"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "neuron",
+              "wAt": "neuron"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "neuron",
+              "wAt": "neuron"
+            }
+          ],
+          "sum": {
+            "at": "multiply"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Phir aata hai bias, yaani tumhara mood. Aaj mann khelne ka hai, toh bias plus 2. Ab total ho gaya plus 1.",
+      "tts": "फिर आता है bias, यानी तुम्हारा mood। आज मन खेलने का है, तो bias plus 2। अब total हो गया plus 1।",
+      "caps": "PHIR *BIAS | TUMHARA *MOOD | BIAS *+2 | TOTAL *+1",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "phir",
+              "wAt": "phir"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "phir",
+              "wAt": "phir"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "phir",
+              "wAt": "phir"
+            }
+          ],
+          "sum": {
+            "at": "phir",
+            "instant": true
+          },
+          "bias": {
+            "value": 2,
+            "at": "bias"
+          },
+          "total": {
+            "at": "total"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Aakhri step, activation. Rule simple hai: total zero se zyada, toh haan. Warna naa. Plus 1 zero se zyada hai, toh jawab: cricket!",
+      "tts": "आख़िरी step, activation। Rule simple है: total zero से ज़्यादा, तो हाँ। वरना ना। Plus 1 zero से ज़्यादा है, तो जवाब: cricket!",
+      "caps": "*ACTIVATION | ZERO SE *ZYADA? | *HAAN | JAWAB: *CRICKET!",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "aakhri",
+              "wAt": "aakhri"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "aakhri",
+              "wAt": "aakhri"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "aakhri",
+              "wAt": "aakhri"
+            }
+          ],
+          "sum": {
+            "at": "aakhri",
+            "instant": true
+          },
+          "bias": {
+            "value": 2,
+            "at": "aakhri"
+          },
+          "act": {
+            "at": "activation"
+          },
+          "out": {
+            "yes": "CRICKET!",
+            "no": "PADHAI",
+            "at": "jawab"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Ab maan lo exam ka weight minus 6 se minus 9 ho gaya. Total minus 2, aur jawab badal gaya: padhai!",
+      "tts": "अब मान लो exam का weight minus 6 से minus 9 हो गया। Total minus 2, और जवाब बदल गया: पढ़ाई!",
+      "caps": "EXAM KA *WEIGHT | MINUS *9 | TOTAL *-2 | JAWAB: *PADHAI!",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "ab",
+              "wAt": "ab"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "ab",
+              "wAt": "ab"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "ab",
+              "wAt": "ab"
+            }
+          ],
+          "sum": {
+            "at": "ab",
+            "instant": true
+          },
+          "bias": {
+            "value": 2,
+            "at": "ab"
+          },
+          "act": {
+            "at": "ab"
+          },
+          "out": {
+            "yes": "CRICKET!",
+            "no": "PADHAI",
+            "at": "ab"
+          },
+          "change": {
+            "i": 2,
+            "w": -9,
+            "at": "9"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Yaani decision weights badalte hain. Aur training mein AI yahi weights aur bias khud set karta hai, hazaaron examples dekh kar.",
+      "tts": "यानी decision weights बदलते हैं। और training में AI यही weights और bias खुद set करता है, हज़ारों examples देख कर।",
+      "caps": "DECISION *WEIGHTS | *TRAINING MEIN | KHUD *SET | HAZAARON *EXAMPLES",
+      "scenes": [
+        {
+          "type": "neuron",
+          "inputs": [
+            {
+              "label": "Dhoop nikli?",
+              "x": 1,
+              "w": 2,
+              "at": "yaani",
+              "wAt": "yaani"
+            },
+            {
+              "label": "Dost free?",
+              "x": 1,
+              "w": 3,
+              "at": "yaani",
+              "wAt": "yaani"
+            },
+            {
+              "label": "Kal exam?",
+              "x": 1,
+              "w": -6,
+              "at": "yaani",
+              "wAt": "yaani"
+            }
+          ],
+          "sum": {
+            "at": "training",
+            "instant": true
+          },
+          "bias": {
+            "value": 2,
+            "at": "yaani"
+          },
+          "train": {
+            "at": "training"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Ye idea naya nahi hai. 1958 mein Frank Rosenblatt ne pehla perceptron banaya tha.",
+      "tts": "ये idea नया नहीं है। 1958 में Frank Rosenblatt ने पहला perceptron बनाया था।",
+      "caps": "IDEA *NAYA NAHI | *1958 | FRANK *ROSENBLATT",
+      "scenes": [
+        {
+          "type": "board",
+          "title": "// 1958",
+          "typeAt": "1958",
+          "code": [
+            "Frank Rosenblatt",
+            "  → Perceptron",
+            "  inputs × weights",
+            "  + bias → haan / naa"
+          ],
+          "stick": {
+            "pose": "point",
+            "x": 190
+          }
+        }
+      ]
+    },
+    {
+      "text": "Aur jab aise chhote neurons crore-on mein jud jaate hain, toh banta hai ChatGPT jaisa model. GPT-3 mein 175 billion weights hain.",
+      "tts": "और जब ऐसे छोटे neurons करोड़ों में जुड़ जाते हैं, तो बनता है ChatGPT जैसा model। GPT-3 में 175 billion weights हैं।",
+      "caps": "CHHOTE *NEURONS | CRORE-ON MEIN *JUDE | GPT-3: *175 BILLION",
+      "scenes": [
+        {
+          "type": "netdiagram",
+          "layers": [
+            5,
+            7,
+            7,
+            7,
+            3
+          ],
+          "weights": {
+            "at": "aur"
+          },
+          "pulse": [
+            "jud"
+          ],
+          "formula": {
+            "text": "GPT-3: 175,000,000,000 weights",
+            "at": "gpt-3"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: inputs into weights, plus bias, phir activation. Bas itna hi hai ek neuron.",
+      "tts": "तो याद रखो: inputs into weights, plus bias, फिर activation। बस इतना ही है एक neuron।",
+      "caps": "INPUTS INTO *WEIGHTS | PLUS *BIAS | PHIR *ACTIVATION | BAS *ITNA HI",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "itna"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "NEURON",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "itna"
+              }
+            ],
+            "bubble": {
+              "text": "x·w + b → haan/naa",
+              "at": "weights"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: AI seekhta kab hai, aur jawab kab deta hai? Training versus inference. Follow karo!",
+      "tts": "कल: AI सीखता कब है, और जवाब कब देता है? Training versus inference। Follow करो!",
+      "caps": "*KAL | SEEKHTA *KAB? | *TRAINING VS INFERENCE | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 5,
+          "to": 6,
+          "pill": "TRAINING vs INFERENCE",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "from": "follow",
+          "followAt": "follow",
+          "bellAt": "karo"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Perceptron: F. Rosenblatt, 'The Perceptron', Psychological Review, 1958",
+    "GPT-3 has 175 billion parameters: Brown et al., 2020"
+  ],
+  "post": {
+    "title": "Ek Neuron ka ASLI maths 🧮 | Perceptron | Day 5/100 AI Concepts #shorts",
+    "description": "Day 5/100: Perceptron. Cricket ya padhai? Ek neuron inputs × weights + bias → activation se decision leta hai. Asli maths ke saath! Kal: Training vs Inference. #AI #NeuralNetwork #Perceptron #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "Perceptron",
+      "NeuralNetwork",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "day": 8,
+  "topic": "Supervised Learning",
+  "badge": "DAY 8 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "TEACHER KE SAATH PADHAI: SUPERVISED LEARNING",
+    "sub": "DAY 8 / 100"
+  },
+  "lines": [
+    {
+      "text": "Bachpan mein kisi ne tumhe aam dikhaya aur bola: ye aam hai. Phir kela dikhaya: ye kela hai.",
+      "tts": "बचपन में किसी ने तुम्हें आम दिखाया और बोला: ये आम है। फिर केला दिखाया: ये केला है।",
+      "caps": "*BACHPAN MEIN | YE *AAM HAI | YE *KELA HAI",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "wall",
+          "poses": [
+            {
+              "pose": "stand"
+            },
+            {
+              "pose": "point",
+              "at": "aam"
+            },
+            {
+              "pose": "explain",
+              "at": "kela"
+            }
+          ],
+          "sign": {
+            "text": "YE AAM HAI. YE KELA HAI.",
+            "at": "aam"
+          },
+          "stick2": {
+            "head": "human",
+            "label": "BACHCHA",
+            "enter": "right",
+            "poses": [
+              {
+                "pose": "think"
+              },
+              {
+                "pose": "cheer",
+                "at": "kela"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Har cheez ke saath sahi jawab bhi mila. AI mein isi tareeke ko kehte hain supervised learning, yaani teacher ke saath padhai.",
+      "tts": "हर चीज़ के साथ सही जवाब भी मिला। AI में इसी तरीके को कहते हैं supervised learning, यानी teacher के साथ पढ़ाई।",
+      "caps": "SAHI *JAWAB | *SUPERVISED LEARNING | TEACHER KE *SAATH",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "point",
+              "at": "supervised"
+            }
+          ],
+          "sign": {
+            "text": "SUPERVISED = TEACHER KE SAATH",
+            "at": "supervised"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "padhai"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Data mein har example ke saath uska label hota hai. Input, aur sahi output, dono.",
+      "tts": "Data में हर example के साथ उसका label होता है। Input, और सही output, दोनों।",
+      "caps": "HAR EXAMPLE *LABEL | *INPUT | SAHI *OUTPUT",
+      "scenes": [
+        {
+          "type": "table",
+          "columns": [
+            "Input (fruit)",
+            "Label"
+          ],
+          "rows": [
+            [
+              "Peela, lamba, mulayam",
+              "KELA"
+            ],
+            [
+              "Peela-hara, gol, meetha",
+              "AAM"
+            ],
+            [
+              "Laal, gol, sakht",
+              "SEB"
+            ]
+          ],
+          "rowsAt": [
+            "data",
+            "example",
+            "label"
+          ],
+          "labelAt": "output"
+        }
+      ]
+    },
+    {
+      "text": "Model inhi pairs ko dekh kar seekhta hai. Jaise do tarah ki emails: blue normal, laal spam.",
+      "tts": "Model इन्हीं pairs को देख कर सीखता है। जैसे दो तरह की emails: blue normal, लाल spam।",
+      "caps": "*PAIRS DEKH KAR | DO TARAH KI *EMAILS | BLUE *NORMAL | LAAL *SPAM",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "model",
+          "labelsAt": "blue",
+          "k": 2,
+          "n": 26,
+          "centers": [
+            [
+              0.28,
+              0.3
+            ],
+            [
+              0.72,
+              0.72
+            ]
+          ],
+          "legend": [
+            "NORMAL",
+            "SPAM"
+          ],
+          "axes": [
+            "links ki ginti",
+            "CAPS words"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Training mein model in dono ke beech ek line kheechta hai. Line ke is taraf normal, us taraf spam.",
+      "tts": "Training में model इन दोनों के बीच एक line खींचता है। Line के इस तरफ़ normal, उस तरफ़ spam।",
+      "caps": "EK *LINE | IS TARAF *NORMAL | US TARAF *SPAM",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "training",
+          "labelsAt": "training",
+          "line": {
+            "at": "line"
+          },
+          "k": 2,
+          "n": 26,
+          "centers": [
+            [
+              0.28,
+              0.3
+            ],
+            [
+              0.72,
+              0.72
+            ]
+          ],
+          "legend": [
+            "NORMAL",
+            "SPAM"
+          ],
+          "axes": [
+            "links ki ginti",
+            "CAPS words"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab nayi email aayi, jiska jawab kisi ko nahi pata. Model dekhta hai woh line ke kis taraf hai: spam!",
+      "tts": "अब नई email आई, जिसका जवाब किसी को नहीं पता। Model देखता है वो line के किस तरफ़ है: spam!",
+      "caps": "NAYI *EMAIL | KISI KO *NAHI PATA | KIS *TARAF? | *SPAM!",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "ab",
+          "labelsAt": "ab",
+          "line": {
+            "at": "ab"
+          },
+          "point": {
+            "at": "nayi",
+            "x": 0.8,
+            "y": 0.62,
+            "cls": 1,
+            "answer": "SPAM!",
+            "answerAt": "spam"
+          },
+          "k": 2,
+          "n": 26,
+          "centers": [
+            [
+              0.28,
+              0.3
+            ],
+            [
+              0.72,
+              0.72
+            ]
+          ],
+          "legend": [
+            "NORMAL",
+            "SPAM"
+          ],
+          "axes": [
+            "links ki ginti",
+            "CAPS words"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Yahi supervised learning har jagah hai. Gmail ka spam filter, photo mein chehra pehchanna, aur ghar ki price batana.",
+      "tts": "यही supervised learning हर जगह है। Gmail का spam filter, photo में चेहरा पहचानना, और घर की price बताना।",
+      "caps": "HAR *JAGAH | *GMAIL SPAM | *CHEHRA | GHAR KI *PRICE",
+      "scenes": [
+        {
+          "type": "filter",
+          "n": 6
+        },
+        {
+          "type": "phones",
+          "apps": [
+            {
+              "kind": "face",
+              "label": "Face unlock",
+              "at": "photo"
+            },
+            {
+              "kind": "photos",
+              "label": "Photos search",
+              "at": "chehra"
+            }
+          ],
+          "from": "photo"
+        }
+      ]
+    },
+    {
+      "text": "Iske do bade type hain. Category batana, jaise spam ya normal, kehlata hai classification. Aur number batana, jaise ghar ki price, kehlata hai regression.",
+      "tts": "इसके दो बड़े type हैं। Category बताना, जैसे spam या normal, कहलाता है classification। और number बताना, जैसे घर की price, कहलाता है regression।",
+      "caps": "DO BADE *TYPE | *CLASSIFICATION | NUMBER *BATANA | *REGRESSION",
+      "scenes": [
+        {
+          "type": "versus",
+          "head": {
+            "text": "SUPERVISED KE 2 TYPE",
+            "at": "iske"
+          },
+          "left": {
+            "title": "CLASSIFICATION",
+            "at": "category",
+            "color": "#8E44AD"
+          },
+          "right": {
+            "title": "REGRESSION",
+            "at": "number",
+            "color": "#10A37F"
+          },
+          "rows": [
+            {
+              "label": "jawab",
+              "l": "Spam / Normal",
+              "r": "₹45 lakh",
+              "lat": "spam",
+              "rat": "price"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Bas ek kami hai: labels banana mehnga hai. Kisi ko baith kar lakhon examples pe sahi jawab likhna padta hai.",
+      "tts": "बस एक कमी है: labels बनाना महंगा है। किसी को बैठ कर लाखों examples पे सही जवाब लिखना पड़ता है।",
+      "caps": "EK *KAMI | LABELS *MEHNGE | LAKHON *EXAMPLES",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "wall",
+          "poses": [
+            {
+              "pose": "shrug"
+            },
+            {
+              "pose": "type",
+              "at": "kisi"
+            }
+          ],
+          "sign": {
+            "text": "LABEL: 1 / 10,00,000",
+            "at": "labels"
+          },
+          "prop": "emails",
+          "many": true,
+          "x": 330
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: supervised learning matlab sawaal ke saath jawab bhi do, aur model pattern khud pakad lega.",
+      "tts": "तो याद रखो: supervised learning मतलब सवाल के साथ जवाब भी दो, और model pattern खुद पकड़ लेगा।",
+      "caps": "YAAD *RAKHO | SAWAAL + *JAWAB | PATTERN *KHUD",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "khud"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "khud"
+              }
+            ],
+            "bubble": {
+              "text": "Sawaal + Jawab = Seekh!",
+              "at": "jawab"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: bina teacher ke padhai. Unsupervised Learning. Follow karo!",
+      "tts": "कल: बिना teacher के पढ़ाई। Unsupervised Learning। Follow करो!",
+      "caps": "*KAL | BINA *TEACHER | *UNSUPERVISED | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 8,
+          "to": 9,
+          "pill": "UNSUPERVISED LEARNING",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Supervised learning, classification and regression: standard definitions (e.g. Google ML Crash Course)"
+  ],
+  "post": {
+    "title": "Teacher ke saath padhai: Supervised Learning | Day 8/100 AI Concepts #shorts",
+    "description": "Day 8/100: Supervised Learning. Har example ke saath sahi jawab (label). Model line kheechta hai: spam ya normal. Classification vs Regression. Kal: Unsupervised Learning! #AI #MachineLearning #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "SupervisedLearning",
+      "MachineLearning",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}
