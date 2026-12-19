@@ -1,0 +1,80 @@
+{
+  "day": 1,
+  "topic": "What is AI?",
+  "badge": "DAY 1 / 100",
+  "music": "bed",
+  "lines": [
+    {
+      "text": "AI, matlab Artificial Intelligence… par yeh actually hai kya?",
+      "tts": "AI, मतलब Artificial Intelligence… पर ये actually है क्या?",
+      "caps": "*AI | ARTIFICIAL *INTELLIGENCE | YEH HAI *KYA?",
+      "scenes": [{ "type": "robot", "pose": "wave", "big": { "text": "AI?", "at": "kya" } }]
+    },
+    {
+      "text": "Simple bhasha mein, AI ek aisa computer program hai jo insaano ki tarah sochne ki koshish karta hai.",
+      "tts": "Simple भाषा में, AI एक ऐसा computer program है जो इंसानों की तरह सोचने की कोशिश करता है।",
+      "caps": "SIMPLE *BHASHA | COMPUTER *PROGRAM | INSAANO KI *TARAH | *SOCHNE KI KOSHISH",
+      "scenes": [
+        { "type": "robot", "pose": "talk", "pill": { "text": "PROGRAM", "at": "program" } },
+        { "type": "xray", "from": "insaano", "label": "THINKING…" }
+      ]
+    },
+    {
+      "text": "Normal program sirf rules follow karta hai, lekin AI examples se seekhta hai.",
+      "tts": "Normal program सिर्फ rules follow करता है, लेकिन AI examples से सीखता है।",
+      "caps": "NORMAL *PROGRAM | SIRF *RULES | LEKIN *AI | EXAMPLES SE *SEEKHTA",
+      "scenes": [{ "type": "compare",
+        "left": { "label": "NORMAL", "sub": "sirf rules", "icon": "gear", "at": "normal" },
+        "right": { "label": "AI", "sub": "seekhta hai", "icon": "brain", "color": "yellow", "at": "lekin" },
+        "winner": { "side": "right", "at": "seekhta" } }]
+    },
+    {
+      "text": "Jaise tum ek bachche ko hazaar billiyon ki photos dikhao,",
+      "tts": "जैसे तुम एक बच्चे को हज़ार बिल्लियों की photos दिखाओ,",
+      "caps": "JAISE EK *BACHCHA | HAZAAR *BILLIYAN | KI *PHOTOS",
+      "scenes": [{ "type": "tiles", "n": 100 }]
+    },
+    {
+      "text": "toh woh khud samajh jaata hai ki billi kaisi dikhti hai.",
+      "tts": "तो वो खुद समझ जाता है कि बिल्ली कैसी दिखती है।",
+      "caps": "WOH KHUD *SAMAJH | BILLI KAISI *DIKHTI",
+      "scenes": [{ "type": "network", "layers": [4, 6, 6, 2], "path": { "at": "samajh" },
+        "outputs": [{ "text": "CAT 95%", "hot": true, "at": "billi" }, { "text": "DOG 5%", "at": "billi" }] }]
+    },
+    {
+      "text": "AI bhi bilkul aise hi data se patterns pakadta hai.",
+      "tts": "AI भी बिल्कुल ऐसे ही data से patterns पकड़ता है।",
+      "caps": "AI BHI *AISE HI | DATA SE *PATTERNS",
+      "scenes": [{ "type": "xray", "gold": { "at": "patterns" } }]
+    },
+    {
+      "text": "Aur yahi AI aaj tumhare phone mein hai, YouTube recommendations mein, aur ChatGPT mein bhi.",
+      "tts": "और यही AI आज तुम्हारे phone में है, YouTube recommendations में, और ChatGPT में भी।",
+      "caps": "TUMHARE *PHONE | YOUTUBE *RECOMMENDATIONS | AUR *CHATGPT",
+      "scenes": [{ "type": "panels", "items": [
+        { "icon": "phone", "label": "PHONE", "at": "phone" },
+        { "icon": "data", "label": "RECOMMENDATIONS", "at": "youtube" },
+        { "icon": "chat", "label": "CHATGPT", "at": "chatgpt" } ] }]
+    },
+    {
+      "text": "Toh yaad rakho: AI matlab data se seekhne wali machine.",
+      "tts": "तो याद रखो: AI मतलब data से सीखने वाली machine।",
+      "caps": "TOH *YAAD RAKHO | DATA SE *SEEKHNE | WALI *MACHINE",
+      "scenes": [{ "type": "bigword", "text": "AI = LEARNING", "sub": "data se seekhna", "at": "ai" }]
+    },
+    {
+      "text": "Kal, Day 2 mein: Machine Learning. Follow karna mat bhoolna!",
+      "tts": "कल, Day 2 में: Machine Learning. Follow करना मत भूलना!",
+      "caps": "*KAL | DAY 2: *MACHINE LEARNING | *FOLLOW KARNA",
+      "scenes": [
+        { "type": "endcard", "from": "kal", "fromDay": 1, "to": 2, "pill": "MACHINE LEARNING", "at": "day" },
+        { "type": "follow", "from": "follow", "followAt": "follow", "bellAt": "bhoolna" }
+      ]
+    }
+  ],
+  "post": {
+    "title": "AI kya hai? 🤖 | Day 1/100 AI Concepts #shorts",
+    "description": "Day 1/100: AI kya hai? Simple Hinglish mein, sirf 60 seconds mein. Kal: Machine Learning! Follow karo 👆 #AI #100DaysOfAI #LearnAI #AIinHindi #shorts",
+    "tags": ["AI", "100DaysOfAI", "LearnAI", "AIinHindi", "ArtificialIntelligence", "Hinglish", "TechShorts", "shorts"]
+  }
+}

@@ -1,0 +1,162 @@
+"""Make (and optionally publish) one episode.
+
+  python pipeline/run_day.py                    next day from state/progress.json, ElevenLabs voice, upload to Drive
+  python pipeline/run_day.py --day 3            a specific day
+  python pipeline/run_day.py --day 1 --audio my.mp3   use a recorded voice instead of ElevenLabs (word times estimated)
+  python pipeline/run_day.py --day 1 --estimate       no voice at all (silent test render, word times estimated)
+  python pipeline/run_day.py --no-upload        render only (renders/day-XXX.mp4)
+
+Env (GitHub secrets): ELEVENLABS_API_KEY · ELEVENLABS_VOICE_ID · ELEVENLABS_MODEL (default eleven_multilingual_v2)
+                      GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET · GOOGLE_REFRESH_TOKEN (Drive upload, see README)
+"""
+import argparse, base64, json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ENGINE, BUILD, RENDERS, STATE = ROOT / 'engine', ROOT / 'build', ROOT / 'renders', ROOT / 'state' / 'progress.json'
+OUTRO = 1.3
+norm = lambda w: re.sub(r"[^a-z0-9']+", '', w.lower())
+
+
+def log(*a): print('[run_day]', *a, flush=True)
+def sh(*cmd, cwd=None):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    out = (r.stdout or '') + (r.stderr or '')
+    if r.returncode: raise SystemExit(f'FAILED: {" ".join(map(str, cmd))}\n{out[-3000:]}')
+    return out
+def duration(f): return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)).strip())
+
+
+def validate(ep):
+    assert ep.get('lines'), 'episode has no lines'
+    for i, ln in enumerate(ep['lines']):
+        for k in ('text', 'tts', 'caps'):
+            assert ln.get(k), f'line {i} missing "{k}"'
+        for chunk in ln['caps'].split('|'):
+            n = chunk.count('*'); assert n == 1, f'line {i} caption chunk "{chunk.strip()}" needs exactly one *yellow word (has {n})'
+
+
+# ---------- voice ----------
+def elevenlabs(ep, out_mp3):
+    import requests
+    key, voice = os.environ['ELEVENLABS_API_KEY'], os.environ.get('ELEVENLABS_VOICE_ID')
+    if not voice: raise SystemExit('ELEVENLABS_VOICE_ID is not set')
+    model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
+    vs = ep.get('voice_settings', {'stability': 0.5, 'similarity_boost': 0.75, 'style': 0.25, 'use_speaker_boost': True})
+    text, ranges = '', []
+    for ln in ep['lines']:
+        if text: text += ' '
+        ranges.append((len(text), len(text) + len(ln['tts']))); text += ln['tts']
+    for attempt in range(3):
+        r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128',
+                          headers={'xi-api-key': key, 'Content-Type': 'application/json'},
+                          json={'text': text, 'model_id': model, 'voice_settings': vs}, timeout=180)
+        if r.ok: break
+        log(f'ElevenLabs error {r.status_code}: {r.text[:300]}'); time.sleep(5 * (attempt + 1))
+    else: raise SystemExit('ElevenLabs failed 3 times')
+    j = r.json(); out_mp3.write_bytes(base64.b64decode(j['audio_base64']))
+    al = j.get('normalized_alignment') if j.get('normalized_alignment') and len(j['normalized_alignment']['characters']) == len(text) else j['alignment']
+    if len(al['characters']) != len(text): log('warning: alignment length differs from text; mapping by position')
+    cs, ce = al['character_start_times_seconds'], al['character_end_times_seconds']
+    n = len(cs); scale = n / len(text)
+    lines = []
+    for (a, b), ln in zip(ranges, ep['lines']):
+        # spoken words in the tts line with their times
+        tw = [(m.start() + a, m.end() + a) for m in re.finditer(r'\S+', ln['tts'])]
+        tw = [(cs[min(n - 1, int(s * scale))], ce[min(n - 1, int((e - 1) * scale))]) for s, e in tw]
+        lines.append(tw)
+    return lines
+
+
+def map_words(ep, tts_times):
+    """Roman caption words get times from the tts words at the same relative position in the line."""
+    words, out_lines = [], []
+    for i, (ln, tw) in enumerate(zip(ep['lines'], tts_times)):
+        rw = [w for w in ln['text'].split() if norm(w)]
+        lens = [len(w) for w in rw]; tot = sum(lens); c = 0
+        for w, L in zip(rw, lens):
+            pos = (c + L * 0.15) / tot; c += L
+            k = min(len(tw) - 1, int(pos * len(tw)))
+            s, e = tw[k]
+            words.append({'w': w, 'line': i, 's': round(s, 3), 'e': round(e, 3)})
+        lw = [w for w in words if w['line'] == i]
+        for a, b in zip(lw, lw[1:]):
+            if b['s'] <= a['s']: b['s'] = round(a['s'] + 0.06, 3)   # keep starts increasing
+        out_lines.append({'i': i, 'text': ln['text'], 'start': lw[0]['s'], 'end': max(tw[-1][1], lw[-1]['s'] + 0.1)})
+    return words, out_lines
+
+
+def estimate(ep, wps=2.6, gap=0.35, t0=0.3):
+    t, res = t0, []
+    for ln in ep['lines']:
+        tw = []
+        for w in ln['tts'].split():
+            d = 0.12 + len(w) * 0.045; tw.append((t, t + d * 0.9)); t += d + (0.18 if w.endswith(',') else 0)
+        res.append(tw); t += gap
+    return res, t
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--day', type=int); ap.add_argument('--audio'); ap.add_argument('--estimate', action='store_true')
+    ap.add_argument('--no-upload', action='store_true'); ap.add_argument('--draft', action='store_true')
+    a = ap.parse_args()
+    state = json.loads(STATE.read_text()) if STATE.exists() else {'next_day': 1, 'log': []}
+    day = a.day or state['next_day']
+    epf = ROOT / 'episodes' / f'day-{day:03d}.json'
+    if not epf.exists(): raise SystemExit(f'No episode file for day {day}: {epf.name}. Add it (or the series is finished).')
+    ep = json.loads(epf.read_text()); validate(ep)
+    log(f'day {day}: {ep.get("topic")}')
+
+    if BUILD.exists(): shutil.rmtree(BUILD)
+    shutil.copytree(ENGINE, BUILD); (BUILD / 'data').mkdir(exist_ok=True)
+    mp3 = BUILD / 'data' / 'voice.mp3'
+
+    if a.estimate:
+        tts_times, end = estimate(ep); audio_dur = end
+    elif a.audio:
+        shutil.copy(a.audio, mp3); audio_dur = duration(mp3)
+        tts_times, end = estimate(ep); f = (audio_dur - 0.3) / end
+        tts_times = [[(s * f, e * f) for s, e in tw] for tw in tts_times]
+    else:
+        tts_times = elevenlabs(ep, mp3); audio_dur = duration(mp3)
+    if not a.estimate:
+        chars = sum(len(l['tts']) for l in ep['lines']); exp = chars / 14.0
+        log(f'voice {audio_dur:.1f}s (expected ~{exp:.0f}s)')
+        if not (0.45 * exp < audio_dur < 2.2 * exp): raise SystemExit('voice length looks wrong: refusing to publish')
+        sh('ffmpeg', '-v', 'error', '-y', '-i', str(mp3), '-ar', '48000', '-ac', '2', str(BUILD / 'data' / 'narration.wav'))
+
+    words, lines = map_words(ep, tts_times)
+    dur = round(max(audio_dur, lines[-1]['end']) + OUTRO, 3)
+    (BUILD / 'data' / 'words.json').write_text(json.dumps(words, indent=1))
+    (BUILD / 'data' / 'lines.json').write_text(json.dumps({'duration': dur, 'lines': lines}, indent=1))
+    script = {k: ep[k] for k in ('badge', 'music') if k in ep}; script['title'] = ep.get('topic', ''); script['lines'] = ep['lines']
+    (BUILD / 'script.json').write_text(json.dumps(script, ensure_ascii=False, indent=1))
+
+    chk = sh('node', 'tools/capture.mjs', 'check', cwd=BUILD)
+    if 'CHECK OK' not in chk: raise SystemExit('engine check failed:\n' + chk[-3000:])
+    sh('node', 'tools/capture.mjs', 'cues', cwd=BUILD)
+    sh(sys.executable, 'tools/mix.py', '.', cwd=BUILD)
+    RENDERS.mkdir(exist_ok=True)
+    out = RENDERS / f'day-{day:03d}.mp4'
+    sh('node', 'tools/capture.mjs', 'video', str(out), *(['--draft'] if a.draft else []), cwd=BUILD)
+    sh('node', 'tools/capture.mjs', 'sheet', str(RENDERS / f'day-{day:03d}-sheet.jpg'), '1', '10', cwd=BUILD)
+    vd = duration(out); log(f'rendered {out.name} ({vd:.1f}s, {out.stat().st_size / 1e6:.1f} MB)')
+    if abs(vd - dur) > 1.0: raise SystemExit('rendered length does not match the timeline')
+
+    link = None
+    if not a.no_upload and not a.estimate:
+        from upload_drive import upload
+        post = ep.get('post', {})
+        link = upload(out, f'Day {day:02d} - {ep.get("topic", "")}.mp4', post.get('title', ''), post.get('description', ''), post.get('tags', []))
+        log('uploaded:', link)
+        if not a.day or a.day == state['next_day']:
+            state['next_day'] = day + 1
+        state.setdefault('log', []).append({'day': day, 'topic': ep.get('topic'), 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'drive': link})
+        STATE.parent.mkdir(exist_ok=True); STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False))
+    print(json.dumps({'day': day, 'video': str(out), 'drive': link}))
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).parent))
+    main()
