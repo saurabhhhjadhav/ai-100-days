@@ -294,7 +294,7 @@ export const SCENES = {
 
   /** gold numbered step cards. {items:[{text, at}]} */
   steps(p, { at }) {
-    const items = (p.items || []).slice(0, 4).map((it) => (typeof it === 'string' ? { text: it } : it)).map((it, j) => ({ ...it, a: at(it.at, 0.2 + j * 0.5) }));
+    const items = (p.items || []).slice(0, 4).map((it) => (typeof it === 'string' ? { text: it } : it)).map((it, j) => ({ ...it, a: j === 0 ? Math.min(at(it.at, 0.2), 0.25) : at(it.at, 0.2 + j * 0.5) }));
     return { cam: [540, 700], zoom: 0.06, note: 'steps', cues: items.map((it) => [it.a, 'pop']),
       draw(lt, d, t) {
         background('plain', t, lt);

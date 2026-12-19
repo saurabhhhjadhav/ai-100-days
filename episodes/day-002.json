@@ -1,0 +1,235 @@
+{
+  "day": 2,
+  "topic": "Machine Learning",
+  "badge": "DAY 2 / 100",
+  "music": "bed",
+  "cover": {
+    "title": "AI SEEKHTA KAISE HAI?",
+    "sub": "DAY 2 / 100"
+  },
+  "lines": [
+    {
+      "text": "Sach batao, tumne cycle chalana kisi rulebook se seekha tha?",
+      "tts": "सच बताओ, तुमने cycle चलाना किसी rulebook से सीखा था?",
+      "caps": "SACH *BATAO | CYCLE *CHALANA | KISI *RULEBOOK SE?",
+      "scenes": [
+        {
+          "type": "redx",
+          "text": "CYCLE KE 500 RULES",
+          "size": 74,
+          "at": "rulebook"
+        }
+      ]
+    },
+    {
+      "text": "Nahi na. Tum gire, sambhle, aur har baar thoda better hue.",
+      "tts": "नहीं ना। तुम गिरे, संभले, और हर बार थोड़ा better हुए।",
+      "caps": "*NAHI NA | TUM *GIRE | *SAMBHLE | THODA *BETTER",
+      "scenes": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "text": "GIRE",
+              "at": "gire"
+            },
+            {
+              "text": "SAMBHLE",
+              "at": "sambhle"
+            },
+            {
+              "text": "BETTER HUE",
+              "at": "better"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Machine Learning bilkul yahi hai. Computer bhi galti karke seekhta hai.",
+      "tts": "Machine Learning बिल्कुल यही है। Computer भी गलती करके सीखता है।",
+      "caps": "MACHINE *LEARNING | BILKUL *YAHI | GALTI KARKE *SEEKHTA",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "MACHINE LEARNING",
+          "bg": "cyan"
+        },
+        {
+          "type": "xray",
+          "from": "computer",
+          "label": "GALTI → SEEKH"
+        }
+      ]
+    },
+    {
+      "text": "Maan lo hume ek model banana hai jo bataye ki email spam hai ya nahi.",
+      "tts": "मान लो हमें एक model बनाना है जो बताए कि email spam है या नहीं।",
+      "caps": "MAAN *LO | EK *MODEL | EMAIL *SPAM | YA *NAHI?",
+      "scenes": [
+        {
+          "type": "compare",
+          "left": {
+            "label": "SPAM",
+            "sub": "₹10 lakh jeeto!",
+            "icon": "lock",
+            "color": "pink",
+            "at": "email"
+          },
+          "right": {
+            "label": "NORMAL",
+            "sub": "mummy ka email",
+            "icon": "chat",
+            "at": "spam"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Hum use hazaaron purane emails dikhate hain, jinpe pehle se likha hai spam ya normal.",
+      "tts": "हम उसे हज़ारों पुराने emails दिखाते हैं जिन पर पहले से लिखा है spam या normal।",
+      "caps": "*HAZAARON EMAILS | PEHLE SE *LIKHA | SPAM YA *NORMAL",
+      "scenes": [
+        {
+          "type": "tiles",
+          "n": 100
+        }
+      ]
+    },
+    {
+      "text": "Model har email pe guess karta hai. Galat hua toh apne andar ki settings thodi badalta hai.",
+      "tts": "Model हर email पे guess करता है। गलत हुआ तो अपने अंदर की settings थोड़ी बदलता है।",
+      "caps": "MODEL *GUESS KARTA | *GALAT HUA? | SETTINGS *BADALTA",
+      "scenes": [
+        {
+          "type": "network",
+          "layers": [
+            4,
+            6,
+            6,
+            2
+          ],
+          "labels": [
+            "EMAIL",
+            "MODEL",
+            "GUESS"
+          ],
+          "path": {
+            "at": "guess"
+          },
+          "outputs": [
+            {
+              "text": "SPAM 70%",
+              "hot": true,
+              "at": "guess"
+            },
+            {
+              "text": "NORMAL 30%",
+              "at": "guess"
+            }
+          ]
+        },
+        {
+          "type": "xray",
+          "from": "galat",
+          "gold": {
+            "at": "badalta"
+          },
+          "label": "SETTINGS ADJUST"
+        }
+      ]
+    },
+    {
+      "text": "Aise lakhon baar. Guess, galti, sudhaar.",
+      "tts": "ऐसे लाखों बार। Guess, गलती, सुधार।",
+      "caps": "*LAKHON BAAR | GUESS GALTI *SUDHAAR",
+      "scenes": [
+        {
+          "type": "flow",
+          "items": [
+            {
+              "text": "GUESS",
+              "at": "guess"
+            },
+            {
+              "text": "GALTI",
+              "at": "galti"
+            },
+            {
+              "text": "SUDHAAR ↻",
+              "at": "sudhaar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isi ko kehte hain training. Aur isi tarah Gmail ka spam filter bhi seekhta hai.",
+      "tts": "इसी को कहते हैं training। और इसी तरह Gmail का spam filter भी सीखता है।",
+      "caps": "ISI KO *TRAINING | GMAIL KA *SPAM FILTER | BHI *SEEKHTA",
+      "scenes": [
+        {
+          "type": "stamp",
+          "text": "TRAINING",
+          "at": "training"
+        },
+        {
+          "type": "robot",
+          "from": "gmail",
+          "pose": "thumbs",
+          "pill": {
+            "text": "SPAM FILTER",
+            "at": "spam"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Yaad rakho: rules hum nahi likhte. Machine data se khud seekhti hai.",
+      "tts": "याद रखो: rules हम नहीं लिखते। Machine data से खुद सीखती है।",
+      "caps": "YAAD *RAKHO | RULES HUM *NAHI | DATA SE *KHUD",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "DATA → SEEKH",
+          "sub": "rules nahi, examples",
+          "bg": "yellow"
+        }
+      ]
+    },
+    {
+      "text": "Kal: Deep Learning. Machine Learning ka bada bhai. Follow karo!",
+      "tts": "कल: Deep Learning. Machine Learning का बड़ा भाई। Follow करो!",
+      "caps": "*KAL | DEEP *LEARNING | BADA *BHAI | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 2,
+          "to": 3,
+          "pill": "DEEP LEARNING",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "from": "follow",
+          "followAt": "follow",
+          "bellAt": "karo"
+        }
+      ]
+    }
+  ],
+  "post": {
+    "title": "AI seekhta kaise hai? Cycle wala example 🚲 | Machine Learning | Day 2/100 #shorts",
+    "description": "Day 2/100: Machine Learning 🤖\nTumne cycle rulebook se nahi seekhi, gir ke seekhi. Machine bhi waise hi seekhti hai: guess, galti, sudhaar. Isi ko training kehte hain, aur isi tarah Gmail ka spam filter seekhta hai.\n\nKal (Day 3): Deep Learning 🔥 Follow karo!\n\n#AI #MachineLearning #100DaysOfAI #LearnAI #AIinHindi #Hinglish #TechShorts #shorts",
+    "tags": [
+      "AI",
+      "MachineLearning",
+      "100DaysOfAI",
+      "LearnAI",
+      "AIinHindi",
+      "Hinglish",
+      "TechShorts",
+      "shorts"
+    ]
+  }
+}
