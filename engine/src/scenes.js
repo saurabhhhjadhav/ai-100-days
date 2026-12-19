@@ -115,11 +115,11 @@ export const SCENES = {
       draw(lt, d, t) {
         K.xray(t);
         const labels = p.labels || ['INPUT', 'HIDDEN', 'OUTPUT'];
-        labels.forEach((s, j) => { ctx.font = '900 44px Inter'; ctx.fillStyle = C.cyan; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 160 + j * (760 / (labels.length - 1)), 330); });
+        labels.forEach((s, j) => { ctx.font = `900 ${s.length > 9 ? 36 : 44}px Inter`; ctx.fillStyle = C.cyan; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 160 + j * (760 / (labels.length - 1)), 330); });
         const hot = p.path ? layers.map((n, l) => [l, Math.min(n - 1, Math.floor(n / 2) - (l % 2))]) : null;
         A.net(540, 790, 760, 720, layers, { lit: eio(seg(lt, 0, 0.9)), r: 22, lw: 3, t, hot, hotP: p.path ? clamp((lt - pa) / 0.8) : 0 });
         if (p.input) K.pill(p.input.text, 200, 1200, 48, C.ink, C.white, pop(lt, 0.3));
-        outs.forEach((o, j) => K.pill(o.text, 870, 560 + j * 440, 46, o.hot ? C.yellow : '#1E3352', o.hot ? C.ink : '#9FB3C8', pop(lt, o.a ?? 1)));
+        outs.forEach((o, j) => K.pill(o.text, 800, 560 + j * 440, 42, o.hot ? C.yellow : '#1E3352', o.hot ? C.ink : '#9FB3C8', pop(lt, o.a ?? 1)));
       } };
   },
 
@@ -194,7 +194,7 @@ export const SCENES = {
 
   /** up to 4 panels popping on their words. {items:[{icon, label, at}]} */
   panels(p, { at }) {
-    const items = (p.items || []).slice(0, 4).map((it) => ({ ...it, a: at(it.at, 0.2) }));
+    const items = (p.items || []).slice(0, 4).map((it, j) => ({ ...it, a: j === 0 ? Math.min(at(it.at, 0.2), 0.25) : at(it.at, 0.2) }));
     const n = items.length, posN = n <= 2 ? [[540, 470], [540, 990]] : [[290, 470], [790, 470], [290, 990], [790, 990]];
     const sz = n <= 2 ? [760, 470] : [470, 470];
     return { cam: [540, 720], zoom: 0.06, note: 'panels', cues: items.map((it) => [it.a, 'pop']),
@@ -213,7 +213,7 @@ export const SCENES = {
 
   /** left vs right. {left:{label, icon, color}, right:{...}, winner:{side, at}} */
   compare(p, { at }) {
-    const la = at(p.left?.at, 0.1), ra = at(p.right?.at, 0.5), wa = p.winner && at(p.winner.at, 1.2);
+    const la = Math.min(at(p.left?.at, 0.1), 0.25), ra = at(p.right?.at, 0.5), wa = p.winner && at(p.winner.at, 1.2);
     const cues = [[la, 'pop'], [ra, 'pop']]; if (p.winner) cues.push([wa, 'sparkle', { dur: 0.6 }]);
     return { cam: [540, 720], zoom: 0.06, note: 'compare', cues,
       draw(lt, d, t) {
@@ -236,7 +236,7 @@ export const SCENES = {
 
   /** huge kinetic word. {text, sub, at, bg, color} */
   bigword(p, { at }) {
-    const a = at(p.at, 0.1);
+    const a = at(p.at, 0.02);
     return { cam: [540, 700], zoom: 0.1, note: `bigword ${p.text}`, cues: [[a, 'boing', { gain: 0.5 }]],
       draw(lt, d, t) {
         background(p.bg || 'yellow', t, lt);
@@ -260,7 +260,7 @@ export const SCENES = {
 
   /** boxes with arrows. {items:[{text, at}], bg} */
   flow(p, { at }) {
-    const items = (p.items || []).slice(0, 4).map((it) => (typeof it === 'string' ? { text: it } : it)).map((it, j) => ({ ...it, a: at(it.at, 0.2 + j * 0.5) }));
+    const items = (p.items || []).slice(0, 4).map((it) => (typeof it === 'string' ? { text: it } : it)).map((it, j) => ({ ...it, a: j === 0 ? Math.min(at(it.at, 0.2), 0.25) : at(it.at, 0.2 + j * 0.5) }));
     const n = items.length, gap = 900 / n;
     return { cam: [540, 720], zoom: 0.06, note: 'flow', cues: items.map((it) => [it.a, 'pop']),
       draw(lt, d, t) {

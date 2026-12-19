@@ -161,6 +161,7 @@ export function stamp(text, x, y, size, col, rot, sc = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
   ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '4px';
   const w = ctx.measureText(text).width + size * 0.9, h = size * 1.6;
+  if (w > 960) { const f = 960 / w; ctx.scale(f, f); }
   rr(-w / 2 + 8, -h / 2 + 12, w, h, 26); ctx.fillStyle = C.ink; ctx.fill();
   rr(-w / 2, -h / 2, w, h, 26); ctx.fillStyle = col; ctx.fill();
   ctx.strokeStyle = C.ink; ctx.lineWidth = 10; rr(-w / 2 + 22, -h / 2 + 22, w - 44, h - 44, 16); ctx.stroke();
@@ -278,14 +279,45 @@ export function waves(x, y, t, a = 1, col = C.yellow) {
   ctx.globalAlpha = 1;
 }
 
-/** the AI room: Inside Out room with a monitor instead of a picture */
+/** room variant (set per episode from its day number) */
+let VAR = 0;
+export function setVariant(v) { VAR = Math.abs(Math.floor(v || 0)); }
+const ROOMS = [
+  { wall: '#F4F1EA', floor: '#E7E1D3' }, { wall: '#DFF3EA', floor: '#C9E6D8' }, { wall: '#ECE6F7', floor: '#D9D0EE' },
+  { wall: '#FBE7DA', floor: '#F0D2BF' }, { wall: '#E3F1F8', floor: '#CBE3EF' }, { wall: '#FFF4CC', floor: '#F2E2A6' },
+];
+function windowProp(x, y) {
+  rr(x, y, 330, 400, 22); ctx.fillStyle = C.white; ctx.fill();
+  rr(x + 22, y + 22, 286, 356, 12); ctx.fillStyle = C.sky; ctx.fill();
+  ell(x + 100, y + 120, 64, 28, C.white); ell(x + 150, y + 106, 46, 32, C.white);
+  ctx.fillStyle = C.white; ctx.fillRect(x + 158, y + 22, 14, 356); ctx.fillRect(x + 22, y + 195, 286, 14);
+}
+function plant(x, y) {
+  for (const [dx, dy, r] of [[20, -30, -0.5], [60, -60, 0], [100, -30, 0.5], [40, -90, -0.2], [85, -95, 0.25]]) ell(x + dx, y + dy, 26, 62, C.leaf, r);
+  rr(x, y, 120, 130, 14); ctx.fillStyle = C.pot; ctx.fill();
+}
+function shelf(x, y) {
+  rr(x, y, 300, 18, 6); ctx.fillStyle = '#B98A5E'; ctx.fill(); rr(x, y + 160, 300, 18, 6); ctx.fill();
+  const cols = [C.red, C.cyan, C.yellow, C.pink, '#6DB36A', '#9B8CF2'];
+  for (let i = 0; i < 7; i++) { rr(x + 14 + i * 38, y - 110 + (i % 3) * 12, 32, 110 - (i % 3) * 12, 6); ctx.fillStyle = cols[i % 6]; ctx.fill(); }
+  for (let i = 0; i < 4; i++) { rr(x + 20 + i * 66, y + 60 + (i % 2) * 14, 54, 100 - (i % 2) * 14, 8); ctx.fillStyle = cols[(i + 3) % 6]; ctx.fill(); }
+}
+function poster(x, y) {
+  rr(x, y, 280, 360, 18); ctx.fillStyle = C.navy; ctx.fill();
+  net(x + 140, y + 160, 200, 200, [3, 4, 2], { r: 12, lw: 3 });
+  rr(x + 40, y + 290, 200, 30, 15); ctx.fillStyle = C.yellow; ctx.fill();
+}
+function lamp(x, y) {
+  line([[x, y], [x, y + 520]], C.ink, 12); rr(x - 70, y + 510, 140, 24, 12); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x - 90, y + 90); ctx.lineTo(x - 50, y - 10); ctx.lineTo(x + 50, y - 10); ctx.lineTo(x + 90, y + 90); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill();
+}
+/** the AI room: wall colour and decor change with the episode (setVariant) */
 export function aiRoom() {
-  fillAll(C.bg);
-  ctx.fillStyle = C.floor; ctx.fillRect(-300, 1480, W + 600, 800);
-  rr(640, 230, 330, 400, 22); ctx.fillStyle = C.white; ctx.fill();
-  rr(662, 252, 286, 356, 12); ctx.fillStyle = C.sky; ctx.fill();
-  ell(740, 350, 64, 28, C.white); ell(790, 336, 46, 32, C.white);
-  ctx.fillStyle = C.white; ctx.fillRect(798, 252, 14, 356); ctx.fillRect(662, 425, 286, 14);
-  for (const [x, y, r] of [[930, 1250, -0.5], [970, 1220, 0], [1010, 1250, 0.5], [950, 1190, -0.2], [995, 1185, 0.25]]) ell(x, y, 26, 62, C.leaf, r);
-  rr(910, 1280, 120, 130, 14); ctx.fillStyle = C.pot; ctx.fill();
+  const r = ROOMS[VAR % ROOMS.length], d = Math.floor(VAR / ROOMS.length) + VAR;
+  fillAll(r.wall);
+  ctx.fillStyle = r.floor; ctx.fillRect(-300, 1480, W + 600, 800);
+  const right = d % 4;
+  if (right === 0) windowProp(640, 230); else if (right === 1) poster(690, 250); else if (right === 2) shelf(680, 420); else windowProp(660, 250);
+  const left = (d + 1) % 3;
+  if (left === 0) plant(910, 1410 - 130); else if (left === 1) lamp(130, 760); else plant(60, 1280);
 }
