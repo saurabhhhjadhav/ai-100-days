@@ -1,1 +1,11 @@
-{"next_day": 1, "log": []}
+{
+ "next_day": 2,
+ "log": [
+  {
+   "day": 1,
+   "topic": "What is AI?",
+   "at": "2026-12-19 08:19 UTC",
+   "drive": "https://drive.google.com/file/d/1pEVXgvIwH2_B6rI4IrjF94i1hHeuSVA2/view?usp=drivesdk"
+  }
+ ]
+}
