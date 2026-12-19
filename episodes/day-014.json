@@ -1,0 +1,226 @@
+{
+  "day": 14,
+  "topic": "Gradient Descent",
+  "badge": "DAY 14 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "ANDHERE MEIN PAHAAD SE KAISE UTROGE?",
+    "sub": "DAY 14 / 100"
+  },
+  "lines": [
+    {
+      "text": "Socho tum raat ke andhere mein ek pahaad pe ho. Kuch dikh nahi raha. Neeche kaise utroge?",
+      "tts": "सोचो तुम रात के अँधेरे में एक पहाड़ पे हो। कुछ दिख नहीं रहा। नीचे कैसे उतरोगे?",
+      "caps": "RAAT KE *ANDHERE MEIN | EK *PAHAAD | NEECHE *KAISE?",
+      "scenes": [
+        {
+          "type": "valley",
+          "dark": true,
+          "steps": [
+            -0.85
+          ],
+          "startAt": "socho"
+        }
+      ]
+    },
+    {
+      "text": "Simple: pair se mehsoos karo zameen kis taraf jhuki hai, aur us taraf ek chhota kadam lo. Baar baar.",
+      "tts": "Simple: पैर से महसूस करो ज़मीन किस तरफ़ झुकी है, और उस तरफ़ एक छोटा कदम लो। बार बार।",
+      "caps": "ZAMEEN KI *DHALAAN | EK *KADAM | *BAAR BAAR",
+      "scenes": [
+        {
+          "type": "valley",
+          "dark": true,
+          "slopeAt": "jhuki",
+          "startAt": "kadam",
+          "speed": 0.6
+        }
+      ]
+    },
+    {
+      "text": "Yahi hai gradient descent. Pahaad hai loss, yaani galti. Aur tumhari position hai model ke weights.",
+      "tts": "यही है gradient descent। पहाड़ है loss, यानी गलती। और तुम्हारी position है model के weights।",
+      "caps": "*GRADIENT DESCENT | PAHAAD = *LOSS | POSITION = *WEIGHTS",
+      "scenes": [
+        {
+          "type": "valley",
+          "steps": [
+            -0.85
+          ],
+          "startAt": "yahi",
+          "label": "PAHAAD = LOSS · POSITION = WEIGHTS",
+          "labelAt": "pahaad"
+        }
+      ]
+    },
+    {
+      "text": "Gradient batata hai dhalaan kis taraf hai. Aur model ulti disha mein chalta hai, jahan loss kam ho.",
+      "tts": "Gradient बताता है ढलान किस तरफ़ है। और model उल्टी दिशा में चलता है, जहाँ loss कम हो।",
+      "caps": "*GRADIENT = DHALAAN | ULTI *DISHA | LOSS *KAM",
+      "scenes": [
+        {
+          "type": "valley",
+          "slopeAt": "gradient",
+          "startAt": "ulti",
+          "minAt": "kam",
+          "speed": 0.5
+        }
+      ]
+    },
+    {
+      "text": "Har kadam kitna bada ho, ye tay karta hai learning rate. Bahut bada kadam? Model minimum ke upar se kood jaata hai.",
+      "tts": "हर कदम कितना बड़ा हो, ये तय करता है learning rate। बहुत बड़ा कदम? Model minimum के ऊपर से कूद जाता है।",
+      "caps": "*LEARNING RATE | BAHUT *BADA? | *KOOD JAATA",
+      "scenes": [
+        {
+          "type": "valley",
+          "lr": "big",
+          "startAt": "bahut",
+          "labelAt": "bahut",
+          "speed": 0.5
+        }
+      ]
+    },
+    {
+      "text": "Bahut chhota kadam? Model pahunchega, par saalon lag jaayenge.",
+      "tts": "बहुत छोटा कदम? Model पहुँचेगा, पर सालों लग जाएँगे।",
+      "caps": "BAHUT *CHHOTA? | *SAALON LAGENGE",
+      "scenes": [
+        {
+          "type": "valley",
+          "lr": "small",
+          "startAt": "bahut",
+          "labelAt": "bahut",
+          "speed": 0.45
+        }
+      ]
+    },
+    {
+      "text": "Sahi kadam ho, toh kuch hi steps mein model neeche, sabse kam galti pe pahunch jaata hai.",
+      "tts": "सही कदम हो, तो कुछ ही steps में model नीचे, सबसे कम गलती पे पहुँच जाता है।",
+      "caps": "SAHI *KADAM | KUCH HI *STEPS | SABSE KAM *GALTI",
+      "scenes": [
+        {
+          "type": "valley",
+          "lr": "good",
+          "startAt": "sahi",
+          "labelAt": "sahi",
+          "minAt": "sabse",
+          "speed": 0.5
+        }
+      ]
+    },
+    {
+      "text": "Asli models mein ye pahaad 2D nahi hota. Crore-on weights, yaani crore-on dimensions. Par tareeka wahi: dhalaan dekho, neeche chalo.",
+      "tts": "असली models में ये पहाड़ 2D नहीं होता। करोड़ों weights, यानी करोड़ों dimensions। पर तरीका वही: ढलान देखो, नीचे चलो।",
+      "caps": "PAHAAD *2D NAHI | CRORE-ON *DIMENSIONS | TAREEKA *WAHI",
+      "scenes": [
+        {
+          "type": "knobs",
+          "count": {
+            "text": "CRORE-ON DIMENSIONS",
+            "at": "crore-on"
+          },
+          "turnAt": "par"
+        }
+      ]
+    },
+    {
+      "text": "Aur ye har training mein hota hai. ChatGPT se lekar tumhare phone ke face unlock tak, sab gradient descent se seekhe.",
+      "tts": "और ये हर training में होता है। ChatGPT से लेकर तुम्हारे phone के face unlock तक, सब gradient descent से सीखे।",
+      "caps": "HAR *TRAINING | *CHATGPT SE | *FACE UNLOCK TAK",
+      "scenes": [
+        {
+          "type": "phones",
+          "apps": [
+            {
+              "kind": "chat",
+              "label": "ChatGPT",
+              "at": "chatgpt"
+            },
+            {
+              "kind": "face",
+              "label": "Face unlock",
+              "at": "face"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: gradient descent matlab, dhalaan dekho, chhota kadam lo, aur galti ki ghaati tak pahuncho.",
+      "tts": "तो याद रखो: gradient descent मतलब, ढलान देखो, छोटा कदम लो, और गलती की घाटी तक पहुँचो।",
+      "caps": "*DHALAAN DEKHO | CHHOTA *KADAM | GHAATI TAK *PAHUNCHO",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "pahuncho"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "pahuncho"
+              }
+            ],
+            "bubble": {
+              "text": "Dhalaan → Kadam → Ghaati!",
+              "at": "dhalaan"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: galti ka blame kis weight pe daalein? Iska jawab hai Backpropagation. Follow karo!",
+      "tts": "कल: गलती का blame किस weight पे डालें? इसका जवाब है Backpropagation। Follow करो!",
+      "caps": "*KAL | GALTI KA *BLAME | *BACKPROPAGATION | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 14,
+          "to": 15,
+          "pill": "BACKPROPAGATION",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Gradient descent and learning rate: standard optimisation (Goodfellow et al., Deep Learning, 2016, ch. 4 & 8)"
+  ],
+  "post": {
+    "title": "Andhere mein pahaad se kaise utroge? Gradient Descent | Day 14/100 #shorts",
+    "description": "Day 14/100: Gradient Descent. Loss ka pahaad, dhalaan dekho, chhota kadam lo. Learning rate bada ho toh kood jaata hai, chhota ho toh saalon lagte hain. Kal: Backpropagation! #AI #GradientDescent #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "GradientDescent",
+      "MachineLearning",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

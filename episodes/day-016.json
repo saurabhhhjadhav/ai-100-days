@@ -1,0 +1,360 @@
+{
+  "day": 16,
+  "topic": "Overfitting",
+  "badge": "DAY 16 / 100",
+  "music": "bed",
+  "welcomeAfter": 0,
+  "cover": {
+    "title": "AI NE RATTA MAARA: OVERFITTING",
+    "sub": "DAY 16 / 100"
+  },
+  "lines": [
+    {
+      "text": "Rahul ne pichle 5 saal ke papers ratt liye. Mock test mein 100 mein 100. Asli exam mein? 40.",
+      "tts": "Rahul ने पिछले 5 साल के papers रट लिए। Mock test में 100 में 100। असली exam में? 40।",
+      "caps": "PAPERS *RATT LIYE | MOCK: *100/100 | ASLI EXAM: *40",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "wall",
+          "label": "RAHUL",
+          "poses": [
+            {
+              "pose": "type"
+            },
+            {
+              "pose": "cheer",
+              "at": "ratt"
+            }
+          ],
+          "sign": {
+            "text": "5 SAAL KE PAPERS: RATTA!",
+            "at": "pichle"
+          }
+        },
+        {
+          "type": "versus",
+          "big": true,
+          "left": {
+            "title": "MOCK TEST",
+            "at": "mock",
+            "color": "#10A37F"
+          },
+          "right": {
+            "title": "ASLI EXAM",
+            "at": "asli",
+            "color": "#E5534B"
+          },
+          "rows": [
+            {
+              "l": "100/100",
+              "r": "40/100",
+              "lat": "mock",
+              "rat": "40"
+            }
+          ],
+          "from": "mock"
+        }
+      ]
+    },
+    {
+      "text": "Usne samjha nahi, bas yaad kiya. AI ke saath bhi yahi hota hai. Isse kehte hain overfitting.",
+      "tts": "उसने समझा नहीं, बस याद किया। AI के साथ भी यही होता है। इसे कहते हैं overfitting।",
+      "caps": "SAMJHA *NAHI | BAS *YAAD KIYA | *OVERFITTING",
+      "scenes": [
+        {
+          "type": "stick",
+          "poses": [
+            {
+              "pose": "shrug"
+            },
+            {
+              "pose": "point",
+              "at": "ai"
+            }
+          ],
+          "sign": {
+            "text": "SAMJHA NAHI, RATTA MAARA",
+            "at": "usne"
+          },
+          "stick2": {
+            "head": "chatbot",
+            "label": "AI",
+            "enter": "right",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "shock",
+                "at": "overfitting"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Graph pe dekho. Ye seedhi line pattern pakadti hai. Thodi galtiyan hain, par samajh sahi hai.",
+      "tts": "Graph पे देखो। ये सीधी line pattern पकड़ती है। थोड़ी गलतियाँ हैं, पर समझ सही है।",
+      "caps": "SEEDHI *LINE | *PATTERN | SAMAJH *SAHI",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "graph",
+          "line": {
+            "at": "seedhi"
+          },
+          "residuals": {
+            "at": "thodi"
+          },
+          "mode": "trend",
+          "n": 14,
+          "axes": [
+            "padhai ke ghante",
+            "marks"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aur ye tedhi-medhi line har ek dot ko chhooti hai. Training pe zero galti. Lagta hai perfect hai.",
+      "tts": "और ये टेढ़ी-मेढ़ी line हर एक dot को छूती है। Training पे zero गलती। लगता है perfect है।",
+      "caps": "*TEDHI-MEDHI LINE | TRAINING PE *ZERO | LAGTA *PERFECT",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "aur",
+          "line": {
+            "at": "tedhi-medhi",
+            "kind": "wiggly"
+          },
+          "loss": {
+            "text": "TRAINING GALTI: 0",
+            "at": "zero"
+          },
+          "mode": "trend",
+          "n": 14,
+          "axes": [
+            "padhai ke ghante",
+            "marks"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Par jaise hi naya data aata hai, ye line bilkul galat jawab deti hai. Kyunki isne pattern nahi, noise yaad kar liya.",
+      "tts": "पर जैसे ही नया data आता है, ये line बिल्कुल गलत जवाब देती है। क्योंकि इसने pattern नहीं, noise याद कर लिया।",
+      "caps": "*NAYA DATA | BILKUL *GALAT | PATTERN NAHI, *NOISE",
+      "scenes": [
+        {
+          "type": "scatter",
+          "showAt": "par",
+          "line": {
+            "at": "par",
+            "kind": "wiggly"
+          },
+          "test": {
+            "at": "naya",
+            "tag": "NAYE DATA PE FAIL!"
+          },
+          "mode": "trend",
+          "n": 14,
+          "axes": [
+            "padhai ke ghante",
+            "marks"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isiliye data ko do hisson mein baant-te hain. Training set se seekho, aur test set pe check karo, jo model ne kabhi nahi dekha.",
+      "tts": "इसीलिए data को दो हिस्सों में बाँटते हैं। Training set से सीखो, और test set पे check करो, जो model ने कभी नहीं देखा।",
+      "caps": "DO *HISSE | TRAINING SET: *SEEKHO | TEST SET: *CHECK | KABHI *NAHI DEKHA",
+      "scenes": [
+        {
+          "type": "versus",
+          "head": {
+            "text": "DATA KE 2 HISSE",
+            "at": "isiliye"
+          },
+          "left": {
+            "title": "TRAINING SET",
+            "at": "isiliye",
+            "color": "#2F7CF6"
+          },
+          "right": {
+            "title": "TEST SET",
+            "at": "isiliye",
+            "color": "#F5A623"
+          },
+          "rows": [
+            {
+              "label": "kitna data",
+              "l": "80%",
+              "r": "20%",
+              "lat": "training",
+              "rat": "test"
+            },
+            {
+              "label": "kaam",
+              "l": "Seekho",
+              "r": "Check karo",
+              "lat": "seekho",
+              "rat": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Agar training pe 99 percent aur test pe 60, toh samajh jao: model ne ratta maara hai.",
+      "tts": "अगर training पे 99 percent और test पे 60, तो समझ जाओ: model ने रट्टा मारा है।",
+      "caps": "TRAINING: *99% | TEST: *60% | *RATTA MAARA",
+      "scenes": [
+        {
+          "type": "versus",
+          "big": true,
+          "head": {
+            "text": "OVERFITTING ALERT!",
+            "at": "toh"
+          },
+          "left": {
+            "title": "TRAINING",
+            "at": "agar",
+            "color": "#2F7CF6"
+          },
+          "right": {
+            "title": "TEST",
+            "at": "test",
+            "color": "#F5A623"
+          },
+          "rows": [
+            {
+              "l": "99%",
+              "r": "60%",
+              "lat": "99",
+              "rat": "60"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ilaaj kya hai? Zyada aur alag-alag data, chhota model, aur training ko sahi waqt pe rokna.",
+      "tts": "इलाज क्या है? ज़्यादा और अलग-अलग data, छोटा model, और training को सही वक़्त पे रोकना।",
+      "caps": "*ILAAJ? | ZYADA *DATA | CHHOTA *MODEL | SAHI WAQT PE *ROKNA",
+      "scenes": [
+        {
+          "type": "table",
+          "columns": [
+            "Ilaaj",
+            "Kyun"
+          ],
+          "widths": [
+            0.42,
+            0.58
+          ],
+          "labelCol": 0,
+          "rows": [
+            [
+              "Zyada data",
+              "Noise nahi, pattern dikhe"
+            ],
+            [
+              "Chhota model",
+              "Ratne ki jagah kam"
+            ],
+            [
+              "Early stopping",
+              "Ratne se pehle ruko"
+            ]
+          ],
+          "rowsAt": [
+            "zyada",
+            "chhota",
+            "training"
+          ],
+          "title": {
+            "text": "ILAAJ",
+            "at": "ilaaj"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Toh yaad rakho: achha model ratta nahi maarta, samajhta hai. Asli test hai naya data.",
+      "tts": "तो याद रखो: अच्छा model रट्टा नहीं मारता, समझता है। असली test है नया data।",
+      "caps": "RATTA *NAHI | *SAMAJHTA HAI | ASLI TEST: *NAYA DATA",
+      "scenes": [
+        {
+          "type": "stick",
+          "bg": "outdoor",
+          "poses": [
+            {
+              "pose": "explain"
+            },
+            {
+              "pose": "cheer",
+              "at": "samajhta"
+            }
+          ],
+          "mouth": "talk",
+          "stick2": {
+            "head": "chatbot",
+            "label": "MODEL",
+            "poses": [
+              {
+                "pose": "stand"
+              },
+              {
+                "pose": "cheer",
+                "at": "samajhta"
+              }
+            ],
+            "bubble": {
+              "text": "Samjho, ratto mat!",
+              "at": "ratta"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "Kal: ulta problem. Jab model kuch seekh hi nahi paata. Underfitting. Follow karo!",
+      "tts": "कल: उल्टा problem। जब model कुछ सीख ही नहीं पाता। Underfitting। Follow करो!",
+      "caps": "*KAL | ULTA *PROBLEM | *UNDERFITTING | *FOLLOW KARO",
+      "scenes": [
+        {
+          "type": "endcard",
+          "fromDay": 16,
+          "to": 17,
+          "pill": "UNDERFITTING",
+          "at": "kal"
+        },
+        {
+          "type": "follow",
+          "followAt": "follow",
+          "bellAt": "karo",
+          "from": "follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Overfitting, train/test split, early stopping and regularisation: standard ML practice (Goodfellow et al., Deep Learning, 2016, ch. 5 & 7)"
+  ],
+  "post": {
+    "title": "AI ne ratta maara! Overfitting kya hai? | Day 16/100 AI Concepts #shorts",
+    "description": "Day 16/100: Overfitting. Mock test mein 100, asli exam mein 40. Model noise yaad kar leta hai, pattern nahi. Train/test split, aur ilaaj: zyada data, chhota model, early stopping. Kal: Underfitting! #AI #Overfitting #100DaysOfAI #AIinHindi #shorts",
+    "tags": [
+      "AI",
+      "Overfitting",
+      "MachineLearning",
+      "100DaysOfAI",
+      "AIinHindi",
+      "Hinglish",
+      "shorts"
+    ]
+  }
+}

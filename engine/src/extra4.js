@@ -303,14 +303,16 @@ export const EXTRA4 = {
         ctx.beginPath(); for (let x = -1.05; x <= 1.05; x += 0.01) { x > -1.05 ? ctx.lineTo(X(x), Y(f(x))) : ctx.moveTo(X(x), Y(f(x))); } ctx.lineTo(X(1.05), Y(0)); ctx.lineTo(X(-1.05), Y(0)); ctx.closePath();
         const g = ctx.createLinearGradient(0, Y(1), 0, Y(0)); g.addColorStop(0, '#FDE2DF'); g.addColorStop(1, '#D9F5EA'); ctx.fillStyle = g; ctx.fill();
         ctx.beginPath(); for (let x = -1.05; x <= 1.05; x += 0.01) { x > -1.05 ? ctx.lineTo(X(x), Y(f(x))) : ctx.moveTo(X(x), Y(f(x))); } ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
-        txt('LOSS (galti)', 150, 330, 28, '#6B6255', 800, 'left'); txt('weight →', 540, 1110, 28, '#6B6255', 800);
+        txt('LOSS (galti)', 150, 330, 28, '#6B6255', 800, 'left'); if (la == null || lt < la) txt('weight →', 540, 1110, 28, '#6B6255', 800);
         if (ma != null && lt > ma) { K.pill('MINIMUM · sabse kam galti', X(0), Y(f(0)) + 60, 28, '#10A37F', '#FFFFFF', pop(lt, ma)); }
-        const u = (lt - sa) / SP; if (u < 0) return; const i = Math.min(Math.floor(u), xs.length - 1), fr = i >= xs.length - 1 ? 0 : eo(clamp((u - i) * 1.6));
+        const u = Math.max(0, (lt - sa) / SP); const i = Math.min(Math.floor(u), xs.length - 1), fr = i >= xs.length - 1 ? 0 : eo(clamp((u - i) * 1.6));
         const x0 = xs[i], x1 = xs[Math.min(i + 1, xs.length - 1)], x = lerp(x0, x1, fr), hop = Math.sin(fr * Math.PI) * (lr === 'big' ? 160 : 40);
         for (let j = 0; j <= i; j++) { ctx.globalAlpha = 0.25; circle(X(xs[j]), Y(f(xs[j])) - 30, 14, '#F5A623'); ctx.globalAlpha = 1; }
         if (slopeA != null && lt > slopeA) { const s = 1.6 * x, a = Math.atan(-s * 760 / 420); ctx.save(); ctx.translate(X(x), Y(f(x))); ctx.rotate(a); line([[-150, 0], [150, 0]], '#2F7CF6', 6); ctx.restore(); K.pill('slope', X(x) + 120, Y(f(x)) - 90, 26, '#2F7CF6', '#FFFFFF', pop(lt, slopeA)); }
+        if (p.dark) { const bx = X(x), by = Y(f(x)) - 30 - hop, g2 = ctx.createRadialGradient(bx, by, 90, bx, by, 520); g2.addColorStop(0, 'rgba(8,10,24,0)'); g2.addColorStop(1, 'rgba(8,10,24,0.88)'); ctx.fillStyle = g2; ctx.fillRect(-300, -300, W + 600, 1470);
+          for (let k3 = 0; k3 < 30; k3++) { const sx = (k3 * 173) % 1080, sy = 230 + (k3 * 97) % 380; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(lt * 2 + k3); circle(sx, sy, 3, '#FFFFFF'); } ctx.globalAlpha = 1; }
         circle(X(x), Y(f(x)) - 30 - hop, 30, '#F5A623'); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(X(x), Y(f(x)) - 30 - hop, 30, 0, 7); ctx.stroke();
-        if (la != null && lt > la) K.pill(p.label || (lr === 'big' ? 'BADE KADAM: kood raha hai!' : lr === 'small' ? 'CHHOTE KADAM: bahut slow' : 'SAHI KADAM'), 540, 330, 32, lr === 'good' ? '#10A37F' : '#E5534B', '#FFFFFF', pop(lt, la));
+        if (la != null && lt > la) K.pill(p.label || (lr === 'big' ? 'BADE KADAM: kood raha hai!' : lr === 'small' ? 'CHHOTE KADAM: bahut slow' : 'SAHI KADAM'), 540, 1110, 34, lr === 'good' ? '#10A37F' : '#E5534B', '#FFFFFF', pop(lt, la));
         txt('step ' + (i + 1), 930, 330, 30, INK, 900, 'right');
       } };
   },

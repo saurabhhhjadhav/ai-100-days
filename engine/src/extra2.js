@@ -212,12 +212,12 @@ export const EXTRA3 = {
         const g = ctx.createRadialGradient(540, 760, 50, 540, 760, 1100); g.addColorStop(0, '#22252E'); g.addColorStop(1, '#0B0C10'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600);
         const u = clamp(lt / dur), sp = Math.pow(u, 2.2), cx = 540, cy = 760, R = 270;
         ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 8; ctx.setLineDash([2, 22]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        const nodes = [['GUESS', '#4FA3E8', -Math.PI / 2], ['CHECK', '#F5A623', Math.PI / 6], ['ADJUST', '#10A37F', Math.PI * 5 / 6]];
+        const LB = p.labels || ['GUESS', 'CHECK', 'ADJUST']; const nodes = [[LB[0], '#4FA3E8', -Math.PI / 2], [LB[1], '#F5A623', Math.PI / 6], [LB[2], '#10A37F', Math.PI * 5 / 6]];
         const ang = -Math.PI / 2 + (lt * (1.2 + sp * 18)) % (Math.PI * 2);
         const active = Math.floor((((ang + Math.PI / 2) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / (Math.PI * 2 / 3));
         nodes.forEach(([lb, col, a], i) => { const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R, on = i === active;
           circle(x, y, on ? 104 : 92, on ? col : '#2B2F3A'); ctx.lineWidth = 6; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(x, y, on ? 104 : 92, 0, 7); ctx.stroke();
-          ctx.font = '900 36px Inter'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lb, x, y); });
+          let fs0 = 36; ctx.font = `900 ${fs0}px Inter`; while (ctx.measureText(lb).width > 160 && fs0 > 20) { fs0 -= 2; ctx.font = `900 ${fs0}px Inter`; } ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lb, x, y); });
         circle(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R, 16, '#FFFFFF');
         const rounds = Math.max(1, Math.round(1 + (N - 1) * sp));
         ctx.font = '600 32px Inter'; ctx.fillStyle = '#9AA0AE'; ctx.fillText('ROUND', cx, cy - 40);
