@@ -2,7 +2,11 @@ name: Daily AI short
 
 on:
   schedule:
-    - cron: '30 3 * * *'        # 03:30 UTC = 09:00 IST, every day
+    # GitHub often starts scheduled jobs late or skips them at busy times (e.g. :00 / :30),
+    # so there is one main time and two backups. The guard step below makes sure only one posts per day.
+    - cron: '7 3 * * *'         # 08:37 IST (main)
+    - cron: '43 3 * * *'        # 09:13 IST (backup)
+    - cron: '19 4 * * *'        # 09:49 IST (backup)
   workflow_dispatch:
     inputs:
       day:
@@ -34,22 +38,47 @@ jobs:
       DRIVE_FOLDER_NAME: ${{ vars.DRIVE_FOLDER_NAME || 'AI Series - Ready to post' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Already posted today? (scheduled runs only)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime
+          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          today = datetime.datetime.now(ist).date()
+          log = json.load(open('state/progress.json')).get('log', [])
+          done = False
+          for e in log:
+              try:
+                  t = datetime.datetime.strptime(e['at'], '%Y-%m-%d %H:%M UTC').replace(tzinfo=datetime.timezone.utc)
+                  done = done or t.astimezone(ist).date() == today
+              except Exception: pass
+          print('skip=' + ('true' if done else 'false'))
+          PY
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
         with: { node-version: '22' }
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with: { python-version: '3.11', cache: 'pip' }
       - name: Install ffmpeg + Python packages
+        if: steps.guard.outputs.skip != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
       - name: Make the video
+        if: steps.guard.outputs.skip != 'true'
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.day }}" ]; then ARGS="$ARGS --day ${{ github.event.inputs.day }}"; fi
           if [ "${{ github.event.inputs.upload }}" = "false" ]; then ARGS="$ARGS --no-upload"; fi
           python pipeline/run_day.py $ARGS
       - name: Keep the video + contact sheet (14 days)
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: renders-${{ github.run_number }}
@@ -57,6 +86,7 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
       - name: Save progress
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "ai-100-days bot"
           git config user.email "actions@users.noreply.github.com"
