@@ -30,8 +30,13 @@ def upload(path, fallback_name, title, description, tags):
     fid = folder_id(svc, os.environ.get('DRIVE_FOLDER_NAME', 'AI Series - Ready to post'))
     name = (title or fallback_name).replace('/', '-').strip()
     if name.lower().endswith('.mp4'): name = name[:-4]   # file name = YouTube title (no extension)
+    # Drive allows at most 124 UTF-8 BYTES per property (key + value). Hindi letters are 3 bytes, emoji 4,
+    # so cut by bytes, never by characters.
+    def fit(key, val):
+        b = (val or '').encode('utf-8')[:124 - len(key.encode('utf-8'))]
+        return b.decode('utf-8', 'ignore')
     body = {'name': name, 'parents': [fid], 'description': description,
-            'properties': {'yt_title': (title or '')[:100], 'tags': ','.join(tags)[:100]}}
+            'properties': {'yt_title': fit('yt_title', title), 'tags': fit('tags', ','.join(tags))}}
     f = svc.files().create(body=body, media_body=MediaFileUpload(str(path), mimetype='video/mp4', resumable=True), fields='id,webViewLink').execute()
     return f['webViewLink']
 
