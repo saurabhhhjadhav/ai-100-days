@@ -11,7 +11,7 @@
   "lines": [
     {
       "text": "AI ne ek ghar ki price boli: 50 lakh. Asli price nikli 80 lakh. Toh AI kitna galat tha?",
-      "tts": "AI ने एक घर की price बोली: 50 लाख। असली price निकली 80 लाख। तो AI कितना गलत था?",
+      "tts": "एआई ने एक घर की प्राइस बोली: पचास लाख। असली प्राइस निकली अस्सी लाख। तो एआई कितना गलत था?",
       "caps": "AI KI *PRICE: 50 LAKH | *ASLI: 80 LAKH | KITNA *GALAT?",
       "scenes": [
         {
@@ -44,7 +44,7 @@
     },
     {
       "text": "Jo number ye batata hai ki model kitna galat hai, use kehte hain loss. Aur jo formula use nikalta hai, woh loss function.",
-      "tts": "जो number ये बताता है कि model कितना गलत है, उसे कहते हैं loss। और जो formula उसे निकालता है, वो loss function।",
+      "tts": "जो नंबर ये बताता है कि मॉडल कितना गलत है, उसे कहते हैं लॉस। और जो फ़ॉर्मूला उसे निकालता है, वो लॉस फ़ंक्शन।",
       "caps": "KITNA *GALAT | KEHTE HAIN *LOSS | *LOSS FUNCTION",
       "scenes": [
         {
@@ -71,7 +71,7 @@
     },
     {
       "text": "Sabse common tareeka: galti ka square. Galti 30, toh loss 900. Galti sirf 3, toh loss 9. Yaani badi galti ki bahut badi saza.",
-      "tts": "सबसे common तरीका: गलती का square। गलती 30, तो loss 900। गलती सिर्फ़ 3, तो loss 9। यानी बड़ी गलती की बहुत बड़ी सज़ा।",
+      "tts": "सबसे कॉमन तरीका: गलती का स्क्वेयर। गलती तीस, तो लॉस नौ-सौ। गलती सिर्फ़ तीन, तो लॉस नौ। यानी बड़ी गलती की बहुत बड़ी सज़ा।",
       "caps": "GALTI KA *SQUARE | GALTI 30 → *900 | GALTI 3 → *9 | BADI *SAZA",
       "scenes": [
         {
@@ -109,7 +109,7 @@
     },
     {
       "text": "Graph pe dekho: har dot asli price hai, line model ka guess. Ye laal lines hain galtiyan.",
-      "tts": "Graph पे देखो: हर dot असली price है, line model का guess। ये लाल lines हैं गलतियाँ।",
+      "tts": "ग्राफ़ पे देखो: हर डॉट असली प्राइस है, लाइन मॉडल का गेस। ये लाल लाइन्स हैं गलतियाँ।",
       "caps": "HAR *DOT ASLI | LINE = *GUESS | LAAL = *GALTIYAN",
       "scenes": [
         {
@@ -132,7 +132,7 @@
     },
     {
       "text": "Isko kehte hain mean squared error. Saare examples ki galtiyon ke square ka average.",
-      "tts": "इसको कहते हैं mean squared error। सारे examples की गलतियों के square का average।",
+      "tts": "इसको कहते हैं मीन स्क्वेयर्ड एरर। सारे एग्ज़ाम्पल्स की गलतियों के स्क्वेयर का एवरेज।",
       "caps": "*MEAN SQUARED ERROR | GALTIYON KA *AVERAGE",
       "scenes": [
         {
@@ -159,7 +159,7 @@
     },
     {
       "text": "Training ka poora khel bas itna hai: weights aise badlo ki loss kam ho jaaye.",
-      "tts": "Training का पूरा खेल बस इतना है: weights ऐसे बदलो कि loss कम हो जाए।",
+      "tts": "ट्रेनिंग का पूरा खेल बस इतना है: वेट्स ऐसे बदलो कि लॉस कम हो जाए।",
       "caps": "TRAINING KA *KHEL | WEIGHTS *BADLO | LOSS *KAM",
       "scenes": [
         {
@@ -185,7 +185,7 @@
     },
     {
       "text": "Har kaam ka loss alag hota hai. Price jaise number ke liye squared error. Spam ya normal jaise category ke liye cross-entropy.",
-      "tts": "हर काम का loss अलग होता है। Price जैसे number के लिए squared error। Spam या normal जैसी category के लिए cross-entropy।",
+      "tts": "हर काम का लॉस अलग होता है। प्राइस जैसे नंबर के लिए स्क्वेयर्ड एरर। स्पैम या नॉर्मल जैसी कैटेगरी के लिए क्रॉस-एंट्रॉपी।",
       "caps": "LOSS *ALAG | NUMBER: *SQUARED ERROR | CATEGORY: *CROSS-ENTROPY",
       "scenes": [
         {
@@ -221,7 +221,7 @@
     },
     {
       "text": "Aur ChatGPT jaise models? Unka loss hai: agla word kitna galat guess kiya.",
-      "tts": "और ChatGPT जैसे models? उनका loss है: अगला word कितना गलत guess किया।",
+      "tts": "और चैटजीपीटी जैसे मॉडल्स? उनका लॉस है: अगला वर्ड कितना गलत गेस किया।",
       "caps": "*CHATGPT JAISE? | AGLA *WORD | KITNA *GALAT",
       "scenes": [
         {
@@ -246,7 +246,7 @@
     },
     {
       "text": "Toh yaad rakho: loss ek number hai jo batata hai model kitna galat hai. Training ka matlab: is number ko neeche laana.",
-      "tts": "तो याद रखो: loss एक number है जो बताता है model कितना गलत है। Training का मतलब: इस number को नीचे लाना।",
+      "tts": "तो याद रखो: लॉस एक नंबर है जो बताता है मॉडल कितना गलत है। ट्रेनिंग का मतलब: इस नंबर को नीचे लाना।",
       "caps": "LOSS = *GALTI KA NUMBER | NUMBER *NEECHE LAAO",
       "scenes": [
         {
@@ -284,7 +284,7 @@
     },
     {
       "text": "Kal: loss ko neeche kaise laate hain? Andhere mein pahaad se utarne ka tareeka: Gradient Descent. Follow karo!",
-      "tts": "कल: loss को नीचे कैसे लाते हैं? अँधेरे में पहाड़ से उतरने का तरीका: Gradient Descent। Follow करो!",
+      "tts": "कल: लॉस को नीचे कैसे लाते हैं? अँधेरे में पहाड़ से उतरने का तरीका: ग्रेडिएंट डिसेंट। फ़ॉलो करो!",
       "caps": "*KAL | *PAHAAD SE UTARNA | *GRADIENT DESCENT | *FOLLOW KARO",
       "scenes": [
         {

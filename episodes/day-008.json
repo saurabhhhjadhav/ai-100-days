@@ -53,7 +53,7 @@
     },
     {
       "text": "Har cheez ke saath sahi jawab bhi mila. AI mein isi tareeke ko kehte hain supervised learning, yaani teacher ke saath padhai.",
-      "tts": "हर चीज़ के साथ सही जवाब भी मिला। AI में इसी तरीके को कहते हैं supervised learning, यानी teacher के साथ पढ़ाई।",
+      "tts": "हर चीज़ के साथ सही जवाब भी मिला। एआई में इसी तरीके को कहते हैं सुपरवाइज़्ड लर्निंग, यानी टीचर के साथ पढ़ाई।",
       "caps": "SAHI *JAWAB | *SUPERVISED LEARNING | TEACHER KE *SAATH",
       "scenes": [
         {
@@ -89,7 +89,7 @@
     },
     {
       "text": "Data mein har example ke saath uska label hota hai. Input, aur sahi output, dono.",
-      "tts": "Data में हर example के साथ उसका label होता है। Input, और सही output, दोनों।",
+      "tts": "डेटा में हर एग्ज़ाम्पल के साथ उसका लेबल होता है। इनपुट, और सही आउटपुट, दोनों।",
       "caps": "HAR EXAMPLE *LABEL | *INPUT | SAHI *OUTPUT",
       "scenes": [
         {
@@ -123,7 +123,7 @@
     },
     {
       "text": "Model inhi pairs ko dekh kar seekhta hai. Jaise do tarah ki emails: blue normal, laal spam.",
-      "tts": "Model इन्हीं pairs को देख कर सीखता है। जैसे दो तरह की emails: blue normal, लाल spam।",
+      "tts": "मॉडल इन्हीं पेयर्स को देख कर सीखता है। जैसे दो तरह की ईमेल्स: ब्लू नॉर्मल, लाल स्पैम।",
       "caps": "*PAIRS DEKH KAR | DO TARAH KI *EMAILS | BLUE *NORMAL | LAAL *SPAM",
       "scenes": [
         {
@@ -155,7 +155,7 @@
     },
     {
       "text": "Training mein model in dono ke beech ek line kheechta hai. Line ke is taraf normal, us taraf spam.",
-      "tts": "Training में model इन दोनों के बीच एक line खींचता है। Line के इस तरफ़ normal, उस तरफ़ spam।",
+      "tts": "ट्रेनिंग में मॉडल इन दोनों के बीच एक लाइन खींचता है। लाइन के इस तरफ़ नॉर्मल, उस तरफ़ स्पैम।",
       "caps": "EK *LINE | IS TARAF *NORMAL | US TARAF *SPAM",
       "scenes": [
         {
@@ -190,7 +190,7 @@
     },
     {
       "text": "Ab nayi email aayi, jiska jawab kisi ko nahi pata. Model dekhta hai woh line ke kis taraf hai: spam!",
-      "tts": "अब नई email आई, जिसका जवाब किसी को नहीं पता। Model देखता है वो line के किस तरफ़ है: spam!",
+      "tts": "अब नई ईमेल आई, जिसका जवाब किसी को नहीं पता। मॉडल देखता है वो लाइन के किस तरफ़ है: स्पैम!",
       "caps": "NAYI *EMAIL | KISI KO *NAHI PATA | KIS *TARAF? | *SPAM!",
       "scenes": [
         {
@@ -233,7 +233,7 @@
     },
     {
       "text": "Yahi supervised learning har jagah hai. Gmail ka spam filter, photo mein chehra pehchanna, aur ghar ki price batana.",
-      "tts": "यही supervised learning हर जगह है। Gmail का spam filter, photo में चेहरा पहचानना, और घर की price बताना।",
+      "tts": "यही सुपरवाइज़्ड लर्निंग हर जगह है। जीमेल का स्पैम फ़िल्टर, फ़ोटो में चेहरा पहचानना, और घर की प्राइस बताना।",
       "caps": "HAR *JAGAH | *GMAIL SPAM | *CHEHRA | GHAR KI *PRICE",
       "scenes": [
         {
@@ -260,7 +260,7 @@
     },
     {
       "text": "Iske do bade type hain. Category batana, jaise spam ya normal, kehlata hai classification. Aur number batana, jaise ghar ki price, kehlata hai regression.",
-      "tts": "इसके दो बड़े type हैं। Category बताना, जैसे spam या normal, कहलाता है classification। और number बताना, जैसे घर की price, कहलाता है regression।",
+      "tts": "इसके दो बड़े टाइप हैं। कैटेगरी बताना, जैसे स्पैम या नॉर्मल, कहलाता है क्लासिफ़िकेशन। और नंबर बताना, जैसे घर की प्राइस, कहलाता है रिग्रेशन।",
       "caps": "DO BADE *TYPE | *CLASSIFICATION | NUMBER *BATANA | *REGRESSION",
       "scenes": [
         {
@@ -293,7 +293,7 @@
     },
     {
       "text": "Bas ek kami hai: labels banana mehnga hai. Kisi ko baith kar lakhon examples pe sahi jawab likhna padta hai.",
-      "tts": "बस एक कमी है: labels बनाना महंगा है। किसी को बैठ कर लाखों examples पे सही जवाब लिखना पड़ता है।",
+      "tts": "बस एक कमी है: लेबल्स बनाना महंगा है। किसी को बैठ कर लाखों एग्ज़ाम्पल्स पे सही जवाब लिखना पड़ता है।",
       "caps": "EK *KAMI | LABELS *MEHNGE | LAKHON *EXAMPLES",
       "scenes": [
         {
@@ -320,7 +320,7 @@
     },
     {
       "text": "Toh yaad rakho: supervised learning matlab sawaal ke saath jawab bhi do, aur model pattern khud pakad lega.",
-      "tts": "तो याद रखो: supervised learning मतलब सवाल के साथ जवाब भी दो, और model pattern खुद पकड़ लेगा।",
+      "tts": "तो याद रखो: सुपरवाइज़्ड लर्निंग मतलब सवाल के साथ जवाब भी दो, और मॉडल पैटर्न खुद पकड़ लेगा।",
       "caps": "YAAD *RAKHO | SAWAAL + *JAWAB | PATTERN *KHUD",
       "scenes": [
         {
@@ -358,7 +358,7 @@
     },
     {
       "text": "Kal: bina teacher ke padhai. Unsupervised Learning. Follow karo!",
-      "tts": "कल: बिना teacher के पढ़ाई। Unsupervised Learning। Follow करो!",
+      "tts": "कल: बिना टीचर के पढ़ाई। अनसुपरवाइज़्ड लर्निंग। फ़ॉलो करो!",
       "caps": "*KAL | BINA *TEACHER | *UNSUPERVISED | *FOLLOW KARO",
       "scenes": [
         {

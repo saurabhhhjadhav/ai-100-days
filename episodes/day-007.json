@@ -11,7 +11,7 @@
   "lines": [
     {
       "text": "Ek AI ko sirf safed kutton ki photos dikhao. Phir ek kaala kutta dikhao. Jawab aayega: ye kutta nahi hai!",
-      "tts": "एक AI को सिर्फ़ सफ़ेद कुत्तों की photos दिखाओ। फिर एक काला कुत्ता दिखाओ। जवाब आएगा: ये कुत्ता नहीं है!",
+      "tts": "एक एआई को सिर्फ़ सफ़ेद कुत्तों की फ़ोटोज़ दिखाओ। फिर एक काला कुत्ता दिखाओ। जवाब आएगा: ये कुत्ता नहीं है!",
       "caps": "SIRF *SAFED KUTTE | PHIR *KAALA | *KUTTA NAHI?!",
       "scenes": [
         {
@@ -72,7 +72,7 @@
     },
     {
       "text": "Galti AI ki nahi thi. Galti data ki thi. AI wahi seekhta hai jo usne dekha hai.",
-      "tts": "गलती AI की नहीं थी। गलती data की थी। AI वही सीखता है जो उसने देखा है।",
+      "tts": "गलती एआई की नहीं थी। गलती डेटा की थी। एआई वही सीखता है जो उसने देखा है।",
       "caps": "GALTI *DATA KI | WAHI *SEEKHTA | JO *DEKHA",
       "scenes": [
         {
@@ -109,7 +109,7 @@
     },
     {
       "text": "Data matlab examples: photos, text, aawaz, numbers. Aur aise examples ka collection kehlata hai dataset.",
-      "tts": "Data मतलब examples: photos, text, आवाज़, numbers। और ऐसे examples का collection कहलाता है dataset।",
+      "tts": "डेटा मतलब एग्ज़ाम्पल्स: फ़ोटोज़, टेक्स्ट, आवाज़, नंबर्स। और ऐसे एग्ज़ाम्पल्स का कलेक्शन कहलाता है डेटासेट।",
       "caps": "DATA = *EXAMPLES | *PHOTOS | *TEXT | *AAWAZ | *DATASET",
       "scenes": [
         {
@@ -156,7 +156,7 @@
     },
     {
       "text": "Jaise spam dataset mein har row ek email hai, aur saath mein uska sahi jawab, jise label kehte hain.",
-      "tts": "जैसे spam dataset में हर row एक email है, और साथ में उसका सही जवाब, जिसे label कहते हैं।",
+      "tts": "जैसे स्पैम डेटासेट में हर रो एक ईमेल है, और साथ में उसका सही जवाब, जिसे लेबल कहते हैं।",
       "caps": "HAR *ROW | SAHI *JAWAB | *LABEL",
       "scenes": [
         {
@@ -199,7 +199,7 @@
     },
     {
       "text": "Famous dataset ImageNet mein 1 crore 40 lakh se zyada photos hain, aur har photo pe insaano ne haath se label lagaya.",
-      "tts": "Famous dataset ImageNet में 1 करोड़ 40 लाख से ज़्यादा photos हैं, और हर photo पे इंसानों ने हाथ से label लगाया।",
+      "tts": "फ़ेमस डेटासेट इमेजनेट में एक करोड़ चालीस लाख से ज़्यादा फ़ोटोज़ हैं, और हर फ़ोटो पे इंसानों ने हाथ से लेबल लगाया।",
       "caps": "*IMAGENET | 1 CRORE *40 LAKH | HAATH SE *LABEL",
       "scenes": [
         {
@@ -261,7 +261,7 @@
     },
     {
       "text": "2012 mein isi dataset pe AlexNet ne record toda. Galti 26 se seedha 15 percent. Wahin se deep learning ki lehar shuru hui.",
-      "tts": "2012 में इसी dataset पे AlexNet ने record तोड़ा। गलती 26 से सीधा 15 percent। वहीं से deep learning की लहर शुरू हुई।",
+      "tts": "दो-हज़ार-बारह में इसी डेटासेट पे एलेक्सनेट ने रिकॉर्ड तोड़ा। गलती छब्बीस से सीधा पंद्रह परसेंट। वहीं से डीप लर्निंग की लहर शुरू हुई।",
       "caps": "*2012 | *ALEXNET | GALTI *26 → 15% | DEEP LEARNING KI *LEHAR",
       "scenes": [
         {
@@ -309,7 +309,7 @@
     },
     {
       "text": "Par dhyaan rakho: data mein galti, toh AI mein galti. Agar labels galat hain, model wahi galti ratt leta hai.",
-      "tts": "पर ध्यान रखो: data में गलती, तो AI में गलती। अगर labels गलत हैं, model वही गलती रट लेता है।",
+      "tts": "पर ध्यान रखो: डेटा में गलती, तो एआई में गलती। अगर लेबल्स गलत हैं, मॉडल वही गलती रट लेता है।",
       "caps": "DATA MEIN *GALTI | LABELS *GALAT | WAHI GALTI *RATT",
       "scenes": [
         {
@@ -352,7 +352,7 @@
     },
     {
       "text": "Isko kehte hain garbage in, garbage out. Kachra daaloge, toh kachra hi niklega.",
-      "tts": "इसको कहते हैं garbage in, garbage out। कचरा डालोगे, तो कचरा ही निकलेगा।",
+      "tts": "इसको कहते हैं गार्बेज इन, गार्बेज आउट। कचरा डालोगे, तो कचरा ही निकलेगा।",
       "caps": "*GARBAGE IN | *GARBAGE OUT | KACHRA *NIKLEGA",
       "scenes": [
         {
@@ -388,7 +388,7 @@
     },
     {
       "text": "Ab wapas apne kutte pe aao. Data mein har rang ke kutte daalo, aur AI ab sahi pehchaanta hai.",
-      "tts": "अब वापस अपने कुत्ते पे आओ। Data में हर रंग के कुत्ते डालो, और AI अब सही पहचानता है।",
+      "tts": "अब वापस अपने कुत्ते पे आओ। डेटा में हर रंग के कुत्ते डालो, और एआई अब सही पहचानता है।",
       "caps": "WAPAS *KUTTE PE | HAR *RANG KE | AB *SAHI",
       "scenes": [
         {
@@ -449,7 +449,7 @@
     },
     {
       "text": "Toh yaad rakho: AI utna hi achha hai, jitna uska data.",
-      "tts": "तो याद रखो: AI उतना ही अच्छा है, जितना उसका data।",
+      "tts": "तो याद रखो: एआई उतना ही अच्छा है, जितना उसका डेटा।",
       "caps": "YAAD *RAKHO | UTNA HI *ACHHA | JITNA USKA *DATA",
       "scenes": [
         {
@@ -487,7 +487,7 @@
     },
     {
       "text": "Kal: Supervised Learning, yaani teacher ke saath padhai. Follow karo!",
-      "tts": "कल: Supervised Learning, यानी teacher के साथ पढ़ाई। Follow करो!",
+      "tts": "कल: सुपरवाइज़्ड लर्निंग, यानी टीचर के साथ पढ़ाई। फ़ॉलो करो!",
       "caps": "*KAL | *SUPERVISED LEARNING | TEACHER KE *SAATH | *FOLLOW KARO",
       "scenes": [
         {

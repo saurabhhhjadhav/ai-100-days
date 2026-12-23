@@ -11,7 +11,7 @@
   "lines": [
     {
       "text": "Cricket team match haar gayi. Ab coach sochta hai: galti kiski thi? Bowler ki, fielder ki, ya captain ki?",
-      "tts": "Cricket team match हार गई। अब coach सोचता है: गलती किसकी थी? Bowler की, fielder की, या captain की?",
+      "tts": "क्रिकेट टीम मैच हार गई। अब कोच सोचता है: गलती किसकी थी? बॉलर की, फ़ील्डर की, या कैप्टन की?",
       "caps": "MATCH *HAAR GAYI | GALTI *KISKI? | *BOWLER? | *FIELDER? | *CAPTAIN?",
       "scenes": [
         {
@@ -54,7 +54,7 @@
     },
     {
       "text": "Neural network ke saath bhi yahi hota hai. Output galat aaya. Par andar hazaaron weights hain. Kis weight ko kitna badlein?",
-      "tts": "Neural network के साथ भी यही होता है। Output गलत आया। पर अंदर हज़ारों weights हैं। किस weight को कितना बदलें?",
+      "tts": "न्यूरल नेटवर्क के साथ भी यही होता है। आउटपुट गलत आया। पर अंदर हज़ारों वेट्स हैं। किस वेट को कितना बदलें?",
       "caps": "OUTPUT *GALAT | HAZAARON *WEIGHTS | KITNA *BADLEIN?",
       "scenes": [
         {
@@ -90,7 +90,7 @@
     },
     {
       "text": "Iska jawab hai backpropagation. Galti ko output se ulta, peeche ki taraf bhejo, layer dar layer.",
-      "tts": "इसका जवाब है backpropagation। गलती को output से उल्टा, पीछे की तरफ़ भेजो, layer दर layer।",
+      "tts": "इसका जवाब है बैकप्रोपेगेशन। गलती को आउटपुट से उल्टा, पीछे की तरफ़ भेजो, लेयर दर लेयर।",
       "caps": "*BACKPROPAGATION | GALTI *ULTA | *PEECHE BHEJO | LAYER DAR *LAYER",
       "scenes": [
         {
@@ -125,7 +125,7 @@
     },
     {
       "text": "Har weight ko uske hisse ka blame milta hai. Jisne galti mein zyada role khela, use zyada badlo.",
-      "tts": "हर weight को उसके हिस्से का blame मिलता है। जिसने गलती में ज़्यादा role खेला, उसे ज़्यादा बदलो।",
+      "tts": "हर वेट को उसके हिस्से का ब्लेम मिलता है। जिसने गलती में ज़्यादा रोल खेला, उसे ज़्यादा बदलो।",
       "caps": "HISSE KA *BLAME | ZYADA *ROLE | ZYADA *BADLO",
       "scenes": [
         {
@@ -144,7 +144,7 @@
     },
     {
       "text": "Ye blame nikalta hai calculus ke chain rule se. Ek layer ka asar, agli layer pe, phir agli pe. Chain ki tarah.",
-      "tts": "ये blame निकलता है calculus के chain rule से। एक layer का असर, अगली layer पे, फिर अगली पे। Chain की तरह।",
+      "tts": "ये ब्लेम निकलता है कैलकुलस के चेन रूल से। एक लेयर का असर, अगली लेयर पे, फिर अगली पे। चेन की तरह।",
       "caps": "*CHAIN RULE | EK LAYER KA *ASAR | AGLI *LAYER PE | CHAIN KI *TARAH",
       "scenes": [
         {
@@ -171,7 +171,7 @@
     },
     {
       "text": "Phir gradient descent har weight ko thoda sa theek karta hai. Forward pass, galti, backward pass, update. Aur repeat.",
-      "tts": "फिर gradient descent हर weight को थोड़ा सा ठीक करता है। Forward pass, गलती, backward pass, update। और repeat।",
+      "tts": "फिर ग्रेडिएंट डिसेंट हर वेट को थोड़ा सा ठीक करता है। फ़ॉरवर्ड पास, गलती, बैकवर्ड पास, अपडेट। और रिपीट।",
       "caps": "GRADIENT *DESCENT | *FORWARD | *GALTI | *BACKWARD | *UPDATE",
       "scenes": [
         {
@@ -190,7 +190,7 @@
     },
     {
       "text": "Ye idea 1986 mein Rumelhart, Hinton aur Williams ke paper se famous hua. Hinton ko 2024 mein Nobel prize bhi mila.",
-      "tts": "ये idea 1986 में Rumelhart, Hinton और Williams के paper से famous हुआ। Hinton को 2024 में Nobel prize भी मिला।",
+      "tts": "ये आइडिया उन्नीस-सौ-छियासी में रुमेलहार्ट, हिंटन और विलियम्स के पेपर से फ़ेमस हुआ। हिंटन को दो-हज़ार-चौबीस में नोबेल प्राइज़ भी मिला।",
       "caps": "*1986 | RUMELHART, *HINTON | 2024: *NOBEL PRIZE",
       "scenes": [
         {
@@ -213,7 +213,7 @@
     },
     {
       "text": "Toh yaad rakho: backpropagation galti ko peeche bhejta hai, aur batata hai kis weight ko kitna badalna hai.",
-      "tts": "तो याद रखो: backpropagation गलती को पीछे भेजता है, और बताता है किस weight को कितना बदलना है।",
+      "tts": "तो याद रखो: बैकप्रोपेगेशन गलती को पीछे भेजता है, और बताता है किस वेट को कितना बदलना है।",
       "caps": "GALTI *PEECHE | KIS *WEIGHT | KITNA *BADALNA",
       "scenes": [
         {
@@ -251,7 +251,7 @@
     },
     {
       "text": "Kal: jab AI exam ke purane papers ratt leta hai, aur naye sawaal pe fail. Overfitting. Follow karo!",
-      "tts": "कल: जब AI exam के पुराने papers रट लेता है, और नए सवाल पे fail। Overfitting। Follow करो!",
+      "tts": "कल: जब एआई एग्ज़ाम के पुराने पेपर्स रट लेता है, और नए सवाल पे फ़ेल। ओवरफ़िटिंग। फ़ॉलो करो!",
       "caps": "*KAL | PAPERS *RATT | *OVERFITTING | *FOLLOW KARO",
       "scenes": [
         {

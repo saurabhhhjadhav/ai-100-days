@@ -11,7 +11,7 @@
   "lines": [
     {
       "text": "175 billion! GPT-3 ke andar itne chhote knobs hain, aur har knob bas ek number hai.",
-      "tts": "175 billion! GPT-3 के अंदर इतने छोटे knobs हैं, और हर knob बस एक number है।",
+      "tts": "एक-सौ-पचहत्तर बिलियन! जीपीटी-थ्री के अंदर इतने छोटे नॉब्स हैं, और हर नॉब बस एक नंबर है।",
       "caps": "*175 BILLION! | CHHOTE *KNOBS | HAR KNOB *NUMBER",
       "scenes": [
         {
@@ -25,7 +25,7 @@
     },
     {
       "text": "Inhe kehte hain parameters. Ek parameter yaani model ki ek setting, jo training mein set hoti hai.",
-      "tts": "इन्हें कहते हैं parameters। एक parameter यानी model की एक setting, जो training में set होती है।",
+      "tts": "इन्हें कहते हैं पैरामीटर्स। एक पैरामीटर यानी मॉडल की एक सेटिंग, जो ट्रेनिंग में सेट होती है।",
       "caps": "*PARAMETERS | EK *SETTING | TRAINING MEIN *SET",
       "scenes": [
         {
@@ -40,7 +40,7 @@
     },
     {
       "text": "Do tarah ke parameters hote hain: weights aur bias. Day 5 yaad hai? Dhoop plus 2, exam minus 6. Wahi weights the.",
-      "tts": "दो तरह के parameters होते हैं: weights और bias। Day 5 याद है? धूप plus 2, exam minus 6। वही weights थे।",
+      "tts": "दो तरह के पैरामीटर्स होते हैं: वेट्स और बायस। डे पाँच याद है? धूप प्लस दो, एग्ज़ाम माइनस छह। वही वेट्स थे।",
       "caps": "*WEIGHTS AUR BIAS | DAY 5 *YAAD? | DHOOP *+2 | EXAM *-6",
       "scenes": [
         {
@@ -77,7 +77,7 @@
     },
     {
       "text": "Weight batata hai kaunsa input kitna zaroori hai. Bias batata hai shuruaat kahan se karni hai.",
-      "tts": "Weight बताता है कौनसा input कितना ज़रूरी है। Bias बताता है शुरुआत कहाँ से करनी है।",
+      "tts": "वेट बताता है कौनसा इनपुट कितना ज़रूरी है। बायस बताता है शुरुआत कहाँ से करनी है।",
       "caps": "WEIGHT: *KITNA ZAROORI | BIAS: *SHURUAAT",
       "scenes": [
         {
@@ -118,7 +118,7 @@
     },
     {
       "text": "Ab ginti karo. Ek chhote network mein 4 inputs, 5 neurons: 20 weights aur 5 bias. Yaani 25 parameters.",
-      "tts": "अब गिनती करो। एक छोटे network में 4 inputs, 5 neurons: 20 weights और 5 bias। यानी 25 parameters।",
+      "tts": "अब गिनती करो। एक छोटे नेटवर्क में चार इनपुट्स, पाँच न्यूरॉन्स: बीस वेट्स और पाँच बायस। यानी पच्चीस पैरामीटर्स।",
       "caps": "*GINTI KARO | 4 INPUTS, *5 NEURONS | *20 WEIGHTS + 5 | *25 PARAMETERS",
       "scenes": [
         {
@@ -139,7 +139,7 @@
     },
     {
       "text": "Ab yahi ginti lakhon neurons aur saikdon layers pe karo. GPT-2 mein 1.5 billion parameters the. GPT-3 mein 175 billion.",
-      "tts": "अब यही गिनती लाखों neurons और सैकड़ों layers पे करो। GPT-2 में 1.5 billion parameters थे। GPT-3 में 175 billion।",
+      "tts": "अब यही गिनती लाखों न्यूरॉन्स और सैकड़ों लेयर्स पे करो। जीपीटी-टू में डेढ़ बिलियन पैरामीटर्स थे। जीपीटी-थ्री में एक-सौ-पचहत्तर बिलियन।",
       "caps": "LAKHON *NEURONS | GPT-2: *1.5 BILLION | GPT-3: *175 BILLION",
       "scenes": [
         {
@@ -185,7 +185,7 @@
     },
     {
       "text": "Zyada parameters matlab model zyada patterns yaad rakh sakta hai. Par saath mein zyada memory, zyada GPU, aur zyada bijli.",
-      "tts": "ज़्यादा parameters मतलब model ज़्यादा patterns याद रख सकता है। पर साथ में ज़्यादा memory, ज़्यादा GPU, और ज़्यादा बिजली।",
+      "tts": "ज़्यादा पैरामीटर्स मतलब मॉडल ज़्यादा पैटर्न्स याद रख सकता है। पर साथ में ज़्यादा मेमोरी, ज़्यादा जीपीयू, और ज़्यादा बिजली।",
       "caps": "ZYADA *PATTERNS | ZYADA *MEMORY | ZYADA *GPU | ZYADA *BIJLI",
       "scenes": [
         {
@@ -227,7 +227,7 @@
     },
     {
       "text": "Lekin sirf size se kuch nahi hota. DeepMind ka 70 billion wala Chinchilla, 280 billion wale Gopher se behtar nikla, kyunki usne zyada data padha.",
-      "tts": "लेकिन सिर्फ़ size से कुछ नहीं होता। DeepMind का 70 billion वाला Chinchilla, 280 billion वाले Gopher से बेहतर निकला, क्योंकि उसने ज़्यादा data पढ़ा।",
+      "tts": "लेकिन सिर्फ़ साइज़ से कुछ नहीं होता। डीपमाइंड का सत्तर बिलियन वाला चिंचिला, दो-सौ-अस्सी बिलियन वाले गोफ़र से बेहतर निकला, क्योंकि उसने ज़्यादा डेटा पढ़ा।",
       "caps": "SIRF *SIZE NAHI | *CHINCHILLA: 70B | *GOPHER: 280B | ZYADA *DATA",
       "scenes": [
         {
@@ -274,7 +274,7 @@
     },
     {
       "text": "Toh yaad rakho: parameters model ke seekhe hue numbers hain. Weights aur bias. Inki ginti batati hai model kitna bada hai.",
-      "tts": "तो याद रखो: parameters model के सीखे हुए numbers हैं। Weights और bias। इनकी गिनती बताती है model कितना बड़ा है।",
+      "tts": "तो याद रखो: पैरामीटर्स मॉडल के सीखे हुए नंबर्स हैं। वेट्स और बायस। इनकी गिनती बताती है मॉडल कितना बड़ा है।",
       "caps": "SEEKHE HUE *NUMBERS | WEIGHTS AUR *BIAS | KITNA *BADA",
       "scenes": [
         {
@@ -312,7 +312,7 @@
     },
     {
       "text": "Kal: model ko kaise pata chalta hai ki woh kitna galat hai? Loss function. Follow karo!",
-      "tts": "कल: model को कैसे पता चलता है कि वो कितना गलत है? Loss function। Follow करो!",
+      "tts": "कल: मॉडल को कैसे पता चलता है कि वो कितना गलत है? लॉस फ़ंक्शन। फ़ॉलो करो!",
       "caps": "*KAL | KITNA *GALAT? | *LOSS FUNCTION | *FOLLOW KARO",
       "scenes": [
         {

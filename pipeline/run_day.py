@@ -28,18 +28,27 @@ def sh(*cmd, cwd=None):
 def duration(f): return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)).strip())
 
 
-WELCOMES = [   # rotated by day so it never sounds copy-pasted
-    ('Welcome to Day {n} of the 100 Days AI Challenge!', 'Welcome to Day {n} of the 100 Days AI Challenge!', 'WELCOME TO *DAY {n} | 100 DAYS *AI CHALLENGE'),
-    ('Swagat hai Day {n} mein, 100 Days AI Challenge ka!', 'स्वागत है Day {n} में, 100 Days AI Challenge का!', 'SWAGAT HAI *DAY {n} | 100 DAYS *AI CHALLENGE'),
-    ('Yeh hai Day {n}, 100 Days AI Challenge ka!', 'ये है Day {n}, 100 Days AI Challenge का!', 'YEH HAI *DAY {n} | 100 DAYS *AI CHALLENGE'),
+WELCOMES = [   # rotated by day so it never sounds copy-pasted. Voice text (2nd item) is all Devanagari so the
+               # Hindi voice never trips over English letters or digits; {w} = the day number said in English.
+    ('Welcome to Day {n} of the 100 Days AI Challenge!', 'वेलकम टू डे {w}, ऑफ़ द हंड्रेड डेज़ एआई चैलेंज!', 'WELCOME TO *DAY {n} | 100 DAYS *AI CHALLENGE'),
+    ('Swagat hai Day {n} mein, 100 Days AI Challenge ka!', 'स्वागत है डे {w} में, हंड्रेड डेज़ एआई चैलेंज का!', 'SWAGAT HAI *DAY {n} | 100 DAYS *AI CHALLENGE'),
+    ('Yeh hai Day {n}, 100 Days AI Challenge ka!', 'ये है डे {w}, हंड्रेड डेज़ एआई चैलेंज का!', 'YEH HAI *DAY {n} | 100 DAYS *AI CHALLENGE'),
 ]
+_ONES = ['', 'वन', 'टू', 'थ्री', 'फ़ोर', 'फ़ाइव', 'सिक्स', 'सेवन', 'एट', 'नाइन', 'टेन', 'इलेवन', 'ट्वेल्व', 'थर्टीन', 'फ़ोर्टीन', 'फ़िफ़्टीन',
+         'सिक्सटीन', 'सेवनटीन', 'एटीन', 'नाइनटीन']
+_TENS = ['', '', 'ट्वेंटी', 'थर्टी', 'फ़ोर्टी', 'फ़िफ़्टी', 'सिक्सटी', 'सेवेंटी', 'एटी', 'नाइंटी']
+def day_word(n):
+    """Day number as said in English, in Devanagari, as ONE token (hyphenated) so caption timing stays aligned."""
+    if n == 100: return 'हंड्रेड'
+    if n < 20: return _ONES[n]
+    return _TENS[n // 10] + ('-' + _ONES[n % 10] if n % 10 else '')
 
 
 def add_welcome(ep):
     """Insert the series welcome line right after the hook (episode can set "welcomeAfter": <line index> or "welcome": false)."""
     if ep.get('welcome') is False or not ep.get('day'): return ep
     n = ep['day']; text, tts, caps = WELCOMES[n % len(WELCOMES)]
-    line = {'text': text.format(n=n), 'tts': tts.format(n=n), 'caps': caps.format(n=n),
+    line = {'text': text.format(n=n), 'tts': tts.format(n=n, w=day_word(n)), 'caps': caps.format(n=n),
             'scenes': [{'type': 'welcome', 'day': n}], 'auto': 'welcome'}
     k = int(ep.get('welcomeAfter', 0)) + 1
     ep['lines'] = ep['lines'][:k] + [line] + ep['lines'][k:]
@@ -96,38 +105,34 @@ def _tts_line(text, prev, nxt, key, voice, model, vs):
 
 
 def _clean_line(audio, words, text):
-    """Premium polish: silence breaths/noise between words, shorten hesitation pauses, trim the ends.
-    Returns new audio + remapped word times."""
+    """Gentle polish that keeps the delivery smooth: the speech itself is never cut. Only pauses that are
+    too long are shortened, by removing audio from the MIDDLE of the pause (half of the allowed pause stays
+    next to each word) and joining with a short crossfade. Returns new audio + remapped word times."""
     import numpy as np
     if not words: return audio, words
-    pad = 0.035
-    keep_gap = []            # max pause allowed after word k
-    toks = text.split()
-    for k in range(len(words)):
+    toks = text.split(); n = len(audio)
+    def max_pause(k):
         w = toks[k] if k < len(toks) else ''
-        keep_gap.append(0.30 if re.search(r'[.?!।]$', w) else 0.16 if w.endswith(',') or w.endswith(':') else 0.07)
-    segs = []                # (src_start, src_end) pieces to keep, in order
-    t0 = max(0.0, words[0][0] - 0.03)
-    newtimes, out_t = [], 0.0
-    for k, (s, e) in enumerate(words):
-        if k == 0: seg_s = t0
-        else: seg_s = s - pad
-        nxt = words[k + 1][0] if k + 1 < len(words) else e + 0.05
-        gap = max(0.0, nxt - e - 2 * pad)
-        seg_e = e + pad + min(gap, keep_gap[k]) if k + 1 < len(words) else e + 0.06
-        if k + 1 < len(words): seg_e = min(seg_e, nxt - pad)
-        newtimes.append((out_t + (s - seg_s), out_t + (s - seg_s) + (e - s)))
-        segs.append((seg_s, seg_e, e + pad)); out_t += max(0.0, seg_e - seg_s)
-    pieces = []
-    for seg_s, seg_e, speech_end in segs:
-        a, b = int(max(0, seg_s) * SR_V), int(min(len(audio) / SR_V, seg_e) * SR_V)
-        x = audio[a:b].copy()
-        se = int((speech_end - seg_s) * SR_V)             # after the word: only silence (breaths gone)
-        if 0 < se < len(x):
-            f = min(int(0.012 * SR_V), len(x) - se)
-            x[se:se + f] *= np.linspace(1, 0, f); x[se + f:] = 0
-        pieces.append(x)
-    return np.concatenate(pieces), newtimes
+        return 0.30 if re.search(r'[.?!।]$', w) else 0.18 if w.endswith((',', ':', ';')) else 0.10
+    cuts = []                                     # (cut_start, cut_end) in source seconds
+    for k in range(len(words) - 1):
+        e, nxt = words[k][1], words[k + 1][0]
+        keep = max_pause(k)
+        if nxt - e > keep + 0.06:                 # only real hesitations / long breaths
+            cuts.append((e + keep / 2, nxt - keep / 2))
+    start = max(0.0, words[0][0] - 0.04); end = min(n / SR_V, words[-1][1] + 0.08)
+    X = int(0.012 * SR_V)                         # 12 ms crossfade at every join
+    out = np.zeros(0, np.float32); pos = start
+    for cs, ce in cuts + [(end, end)]:
+        seg = audio[int(pos * SR_V):int(cs * SR_V)].astype(np.float32)
+        if len(out) >= X and len(seg) >= X:
+            fade = np.linspace(0, 1, X, dtype=np.float32)
+            out[-X:] = out[-X:] * (1 - fade) + seg[:X] * fade; seg = seg[X:]
+        out = np.concatenate([out, seg]); pos = ce
+    def remap(t):
+        removed = start + sum(ce - cs for cs, ce in cuts if t >= ce)
+        return max(0.0, t - removed)
+    return out, [(remap(s0), remap(e0)) for s0, e0 in words]
 
 
 def elevenlabs(ep, out_mp3):
@@ -144,7 +149,7 @@ def elevenlabs(ep, out_mp3):
         a, w = _tts_line(tx, prev, nxt, key, voice, model, vs)
         a, w = _clean_line(a, w, tx)
         lines.append([(s + t, e + t) for s, e in w])
-        gap = 0.30 if re.search(r'[.?!।]$', tx) else 0.12
+        gap = 0.26 if re.search(r'[.?!।]$', tx) else 0.10
         audio_parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
         log(f'  line {i}: {len(a) / SR_V:.1f}s')
     full = np.concatenate(audio_parts)
@@ -195,6 +200,7 @@ def main():
     epf = ROOT / 'episodes' / f'day-{day:03d}.json'
     if not epf.exists(): raise SystemExit(f'No episode file for day {day}: {epf.name}. Add it (or the series is finished).')
     ep = add_welcome(json.loads(epf.read_text())); validate(ep)
+    sys.path.insert(0, str(Path(__file__).parent)); from hindi_tts import hindi_tts; ep = hindi_tts(ep)   # Hindi-script voice text
     # variety check: today's opening must not start like any of the previous 6 episodes
     first = lambda e: ' '.join(norm(w) for w in e['lines'][0]['text'].split()[:2])
     for back in range(1, 7):

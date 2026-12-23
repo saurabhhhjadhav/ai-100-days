@@ -47,3 +47,10 @@ Show the ACTUAL thing being talked about, not a metaphor. Available scenes:
 - `tree` / `steps` / `space` / `route` ONLY when the line literally is about choices / growth / space / a route on a map.
 - Never use 3D film styles; never mix in other plugin looks. Facts with sources in `sources`.
 - Every episode: unique first two words vs the last 6 episodes (pipeline checks), 40-80 s, one concept, endcard teases tomorrow.
+
+## Voice text (tts) must be all Hindi script
+ElevenLabs mispronounces English letters and digits inside Hindi sentences ("minus" → "meenus", "2" → "thu").
+- Write every word of `tts` in Devanagari, English terms too: ट्रेनिंग, मॉडल, माइनस, चैटजीपीटी.
+- Numbers as Hindi words; join multi-word numbers with hyphens so the word count matches `text`: 175 → एक-सौ-पचहत्तर, 1,300 → तेरह-सौ.
+- `text` and `tts` must have the same number of words (caption timing depends on it).
+- `pipeline/hindi_tts.py` converts any leftover English-letter words automatically and prints any it doesn't know.

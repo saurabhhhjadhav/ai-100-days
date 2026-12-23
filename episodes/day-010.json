@@ -11,7 +11,7 @@
   "lines": [
     {
       "text": "AlphaGo Zero ko kisi insaan ne Go ka ek bhi move nahi sikhaya. Phir bhi teen din mein usne purane champion AI ko 100-0 se hara diya.",
-      "tts": "AlphaGo Zero को किसी इंसान ने Go का एक भी move नहीं सिखाया। फिर भी तीन दिन में उसने पुराने champion AI को 100-0 से हरा दिया।",
+      "tts": "अल्फ़ागो ज़ीरो को किसी इंसान ने गो का एक भी मूव नहीं सिखाया। फिर भी तीन दिन में उसने पुराने चैंपियन एआई को सौ-ज़ीरो से हरा दिया।",
       "caps": "*ALPHAGO ZERO | EK BHI *MOVE NAHI | TEEN *DIN | *100-0",
       "scenes": [
         {
@@ -54,7 +54,7 @@
     },
     {
       "text": "Toh seekha kaise? Khud se laakhon games khel kar. Jeeta toh inaam, haara toh saza.",
-      "tts": "तो सीखा कैसे? खुद से लाखों games खेल कर। जीता तो इनाम, हारा तो सज़ा।",
+      "tts": "तो सीखा कैसे? खुद से लाखों गेम्स खेल कर। जीता तो इनाम, हारा तो सज़ा।",
       "caps": "SEEKHA *KAISE? | LAAKHON *GAMES | JEETA: *INAAM | HAARA: *SAZA",
       "scenes": [
         {
@@ -68,7 +68,7 @@
     },
     {
       "text": "Isse kehte hain reinforcement learning. Na examples, na jawab. Bas ek agent, ek duniya, aur score.",
-      "tts": "इसे कहते हैं reinforcement learning। ना examples, ना जवाब। बस एक agent, एक दुनिया, और score।",
+      "tts": "इसे कहते हैं रीइन्फ़ोर्समेंट लर्निंग। ना एग्ज़ाम्पल्स, ना जवाब। बस एक एजेंट, एक दुनिया, और स्कोर।",
       "caps": "*REINFORCEMENT | NA *JAWAB | EK *AGENT | AUR *SCORE",
       "scenes": [
         {
@@ -122,7 +122,7 @@
     },
     {
       "text": "Socho ek robot ek maze mein hai. Pehli baar woh seedha gaddhe mein gira: minus 10.",
-      "tts": "सोचो एक robot एक maze में है। पहली बार वो सीधा गड्ढे में गिरा: minus 10।",
+      "tts": "सोचो एक रोबोट एक मेज़ में है। पहली बार वो सीधा गड्ढे में गिरा: माइनस दस।",
       "caps": "EK *ROBOT | *MAZE MEIN | *GADDHE MEIN | MINUS *10",
       "scenes": [
         {
@@ -248,7 +248,7 @@
     },
     {
       "text": "Aur hazaaron tries ke baad, woh seedha khazane tak pahunchta hai. Bina kisi ke bataye.",
-      "tts": "और हज़ारों tries के बाद, वो सीधा ख़ज़ाने तक पहुँचता है। बिना किसी के बताए।",
+      "tts": "और हज़ारों ट्राईज़ के बाद, वो सीधा ख़ज़ाने तक पहुँचता है। बिना किसी के बताए।",
       "caps": "HAZAARON *TRIES | SEEDHA *KHAZANE TAK | BINA *BATAYE",
       "scenes": [
         {
@@ -305,7 +305,7 @@
     },
     {
       "text": "Yahi tareeka robots ko chalna sikhata hai, games jitwata hai, aur ChatGPT ko bhi behtar banata hai, jab insaan uske jawabon ko rate karte hain.",
-      "tts": "यही तरीका robots को चलना सिखाता है, games जितवाता है, और ChatGPT को भी बेहतर बनाता है, जब इंसान उसके जवाबों को rate करते हैं।",
+      "tts": "यही तरीका रोबोट्स को चलना सिखाता है, गेम्स जितवाता है, और चैटजीपीटी को भी बेहतर बनाता है, जब इंसान उसके जवाबों को रेट करते हैं।",
       "caps": "*ROBOTS CHALNA | *GAMES | *CHATGPT BHI | JAWABON KO *RATE",
       "scenes": [
         {
@@ -349,7 +349,7 @@
     },
     {
       "text": "Toh yaad rakho: reinforcement learning matlab try karo, score dekho, aur behtar ho jao. Bilkul tumhari tarah.",
-      "tts": "तो याद रखो: reinforcement learning मतलब try करो, score देखो, और बेहतर हो जाओ। बिल्कुल तुम्हारी तरह।",
+      "tts": "तो याद रखो: रीइन्फ़ोर्समेंट लर्निंग मतलब ट्राई करो, स्कोर देखो, और बेहतर हो जाओ। बिल्कुल तुम्हारी तरह।",
       "caps": "TRY *KARO | SCORE *DEKHO | *BEHTAR HO JAO | BILKUL *TUMHARI TARAH",
       "scenes": [
         {
@@ -387,7 +387,7 @@
     },
     {
       "text": "Kal: aakhir ye model hota kya hai? Ek file? Ek dimaag? Follow karo!",
-      "tts": "कल: आख़िर ये model होता क्या है? एक file? एक दिमाग? Follow करो!",
+      "tts": "कल: आख़िर ये मॉडल होता क्या है? एक फ़ाइल? एक दिमाग? फ़ॉलो करो!",
       "caps": "*KAL | MODEL HOTA *KYA HAI? | *FOLLOW KARO",
       "scenes": [
         {

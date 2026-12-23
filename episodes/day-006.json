@@ -11,7 +11,7 @@
   "lines": [
     {
       "text": "GPT-4 ko train karne mein 100 million dollar se zyada lage. Par tumhare ek sawaal ka jawab? Bas kuch second.",
-      "tts": "GPT-4 को train करने में 100 million dollar से ज़्यादा लगे। पर तुम्हारे एक सवाल का जवाब? बस कुछ second।",
+      "tts": "जीपीटी-फ़ोर को ट्रेन करने में सौ मिलियन डॉलर से ज़्यादा लगे। पर तुम्हारे एक सवाल का जवाब? बस कुछ सेकंड।",
       "caps": "GPT-4: *$100 MILLION | TUMHARE *SAWAAL? | BAS *KUCH SECOND",
       "scenes": [
         {
@@ -40,7 +40,7 @@
     },
     {
       "text": "Kyunki har AI ki zindagi ke do alag phase hote hain: training, aur inference.",
-      "tts": "क्योंकि हर AI की ज़िंदगी के दो अलग phase होते हैं: training, और inference।",
+      "tts": "क्योंकि हर एआई की ज़िंदगी के दो अलग फ़ेज़ होते हैं: ट्रेनिंग, और इन्फ़रेंस।",
       "caps": "DO ALAG *PHASE | *TRAINING | AUR *INFERENCE",
       "scenes": [
         {
@@ -66,7 +66,7 @@
     },
     {
       "text": "Training matlab padhai. Model lakhon examples dekhta hai, guess karta hai, galti pakadta hai, aur weights theek karta hai.",
-      "tts": "Training मतलब पढ़ाई। Model लाखों examples देखता है, guess करता है, गलती पकड़ता है, और weights ठीक करता है।",
+      "tts": "ट्रेनिंग मतलब पढ़ाई। मॉडल लाखों एग्ज़ाम्पल्स देखता है, गेस करता है, गलती पकड़ता है, और वेट्स ठीक करता है।",
       "caps": "TRAINING = *PADHAI | LAKHON *EXAMPLES | GALTI *PAKADTA | WEIGHTS *THEEK",
       "scenes": [
         {
@@ -80,7 +80,7 @@
     },
     {
       "text": "Ye kaam hazaaron GPUs pe hafton, balki mahino tak chalta hai.",
-      "tts": "ये काम हज़ारों GPUs पे हफ़्तों, बल्कि महीनों तक चलता है।",
+      "tts": "ये काम हज़ारों जीपीयूज़ पे हफ़्तों, बल्कि महीनों तक चलता है।",
       "caps": "HAZAARON *GPUS | HAFTON, *MAHINO TAK",
       "scenes": [
         {
@@ -92,7 +92,7 @@
     },
     {
       "text": "GPT-3 ki training mein lagbhag 1,300 megawatt-hour bijli lagi, jitni sau se zyada American ghar poore saal mein use karte hain.",
-      "tts": "GPT-3 की training में लगभग 1,300 megawatt-hour बिजली लगी, जितनी सौ से ज़्यादा American घर पूरे साल में use करते हैं।",
+      "tts": "जीपीटी-थ्री की ट्रेनिंग में लगभग तेरह-सौ मेगावॉट-आवर बिजली लगी, जितनी सौ से ज़्यादा अमेरिकन घर पूरे साल में यूज़ करते हैं।",
       "caps": "*1,300 MWh | BIJLI *LAGI | SAU SE *ZYADA GHAR | POORE *SAAL",
       "scenes": [
         {
@@ -121,7 +121,7 @@
     },
     {
       "text": "Training ke baad weights freeze ho jaate hain. Model ab aur nahi seekhta, bas use hota hai.",
-      "tts": "Training के बाद weights freeze हो जाते हैं। Model अब और नहीं सीखता, बस use होता है।",
+      "tts": "ट्रेनिंग के बाद वेट्स फ़्रीज़ हो जाते हैं। मॉडल अब और नहीं सीखता, बस यूज़ होता है।",
       "caps": "WEIGHTS *FREEZE | AUR *NAHI SEEKHTA | BAS *USE",
       "scenes": [
         {
@@ -137,7 +137,7 @@
     },
     {
       "text": "Aur yahi hai inference, yaani exam ka din. Tum sawaal puchte ho, model apne seekhe hue weights se jawab nikaalta hai.",
-      "tts": "और यही है inference, यानी exam का दिन। तुम सवाल पूछते हो, model अपने सीखे हुए weights से जवाब निकालता है।",
+      "tts": "और यही है इन्फ़रेंस, यानी एग्ज़ाम का दिन। तुम सवाल पूछते हो, मॉडल अपने सीखे हुए वेट्स से जवाब निकालता है।",
       "caps": "YAHI *INFERENCE | EXAM KA *DIN | TUM *SAWAAL | WEIGHTS SE *JAWAB",
       "scenes": [
         {
@@ -175,7 +175,7 @@
     },
     {
       "text": "Har baar jab tum ChatGPT se kuch puchte ho, ya phone tumhara chehra pehchanta hai, woh inference hai. Kuch hi pal mein.",
-      "tts": "हर बार जब तुम ChatGPT से कुछ पूछते हो, या phone तुम्हारा चेहरा पहचानता है, वो inference है। कुछ ही पल में।",
+      "tts": "हर बार जब तुम चैटजीपीटी से कुछ पूछते हो, या फ़ोन तुम्हारा चेहरा पहचानता है, वो इन्फ़रेंस है। कुछ ही पल में।",
       "caps": "*CHATGPT SE | PHONE KA *CHEHRA | WOH *INFERENCE | KUCH HI *PAL",
       "scenes": [
         {
@@ -197,7 +197,7 @@
     },
     {
       "text": "Toh yaad rakho: training ek baar, mahino tak, crore-on ka kharcha. Inference har sawaal pe, pal bhar mein, bahut sasta.",
-      "tts": "तो याद रखो: training एक बार, महीनों तक, करोड़ों का खर्चा। Inference हर सवाल पे, पल भर में, बहुत सस्ता।",
+      "tts": "तो याद रखो: ट्रेनिंग एक बार, महीनों तक, करोड़ों का खर्चा। इन्फ़रेंस हर सवाल पे, पल भर में, बहुत सस्ता।",
       "caps": "TRAINING *EK BAAR | CRORE-ON KA *KHARCHA | INFERENCE *HAR SAWAAL | BAHUT *SASTA",
       "scenes": [
         {
@@ -238,7 +238,7 @@
     },
     {
       "text": "Kal: AI ka khana, yaani data aur datasets. Follow karo!",
-      "tts": "कल: AI का खाना, यानी data और datasets। Follow करो!",
+      "tts": "कल: एआई का खाना, यानी डेटा और डेटासेट्स। फ़ॉलो करो!",
       "caps": "*KAL | AI KA *KHANA | *DATASETS | *FOLLOW KARO",
       "scenes": [
         {

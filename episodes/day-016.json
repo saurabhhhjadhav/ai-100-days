@@ -11,7 +11,7 @@
   "lines": [
     {
       "text": "Rahul ne pichle 5 saal ke papers ratt liye. Mock test mein 100 mein 100. Asli exam mein? 40.",
-      "tts": "Rahul ने पिछले 5 साल के papers रट लिए। Mock test में 100 में 100। असली exam में? 40।",
+      "tts": "राहुल ने पिछले पाँच साल के पेपर्स रट लिए। मॉक टेस्ट में सौ में सौ। असली एग्ज़ाम में? चालीस।",
       "caps": "PAPERS *RATT LIYE | MOCK: *100/100 | ASLI EXAM: *40",
       "scenes": [
         {
@@ -59,7 +59,7 @@
     },
     {
       "text": "Usne samjha nahi, bas yaad kiya. AI ke saath bhi yahi hota hai. Isse kehte hain overfitting.",
-      "tts": "उसने समझा नहीं, बस याद किया। AI के साथ भी यही होता है। इसे कहते हैं overfitting।",
+      "tts": "उसने समझा नहीं, बस याद किया। एआई के साथ भी यही होता है। इसे कहते हैं ओवरफ़िटिंग।",
       "caps": "SAMJHA *NAHI | BAS *YAAD KIYA | *OVERFITTING",
       "scenes": [
         {
@@ -96,7 +96,7 @@
     },
     {
       "text": "Graph pe dekho. Ye seedhi line pattern pakadti hai. Thodi galtiyan hain, par samajh sahi hai.",
-      "tts": "Graph पे देखो। ये सीधी line pattern पकड़ती है। थोड़ी गलतियाँ हैं, पर समझ सही है।",
+      "tts": "ग्राफ़ पे देखो। ये सीधी लाइन पैटर्न पकड़ती है। थोड़ी गलतियाँ हैं, पर समझ सही है।",
       "caps": "SEEDHI *LINE | *PATTERN | SAMAJH *SAHI",
       "scenes": [
         {
@@ -119,7 +119,7 @@
     },
     {
       "text": "Aur ye tedhi-medhi line har ek dot ko chhooti hai. Training pe zero galti. Lagta hai perfect hai.",
-      "tts": "और ये टेढ़ी-मेढ़ी line हर एक dot को छूती है। Training पे zero गलती। लगता है perfect है।",
+      "tts": "और ये टेढ़ी-मेढ़ी लाइन हर एक डॉट को छूती है। ट्रेनिंग पे ज़ीरो गलती। लगता है परफ़ेक्ट है।",
       "caps": "*TEDHI-MEDHI LINE | TRAINING PE *ZERO | LAGTA *PERFECT",
       "scenes": [
         {
@@ -144,7 +144,7 @@
     },
     {
       "text": "Par jaise hi naya data aata hai, ye line bilkul galat jawab deti hai. Kyunki isne pattern nahi, noise yaad kar liya.",
-      "tts": "पर जैसे ही नया data आता है, ये line बिल्कुल गलत जवाब देती है। क्योंकि इसने pattern नहीं, noise याद कर लिया।",
+      "tts": "पर जैसे ही नया डेटा आता है, ये लाइन बिल्कुल गलत जवाब देती है। क्योंकि इसने पैटर्न नहीं, नॉइज़ याद कर लिया।",
       "caps": "*NAYA DATA | BILKUL *GALAT | PATTERN NAHI, *NOISE",
       "scenes": [
         {
@@ -169,7 +169,7 @@
     },
     {
       "text": "Isiliye data ko do hisson mein baant-te hain. Training set se seekho, aur test set pe check karo, jo model ne kabhi nahi dekha.",
-      "tts": "इसीलिए data को दो हिस्सों में बाँटते हैं। Training set से सीखो, और test set पे check करो, जो model ने कभी नहीं देखा।",
+      "tts": "इसीलिए डेटा को दो हिस्सों में बाँटते हैं। ट्रेनिंग सेट से सीखो, और टेस्ट सेट पे चेक करो, जो मॉडल ने कभी नहीं देखा।",
       "caps": "DO *HISSE | TRAINING SET: *SEEKHO | TEST SET: *CHECK | KABHI *NAHI DEKHA",
       "scenes": [
         {
@@ -209,7 +209,7 @@
     },
     {
       "text": "Agar training pe 99 percent aur test pe 60, toh samajh jao: model ne ratta maara hai.",
-      "tts": "अगर training पे 99 percent और test पे 60, तो समझ जाओ: model ने रट्टा मारा है।",
+      "tts": "अगर ट्रेनिंग पे निन्यानवे परसेंट और टेस्ट पे साठ, तो समझ जाओ: मॉडल ने रट्टा मारा है।",
       "caps": "TRAINING: *99% | TEST: *60% | *RATTA MAARA",
       "scenes": [
         {
@@ -242,7 +242,7 @@
     },
     {
       "text": "Ilaaj kya hai? Zyada aur alag-alag data, chhota model, aur training ko sahi waqt pe rokna.",
-      "tts": "इलाज क्या है? ज़्यादा और अलग-अलग data, छोटा model, और training को सही वक़्त पे रोकना।",
+      "tts": "इलाज क्या है? ज़्यादा और अलग-अलग डेटा, छोटा मॉडल, और ट्रेनिंग को सही वक़्त पे रोकना।",
       "caps": "*ILAAJ? | ZYADA *DATA | CHHOTA *MODEL | SAHI WAQT PE *ROKNA",
       "scenes": [
         {
@@ -284,7 +284,7 @@
     },
     {
       "text": "Toh yaad rakho: achha model ratta nahi maarta, samajhta hai. Asli test hai naya data.",
-      "tts": "तो याद रखो: अच्छा model रट्टा नहीं मारता, समझता है। असली test है नया data।",
+      "tts": "तो याद रखो: अच्छा मॉडल रट्टा नहीं मारता, समझता है। असली टेस्ट है नया डेटा।",
       "caps": "RATTA *NAHI | *SAMAJHTA HAI | ASLI TEST: *NAYA DATA",
       "scenes": [
         {
@@ -322,7 +322,7 @@
     },
     {
       "text": "Kal: ulta problem. Jab model kuch seekh hi nahi paata. Underfitting. Follow karo!",
-      "tts": "कल: उल्टा problem। जब model कुछ सीख ही नहीं पाता। Underfitting। Follow करो!",
+      "tts": "कल: उल्टा प्रॉब्लम। जब मॉडल कुछ सीख ही नहीं पाता। अंडरफ़िटिंग। फ़ॉलो करो!",
       "caps": "*KAL | ULTA *PROBLEM | *UNDERFITTING | *FOLLOW KARO",
       "scenes": [
         {
