@@ -1,5 +1,5 @@
 {
- "next_day": 6,
+ "next_day": 7,
  "log": [
   {
    "day": 1,
@@ -42,6 +42,12 @@
    "topic": "Neuron / Perceptron",
    "at": "2026-12-23 05:22 UTC",
    "drive": "https://drive.google.com/file/d/1r1sPpx_yA8h6d4XSbJcb79BZra8hdROt/view?usp=drivesdk"
+  },
+  {
+   "day": 6,
+   "topic": "Training vs Inference",
+   "at": "2026-12-24 05:23 UTC",
+   "drive": "https://drive.google.com/file/d/1BuplfeGGc1SRqBvCX3EiEuXdTahtsD_u/view?usp=drivesdk"
   }
  ]
 }
