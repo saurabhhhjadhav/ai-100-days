@@ -190,25 +190,8 @@ def estimate(ep, wps=2.6, gap=0.35, t0=0.3):
     return res, t
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--day', type=int); ap.add_argument('--audio'); ap.add_argument('--estimate', action='store_true')
-    ap.add_argument('--no-upload', action='store_true'); ap.add_argument('--draft', action='store_true')
-    a = ap.parse_args()
-    state = json.loads(STATE.read_text()) if STATE.exists() else {'next_day': 1, 'log': []}
-    day = a.day or state['next_day']
-    epf = ROOT / 'episodes' / f'day-{day:03d}.json'
-    if not epf.exists(): raise SystemExit(f'No episode file for day {day}: {epf.name}. Add it (or the series is finished).')
-    ep = add_welcome(json.loads(epf.read_text())); validate(ep)
-    sys.path.insert(0, str(Path(__file__).parent)); from hindi_tts import hindi_tts; ep = hindi_tts(ep)   # Hindi-script voice text
-    # variety check: today's opening must not start like any of the previous 6 episodes
-    first = lambda e: ' '.join(norm(w) for w in e['lines'][0]['text'].split()[:2])
-    for back in range(1, 7):
-        pf = ROOT / 'episodes' / f'day-{day - back:03d}.json'
-        if pf.exists() and first(json.loads(pf.read_text())) == first(ep):
-            raise SystemExit(f'opening of day {day} starts like day {day - back} ("{first(ep)}"): write a different hook')
-    log(f'day {day}: {ep.get("topic")}')
-
+def make_2d(ep, day, a):
+    """The original 2D video (engine/). Returns (video, thumbnail or None)."""
     if BUILD.exists(): shutil.rmtree(BUILD)
     shutil.copytree(ENGINE, BUILD); (BUILD / 'data').mkdir(exist_ok=True)
     mp3 = BUILD / 'data' / 'voice.mp3'
@@ -259,9 +242,47 @@ def main():
     sh('node', 'tools/capture.mjs', 'sheet', str(RENDERS / f'day-{day:03d}-sheet.jpg'), '1', '10', cwd=BUILD)
     vd = duration(out); log(f'rendered {out.name} ({vd:.1f}s, {out.stat().st_size / 1e6:.1f} MB)')
     if abs(vd - dur) > 1.0: raise SystemExit('rendered length does not match the timeline')
+    return out, thumb
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--day', type=int); ap.add_argument('--audio'); ap.add_argument('--estimate', action='store_true')
+    ap.add_argument('--no-upload', action='store_true'); ap.add_argument('--draft', action='store_true')
+    ap.add_argument('--test', action='store_true', help='3D check: no voice, no credits, small draft, no upload')
+    ap.add_argument('--no3d', action='store_true', help='make the old 2D video even if a 3D episode exists')
+    a = ap.parse_args()
+    state = json.loads(STATE.read_text()) if STATE.exists() else {'next_day': 1, 'log': []}
+    day = a.day or state['next_day']
+    epf = ROOT / 'episodes' / f'day-{day:03d}.json'
+    if not epf.exists(): raise SystemExit(f'No episode file for day {day}: {epf.name}. Add it (or the series is finished).')
+    ep = add_welcome(json.loads(epf.read_text())); validate(ep)
+    sys.path.insert(0, str(Path(__file__).parent)); from hindi_tts import hindi_tts; ep = hindi_tts(ep)   # Hindi-script voice text
+    # variety check: today's opening must not start like any of the previous 6 episodes
+    first = lambda e: ' '.join(norm(w) for w in e['lines'][0]['text'].split()[:2])
+    for back in range(1, 7):
+        pf = ROOT / 'episodes' / f'day-{day - back:03d}.json'
+        if pf.exists() and first(json.loads(pf.read_text())) == first(ep):
+            raise SystemExit(f'opening of day {day} starts like day {day - back} ("{first(ep)}"): write a different hook')
+    log(f'day {day}: {ep.get("topic")}')
+
+    out = thumb = None
+    from run_3d import folder as folder3d, build as build3d
+    if folder3d(day).exists() and not a.no3d:
+        log('3D episode found: episodes3d/' + folder3d(day).name)
+        try:
+            out, thumb, _ = build3d(day, elevenlabs, duration, RENDERS, test=a.test or a.estimate,
+                                    speed=float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.15'))))
+        except Exception as ex:
+            if a.test: raise
+            log('3D video failed, making the 2D video instead:', ex)
+    elif a.test:
+        raise SystemExit(f'--test needs a 3D episode in episodes3d/day-{day:03d}')
+    if out is None:
+        out, thumb = make_2d(ep, day, a)
 
     link = None
-    if not a.no_upload and not a.estimate:
+    if not a.no_upload and not a.estimate and not a.test:
         from upload_drive import upload
         post = ep.get('post', {})
         link = upload(out, f'Day {day:02d} - {ep.get("topic", "")}.mp4', post.get('title', ''), post.get('description', ''), post.get('tags', []))

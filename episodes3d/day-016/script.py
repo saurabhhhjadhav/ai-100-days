@@ -1,0 +1,57 @@
+# Overfitting (day 16), full episode, 3D. Words = the approved Day 16 script; outro shortened to the 2-3 s rule.
+LINES=[('l00',
+  'राहुल ने पिछले पाँच साल के पेपर्स रट लिए। मॉक टेस्ट में सौ में सौ। असली एग्ज़ाम में? चालीस।',
+  'PAPERS *RATT LIYE | MOCK: *100/100 | ASLI EXAM: *40',
+  'Rahul ne pichle 5 saal ke papers ratt liye. Mock test mein 100 mein 100. Asli exam mein? 40.'),
+ ('welcome', 'स्वागत है डे सिक्सटीन में, हंड्रेड डेज़ एआई चैलेंज का!', 'SWAGAT HAI *DAY 16 | 100 DAYS *AI CHALLENGE', 'Swagat hai Day 16 mein, 100 Days AI Challenge ka!'),
+ ('l02',
+  'उसने समझा नहीं, बस याद किया। एआई के साथ भी यही होता है। इसे कहते हैं ओवरफ़िटिंग।',
+  'SAMJHA *NAHI | BAS *YAAD KIYA | *OVERFITTING',
+  'Usne samjha nahi, bas yaad kiya. AI ke saath bhi yahi hota hai. Isse kehte hain overfitting.'),
+ ('l03',
+  'ग्राफ़ पे देखो। ये सीधी लाइन पैटर्न पकड़ती है। थोड़ी गलतियाँ हैं, पर समझ सही है।',
+  'SEEDHI *LINE | *PATTERN | SAMAJH *SAHI',
+  'Graph pe dekho. Ye seedhi line pattern pakadti hai. Thodi galtiyan hain, par samajh sahi hai.'),
+ ('l04',
+  'और ये टेढ़ी-मेढ़ी लाइन हर एक डॉट को छूती है। ट्रेनिंग पे ज़ीरो गलती। लगता है परफ़ेक्ट है।',
+  '*TEDHI-MEDHI LINE | TRAINING PE *ZERO | LAGTA *PERFECT',
+  'Aur ye tedhi-medhi line har ek dot ko chhooti hai. Training pe zero galti. Lagta hai perfect hai.'),
+ ('l05',
+  'पर जैसे ही नया डेटा आता है, ये लाइन बिल्कुल गलत जवाब देती है। क्योंकि इसने पैटर्न नहीं, नॉइज़ याद कर लिया।',
+  '*NAYA DATA | BILKUL *GALAT | PATTERN NAHI, *NOISE',
+  'Par jaise hi naya data aata hai, ye line bilkul galat jawab deti hai. Kyunki isne pattern nahi, noise yaad kar liya.'),
+ ('l06',
+  'इसीलिए डेटा को दो हिस्सों में बाँटते हैं। ट्रेनिंग सेट से सीखो, और टेस्ट सेट पे चेक करो, जो मॉडल ने कभी नहीं देखा।',
+  'DO *HISSE | TRAINING SET: *SEEKHO | TEST SET: *CHECK | KABHI *NAHI DEKHA',
+  'Isiliye data ko do hisson mein baant-te hain. Training set se seekho, aur test set pe check karo, jo model ne kabhi nahi dekha.'),
+ ('l07',
+  'अगर ट्रेनिंग पे निन्यानवे परसेंट और टेस्ट पे साठ, तो समझ जाओ: मॉडल ने रट्टा मारा है।',
+  'TRAINING: *99% | TEST: *60% | *RATTA MAARA',
+  'Agar training pe 99 percent aur test pe 60, toh samajh jao: model ne ratta maara hai.'),
+ ('l08',
+  'इलाज क्या है? ज़्यादा और अलग-अलग डेटा, छोटा मॉडल, और ट्रेनिंग को सही वक़्त पे रोकना।',
+  '*ILAAJ? | ZYADA *DATA | CHHOTA *MODEL | SAHI WAQT PE *ROKNA',
+  'Ilaaj kya hai? Zyada aur alag-alag data, chhota model, aur training ko sahi waqt pe rokna.'),
+ ('l09',
+  'तो याद रखो: अच्छा मॉडल रट्टा नहीं मारता, समझता है। असली टेस्ट है नया डेटा।',
+  'RATTA *NAHI | *SAMAJHTA HAI | ASLI TEST: *NAYA DATA',
+  'Toh yaad rakho: achha model ratta nahi maarta, samajhta hai. Asli test hai naya data.'),
+ ('end', 'कल: अंडरफ़िटिंग। फ़ॉलो करो!', '*KAL: UNDERFITTING | *FOLLOW KARO', 'Kal: Underfitting. Follow karo!')]
+# line -> shots: (shot, start inside shot, clause that brings it in, seconds added)
+SHOTS=dict(
+ l00=[('dimaag',0,0,0),('mock',0,1,-.1),('exam',0,2,-.1)],
+ welcome=[('welcome',0,0,0)],
+ l02=[('copy',0,0,0),('aichip',0,2,-.1),('naam',0,3,-.1)],
+ l03=[('seedhi',0,0,0),('gaps',0,2,-.1)],
+ l04=[('coaster',0,0,0),('zero',0,1,-.1)],
+ l05=[('naya',0,0,0),('noise',0,2,-.1)],
+ l06=[('split',0,0,0),('check',0,2,-.1)],
+ l07=[('score',0,0,0),('alert',0,1,-.1)],
+ l08=[('moredata',0,0,0),('small',0,2,-.1),('stop',0,3,-.1)],
+ l09=[('pattern',0,0,0),('newtest',0,2,-.1)],
+ end=[('follow',0,0,0)])
+BRAND=dict(top='100 DAYS',bottom='AI CHALLENGE',button='+ FOLLOW',bottomSize=112,badge='DAY 16 / 100')
+COLORS={};LOW=[];COUNTERS=[]
+TITLES=[dict(line='l04',clause=1,dt=.55,text='GALTI: 0',yellow=True,size=150,y=230)]
+MUSIC=dict(build='l02',step2='l03',tension='l04',hit=('naya',2.6))
+FLY=True

@@ -54,3 +54,9 @@ ElevenLabs mispronounces English letters and digits inside Hindi sentences ("min
 - Numbers as Hindi words; join multi-word numbers with hyphens so the word count matches `text`: 175 → एक-सौ-पचहत्तर, 1,300 → तेरह-सौ.
 - `text` and `tts` must have the same number of words (caption timing depends on it).
 - `pipeline/hindi_tts.py` converts any leftover English-letter words automatically and prints any it doesn't know.
+
+## 3D episodes (from Day 9)
+If `episodes3d/day-NNN/` exists (script.py + shots.js + cues.py for `engine3d/`), the daily run makes the 3D video
+instead of the 2D one, with the same ElevenLabs voice. The voice text comes from that folder's script.py.
+If the 3D build fails, the run falls back to the 2D video so the day still posts. A run takes about an hour.
+Check a new 3D episode without spending credits: Actions → Daily AI short → Run workflow → day = N, test = on.

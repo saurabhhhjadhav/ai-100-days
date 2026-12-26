@@ -4,8 +4,9 @@ on:
   schedule:
     # GitHub often starts scheduled jobs late or skips them at busy times (e.g. :00 / :30),
     # so there is one main time and two backups. The guard step below makes sure only one posts per day.
-    - cron: '30 4 * * *'        # 10:00 AM IST (main)
-    - cron: '58 4 * * *'        # 10:28 AM IST (backup, only runs if 10:00 didn't post)
+    # 3D videos take about an hour to render, so the main run starts early: posts around 10 AM IST.
+    - cron: '47 2 * * *'        # 8:17 AM IST (main)
+    - cron: '41 3 * * *'        # 9:11 AM IST (backup, only runs if the main one didn't post)
     - cron: '25 5 * * *'        # 10:55 AM IST (extra backup)
   workflow_dispatch:
     inputs:
@@ -16,6 +17,10 @@ on:
         description: 'Upload to Drive (and so post)?'
         type: boolean
         default: true
+      test:
+        description: '3D check only: no voice, no ElevenLabs credits, small draft, never uploads'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,7 +32,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 170
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
@@ -70,12 +75,18 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
+      - name: Set up the 3D engine (three.js, Chrome, sound effects)
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          pip install -q numpy scipy soundfile opencv-python-headless
+          bash engine3d/setup.sh --no-voice
       - name: Make the video
         if: steps.guard.outputs.skip != 'true'
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.day }}" ]; then ARGS="$ARGS --day ${{ github.event.inputs.day }}"; fi
           if [ "${{ github.event.inputs.upload }}" = "false" ]; then ARGS="$ARGS --no-upload"; fi
+          if [ "${{ github.event.inputs.test }}" = "true" ]; then ARGS="$ARGS --test"; fi
           python pipeline/run_day.py $ARGS
       - name: Keep the video + contact sheet (14 days)
         if: always() && steps.guard.outputs.skip != 'true'
