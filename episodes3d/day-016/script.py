@@ -54,4 +54,4 @@ BRAND=dict(top='100 DAYS',bottom='AI CHALLENGE',button='+ FOLLOW',bottomSize=112
 COLORS={};LOW=[];COUNTERS=[]
 TITLES=[dict(line='l04',clause=1,dt=.55,text='GALTI: 0',yellow=True,size=150,y=230)]
 MUSIC=dict(build='l02',step2='l03',tension='l04',hit=('naya',2.6))
-FLY=True
+FLY=False

@@ -58,17 +58,17 @@ LINES=[('l00',
 # end: Kal: AI jo galti karke seekhta hai, inaam aur saza se. Reinforcement Learning. Follow karo!
 #    old 2D scene: endcard, follow
 SHOTS=dict(
- l00=[('dots',0,0,0),('nolabel',0,1,-.1)],
+ l00=[('stopwatch',0,0,0),('cloud',0,0,1.6),('nolabel',0,1,-.1)],
  welcome=[('welcome',0,0,0)],
  l02=[('teen',0,0,0),('unsup',0,2,-.1)],
- l03=[('sup',0,0,0),('jawab',0,1,-.1),('nojawab',0,2,-.1)],
- l04=[('centers',0,0,0),('group',0,1,-.1),('clustering',0,2,-.1)],
- l05=[('shop',0,0,0),('raat',0,0,3.0),('buckets',0,1,-.1)],
- l06=[('koinahi',0,0,0),('khud',0,1,-.1)],
- l07=[('bank',0,0,0),('odd',0,1,-.1),('shak',0,2,-.1)],
+ l03=[('photos',0,0,0),('answerkey',0,1,-.1),('nojawab',0,2,-.1)],
+ l04=[('beacons',0,0,0),('group',0,1,-.1),('clustering',0,2,-.1)],
+ l05=[('shopapp',0,0,0),('raat',0,0,3.0),('weekend',0,1,-.1),('discount',0,2,-.1)],
+ l06=[('koinahi',0,0,0),('lens',0,1,-.1)],
+ l07=[('card',0,0,0),('odd',0,1,-.1),('shak',0,2,-.1)],
  l08=[('leftb',0,0,0),('rightb',0,1,-.1)],
- end=[('next',0,0,0),('inaam',0,1,-.1),('follow',0,3,-.1)])
+ end=[('trophy',0,0,0),('inaam',0,1,-.1),('follow',0,3,-.1)])
 BRAND=dict(top='100 DAYS',bottom='AI CHALLENGE',button='+ FOLLOW',bottomSize=112,badge='DAY 9 / 100')
 COLORS={};LOW=[];COUNTERS=[];TITLES=[]
 MUSIC=dict(build='l02',step2='l04',tension='l07',hit=('shak',.6))
-FLY=True
+FLY=False

@@ -23,7 +23,7 @@ export default async function(id,at){let S;const D=DUR[id];
   const lab=[['INPUT',C.grey,[-5.4,2.4,0]],['OUTPUT',C.grey,[5.2,2.4,0]]].map(([w,c,p])=>word(S,w,c,p,id==='function'?at('l02',2,.5,.3):(f?99:-9),{h:.75}));const fn=word(S,'FUNCTION',C.green,[0,4.6,0],id==='function'?at('l02',2,.15,.1):(id==='recap2'||id==='recap')?at('l08',1,.5,1.5):99,{h:1.0});
   const ti=id==='inputs'?[at('l03',0,.7,.8),at('l03',1,.3,2.2),at('l03',2,.3,3.6)]:id==='function'?[at('l02',2,.6,.6),at('l02',2,.7,.8),at('l02',2,.8,1.0)]:id==='output23'||id==='recap'||id==='recap2'?[-9,-9,-9]:[99,99,99];
   const to=id==='output23'?at('l03',3,.5,.4):id==='function'?at('l02',3,.2,1.9):(id==='recap'?2.4:id==='recap2'?-9:99),gl=(id==='recap2')?at('l08',2,.4,.5):99;const rg=shock(S.scene,[5.6,-.6,.4],{color:0xffd56a,r:3,flat:false});
-  S.anim=t=>{pop(B.nm,f?(t-.1)/.35:1);B.g.scale.setScalar(f?Math.max(.01,back(cl((t-.05)/.5))):1);
+  S.anim=t=>{pop(B.nm,f?(t-.1)/.35:1);B.g.scale.setScalar(f?Math.max(.01,eo(cl((t-.05)/.5))):1);
    IN.forEach((q,i)=>{const k=eo(cl((t-ti[i])/.9)),p=V(-6.6,-.4+(1-i)*1.3,1).lerp(V(-.6,-1.2,0),k);q.g.position.copy(p);q.g.visible=t>ti[i]-.3&&k<.97;q.g.scale.setScalar(Math.max(.01,L(1,.4,ss(.6,1,k))));if(t<ti[i])q.g.position.x=-6.6;});
    const ko=eo(cl((t-to)/.6));OUT.g.visible=t>to;OUT.g.position.copy(V(.6,-1.2,0).lerp(V(5.0,-.6,1),ko));OUT.g.scale.setScalar(Math.max(.01,L(.4,1,ko)));rg.set(t-to-.6);
    lab.forEach(w=>w.set(t));fn.set(t);const lit=t>gl?1:.35;B.c.set(t>gl?.8:0,lit+(t>ti[0]&&t<to+.6?.4:0));B.c.lid.visible=t<gl;
@@ -50,7 +50,7 @@ export default async function(id,at){let S;const D=DUR[id];
   const big=new THREE.Group();big.position.set(2.4,-3,0);S.scene.add(big);const bm=mat({color:0x3c5578,metalness:.5,roughness:.3,clearcoat:.4}),lm=mat({color:0x4ac3ff,emissive:0x4ac3ff,emissiveIntensity:1});const cubes=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<3;k++){const c=add(big,rbox(1.05,1.05,1.05,.1),k%2?bm:lm,(i-1.5)*1.15,j*1.15+.55,(k-1)*1.15);cubes.push([c,i,j,k]);}
   const mb=word(S,'KUCH MB',C.blue,[-3.4,4.4,.6],id==='phone'?at('l07',1,.6,1.2):id==='gpt3'?-9:99,{h:.85}),gb=id==='gpt3'?slam(S,'350 GB',C.red,at('l07',2,.85,2.6),{x:2.4,y:4.8,ry:2,rr:8}):null,b175=word(S,'175 BILLION',C.purple,[2.4,6.9,.6],id==='gpt3'?at('l07',2,.25,.6):99,{h:.85});
   const fa=word(S,'BADA FARAK',C.yellow,[0,6.6,.6],id==='size'?at('l07',0,.5,.9):99,{h:1.0});
-  S.anim=t=>{const gk=id==='gpt3'?eo(cl((t-.1)/1.6)):id==='size'?.25:0;cubes.forEach(([c,i,j,k],n)=>{const v=cl(gk*60-n*1.1);c.visible=v>0;c.scale.setScalar(Math.max(.01,back(cl(v))));});small.rotation.set(t,t*.7,0);mb.set(t);b175.set(t);fa.set(t);let kk=-1;if(gb)kk=gb.set(t);
+  S.anim=t=>{const gk=id==='gpt3'?eo(cl((t-.1)/1.6)):id==='size'?.25:0;cubes.forEach(([c,i,j,k],n)=>{const v=cl(gk*60-n*1.1);c.visible=v>0;c.scale.setScalar(Math.max(.01,eo(cl(v))));});small.rotation.set(t,t*.7,0);mb.set(t);b175.set(t);fa.set(t);let kk=-1;if(gb)kk=gb.set(t);
    const x=id==='phone'?-2.0:id==='gpt3'?.6:0,z=id==='phone'?32:42;look(S.cam,add3(L3([x,4,z+3],[x,3.4,z],ss(0,D,t)),hh(t,.06),shake(kk,.25)),[x,-.8,0]);};}
  // tomorrow: these numbers are parameters; their count says how big the model is
  if(id==='next')return nextShot(D,[['PARAMETERS',C.yellow,at('end',0,.6,1.2)]]);

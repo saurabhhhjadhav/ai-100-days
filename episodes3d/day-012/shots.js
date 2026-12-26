@@ -8,7 +8,7 @@ function consoleK(S,nx,ny,o={}){const g=new THREE.Group();S.scene.add(g);const s
  return{g,K,set(t,amt=1){K.forEach(q=>q.cap.rotation.y=q.a+Math.sin(t*q.s+q.a)*1.2*amt);}};}
 // bars of glowing cubes for sizes
 function bar(S,x,h,col,o={}){const g=new THREE.Group();g.position.set(x,o.y??0,0);S.scene.add(g);const m=mat({color:col,roughness:.25,clearcoat:1,emissive:col,emissiveIntensity:.35});const n=Math.max(1,Math.round(h));const B=[...Array(n)].map((_,i)=>add(g,rbox(o.w||1.6,.9,o.w||1.6,.1),m,0,.45+i*.98,0));
- return{g,set(k){B.forEach((b,i)=>{const v=cl(k*n-i);b.visible=v>0;b.scale.setScalar(Math.max(.01,back(v)));});}};}
+ return{g,set(k){B.forEach((b,i)=>{const v=cl(k*n-i);b.visible=v>0;b.scale.setScalar(Math.max(.01,eo(v)));});}};}
 // a single neuron with labelled inputs (for weights and bias)
 function neuron(S,ins){const g=new THREE.Group();S.scene.add(g);const n=add(g,new THREE.SphereGeometry(1.1,48,32),mat({color:0x9b7bff,roughness:.15,clearcoat:1,emissive:0x9b7bff,emissiveIntensity:.3}),2.2,1.4,0);
  const R=ins.map(([w,col,y,th],i)=>{const a=V(-4.6,y,0),b=V(1.3,1.4,0);const q=tile(w,{h:.85,color:col});q.g.position.set(-5.8,y,0);g.add(q.g);const m=mat({color:0x7fb4ff,emissive:0x2a6ad6,emissiveIntensity:.5});const r=rod(g,a,b,th,m,16);return{q,r,a,b,m};});return{g,n,R};}

@@ -35,7 +35,7 @@ export default async function(id,at){let S;const D=DUR[id];
   if(!nm){const F=canvas(720,1008,answer('PAPER',true)),ps=[...Array(14)].map((_,i)=>{const p=paper(F,2.6,3.6);S.scene.add(p.g);return p;});const h=halo(S.scene,7,[.6,1.3,2.6],.3);h.position.set(0,1.2,0);
    S.anim=t=>{ps.forEach((p,i)=>{const k=((t*.85+i/14*1.4)%1.4)/1,e=cl(k),a=i*2.1+e*5,R=L(5.2,0,ss(.1,1,e));p.g.visible=k<1;p.g.position.set(Math.cos(a)*R,L(11,.4,e*e),Math.sin(a)*R*.7);p.g.rotation.set(-.5+e*1.4,a,e*2);p.g.scale.setScalar(L(1,.12,ss(.55,1,e)));});c.set(0,.7+.3*Math.sin(t*11));h.material.opacity=.28+.12*Math.sin(t*11);c.g.rotation.y=.5+t*.22;look(S.cam,add3(L3([0,23,45],[0,21,41],ss(0,D,t)),hh(t,.06)),[0,.6,0]);};}
   else{const hit=.36,q=tile('OVERFITTING',{h:1.5,color:0xd8322a});S.scene.add(q.g);const rg=shock(S.scene,[0,1.7,0],{color:0xff7a5a,r:11}),bu=burst(S.scene,[0,2.2,.6],{color:0xff9a70,power:15,n:130}),h=halo(S.scene,10,[2.2,.5,.3],0);h.position.set(0,2,-2);
-   S.anim=t=>{const k=t-hit,e=ss(0,1,cl(t/hit))**2;q.g.position.set(0,L(13,2.6,e)+(k>0?Math.exp(-k*7)*Math.sin(k*26)*.35:0),2.4);q.g.rotation.set(L(-.9,-.28,e),L(.5,0,e),L(-.3,-.05,e));rg.set(k);bu.set(k);c.set(0,.35+Math.max(0,k>0?Math.exp(-k*2):0));h.material.opacity=k>0?.35:0;c.g.position.y=k>0?-Math.exp(-k*8)*.5:0;c.g.rotation.y=.78;look(S.cam,add3(L3([0,19,44],[0,17.5,41],ss(0,D,t)),hh(t,.05),shake(k,.4)),[0,-.6,0]);};}}
+   S.anim=t=>{const k=t-hit,e=ss(0,1,cl(t/hit))**2;q.g.position.set(0,L(13,2.6,e),2.4);q.g.rotation.set(L(-.9,-.28,e),L(.5,0,e),L(-.3,-.05,e));rg.set(k);bu.set(k);c.set(0,.35+Math.max(0,k>0?Math.exp(-k*2):0));h.material.opacity=k>0?.35:0;c.g.position.y=k>0?-Math.exp(-k*8)*.5:0;c.g.rotation.y=.78;look(S.cam,add3(L3([0,19,44],[0,17.5,41],ss(0,D,t)),hh(t,.05),shake(k,.4)),[0,-.6,0]);};}}
  // roller coaster: touches every single dot
  if(id==='coaster'||id==='zero'||id==='naya'){const ny=id==='naya';S=studio({r:15,key:3.6,dome:.85,c1:ny?'#4d5f86':'#3a77ad',gy:.3,c:V(0,3,0),bloom:.26,far:300});S.scene.fog=new THREE.Fog(ny?0x1b2b48:0x143456,46,125);const T=track(S);
   if(id==='coaster'){S.anim=t=>{const u=L(.02,.80,ss(-.1,1.12,t/D));const p=T.ride(u);T.lit((p.x/17)+.5);look(S.cam,add3([p.x*.6-6+t*1.2,8.6,45-t*1.5],hh(t,.07)),[p.x*.6+.6,2.2,0],-.04);};}
@@ -51,7 +51,7 @@ export default async function(id,at){let S;const D=DUR[id];
  // ---------- new shots for the full episode ----------
  // welcome: the hero AI chip, opened and working, with the day number rising out of it
  if(id==='welcome'){S=studio({r:10,key:2.4,dome:.7,c1:'#3f74a8',c0:'#1a3352',c2:'#0a1424',gy:.4});const c=chip('AI');c.g.scale.setScalar(.92);S.scene.add(c.g);const q=tile('DAY 16',{h:1.6,color:0xffc21f,ink:'#1b2230'});S.scene.add(q.g);
-  S.anim=t=>{c.set(ss(.1,.9,t)*.9,.6+.3*Math.sin(t*7));const k=back(cl((t-.35)/.5));q.g.position.set(0,L(.6,4.6,eo(cl((t-.35)/.6))),1.2);q.g.scale.setScalar(Math.max(.01,k));q.g.rotation.set(-.22,L(.6,0,eo(cl((t-.35)/.7))),0);c.g.rotation.y=.5+t*.2;look(S.cam,add3(L3([0,20,46],[0,17,42],ss(0,D,t)),hh(t,.06)),[0,1.2,0]);};}
+  S.anim=t=>{c.set(ss(.1,.9,t)*.9,.6+.3*Math.sin(t*7));const k=eo(cl((t-.35)/.5));q.g.position.set(0,L(.6,4.6,eo(cl((t-.35)/.6))),1.2);q.g.scale.setScalar(Math.max(.01,k));q.g.rotation.set(-.22,L(.6,0,eo(cl((t-.35)/.7))),0);c.g.rotation.y=.5+t*.2;look(S.cam,add3(L3([0,20,46],[0,17,42],ss(0,D,t)),hh(t,.06)),[0,1.2,0]);};}
  // a straight line through the dots = the pattern
  if(id==='seedhi'||id==='gaps'){const gp=id==='gaps';S=studio({r:9,key:3.4,c1:'#2d5a8c',gy:.4});const G=graph(PTS,{w:7.6,h:8});G.g.position.y=1.8;S.scene.add(G.g);const fn=x=>.12+.74*x,a=G.curve(fn,STATE.good,.1);
   if(!gp){const hit=at('l03',1,.15,1.0),l1=label(S.scene,'PATTERN',V(-2.2,7.6,1.4),V(G.X(.62),G.Y(fn(.62))+1.8,.3),1.0);
@@ -72,7 +72,7 @@ export default async function(id,at){let S;const D=DUR[id];
   if(!ck){const sp=at('l06',0,.55,1.0),lr=at('l06',1,.1,2.6);
    S.anim=t=>{cubes.forEach((c,i)=>{const k=eo(cl((t-sp-i*.025)/.7));c.b.position.copy(c.start).lerp(c.end,k);c.b.position.y+=Math.sin(k*PI)*2.2;c.b.rotation.set(k*PI*.5+c.ph*.1,c.ph+t*.4*(1-k),0);
      if(!c.test){const w=cl((t-lr)/.3);c.m.emissiveIntensity=.3+w*(.5+.4*Math.sin(t*10+i));}});
-    [p1,p2].forEach((p,i)=>{const k=back(cl((t-sp-.6-i*.12)/.4));p.g.scale.setScalar(Math.max(.01,k));});bl.children[0].material.opacity=.13+cl((t-lr)/.3)*.08;
+    [p1,p2].forEach((p,i)=>{const k=eo(cl((t-sp-.6-i*.12)/.4));p.g.scale.setScalar(Math.max(.01,k));});bl.children[0].material.opacity=.13+cl((t-lr)/.3)*.08;
     look(S.cam,add3(L3([0,6,64],[0,5,60],ss(0,D,t)),hh(t,.06)),[.3,-4.6,0]);};}
   else{const c=chip('AI');c.g.scale.setScalar(.75);c.g.position.set(.4,3.2,-1.5);c.lid.visible=false;c.g.rotation.x=.55;S.scene.add(c.g);const go=at('l06',2,.35,.6),nv=at('l06',3,.3,2.0);
    const lb=label(S.scene,'KABHI NAHI DEKHA',V(3.2,7.6,1.6),V(3.9,-.4,.4),.9);const rg=shock(S.scene,[.4,3.5,-1.5],{color:STATE.work,r:5,flat:false});
@@ -88,7 +88,7 @@ export default async function(id,at){let S;const D=DUR[id];
  // RATTA MAARA lands on the chip
  if(id==='alert'){S=studio({r:10,key:2.3,dome:.7,c1:'#6a3a3f',c0:'#30161f',c2:'#12070b',gy:.4});const c=chip('AI');c.g.scale.setScalar(.92);S.scene.add(c.g);c.lid.visible=false;
   const hit=at('l07',1,.75,.9),q=tile('RATTA MAARA!',{h:1.45,color:0xd8322a});S.scene.add(q.g);const rg=shock(S.scene,[0,1.7,0],{color:0xff7a5a,r:11}),bu=burst(S.scene,[0,2.2,.6],{color:0xff9a70,power:15,n:130});
-  S.anim=t=>{const k=t-hit,e=ss(0,1,cl(t/hit))**2;q.g.position.set(0,L(13,2.6,e)+(k>0?Math.exp(-k*7)*Math.sin(k*26)*.35:0),2.4);q.g.rotation.set(L(-.9,-.28,e),L(.5,0,e),L(-.3,-.05,e));rg.set(k);bu.set(k);c.set(0,.35+(k>0?Math.exp(-k*2):0));c.g.position.y=k>0?-Math.exp(-k*8)*.5:0;c.g.rotation.y=.78;look(S.cam,add3(L3([0,19,44],[0,17.5,41],ss(0,D,t)),hh(t,.05),shake(k,.4)),[0,-.6,0]);};}
+  S.anim=t=>{const k=t-hit,e=ss(0,1,cl(t/hit))**2;q.g.position.set(0,L(13,2.6,e),2.4);q.g.rotation.set(L(-.9,-.28,e),L(.5,0,e),L(-.3,-.05,e));rg.set(k);bu.set(k);c.set(0,.35+(k>0?Math.exp(-k*2):0));c.g.position.y=k>0?-Math.exp(-k*8)*.5:0;c.g.rotation.y=.78;look(S.cam,add3(L3([0,19,44],[0,17.5,41],ss(0,D,t)),hh(t,.05),shake(k,.4)),[0,-.6,0]);};}
  // cure 1: more and varied data rains in, the straight line still fits
  if(id==='moredata'||id==='pattern'||id==='newtest'){const r=rng(21),MORE=[...Array(30)].map(()=>{const x=.04+r()*.92;return[x,cl(.12+.74*x+(r()-.5)*.22,.04,.96),[0x4aa3ff,0x9b7bff,0x2f9e63,0xffc13b][Math.floor(r()*4)]];});
   const NEWP=[[.30,.35],[.55,.52],[.78,.70]];S=studio({r:9,key:3.4,c1:'#2d5a8c',gy:.4});const all=id==='moredata'?[...PTS,...MORE]:id==='newtest'?[...PTS,...NEWP.map(p=>[p[0],p[1],0xff9a3c])]:PTS;const G=graph(all,{w:7.6,h:8});G.g.position.y=1.8;S.scene.add(G.g);const fn=x=>.12+.74*x,a=G.curve(fn,STATE.good,.1);
@@ -101,7 +101,7 @@ export default async function(id,at){let S;const D=DUR[id];
     G.g.rotation.y=L(.2,-.05,ss(0,D,t));look(S.cam,add3(L3([0,3,47],[0,2.6,43],ss(0,D,t)),hh(t,.06)),[0,.4,0]);};}}
  // cure 2: a smaller model (big network shrinks into a small one)
  if(id==='small'){S=studio({r:9,key:3.4,c1:'#2d5a8c',gy:.38});const big=net([5,7,7,7,3],{dx:2.3,dy:1.35}),sm=net([3,4,2],{dx:2.6,dy:1.6});big.g.position.y=sm.g.position.y=2;S.scene.add(big.g,sm.g);const tl=tile('CHHOTA MODEL',{h:.9,color:0x2f9e63});tl.g.position.set(0,7.6,1);S.scene.add(tl.g);
-  S.anim=t=>{const k=eo(cl((t-.15)/.45));big.g.scale.setScalar(Math.max(.01,1-k));big.g.visible=k<.99;sm.g.scale.setScalar(Math.max(.01,back(cl((t-.35)/.45))));sm.set((t*.9)%1.15);big.set((t*.9)%1.15,.6);tl.g.scale.setScalar(Math.max(.01,back(cl((t-.45)/.4))));look(S.cam,add3(L3([0,3.2,42],[0,2.8,39],ss(0,D,t)),hh(t,.07)),[0,.6,0]);};}
+  S.anim=t=>{const k=eo(cl((t-.15)/.45));big.g.scale.setScalar(Math.max(.01,1-k));big.g.visible=k<.99;sm.g.scale.setScalar(Math.max(.01,eo(cl((t-.35)/.45))));sm.set((t*.9)%1.15);big.set((t*.9)%1.15,.6);tl.g.scale.setScalar(Math.max(.01,eo(cl((t-.45)/.4))));look(S.cam,add3(L3([0,3.2,42],[0,2.8,39],ss(0,D,t)),hh(t,.07)),[0,.6,0]);};}
  // cure 3: stop training at the right moment (test error turns back up)
  if(id==='stop'){S=studio({r:9,key:3.4,c1:'#2d5a8c',gy:.4});const G=graph([],{w:7.6,h:7});G.g.position.y=1.9;S.scene.add(G.g);const tr=G.curve(x=>.86-.72*(1-Math.exp(-x*3.2)),STATE.calm,.085),te=G.curve(x=>.86-.6*(1-Math.exp(-x*3.6))+.62*Math.max(0,x-.42)**1.6,STATE.work,.085);
   const hit=at('l08',3,.45,1.4),x0=.42,pole=add(G.g,rbox(.14,7,.14,.04),mat({color:0xffffff,roughness:.4}),G.X(x0),0,.2),sg=tile('STOP',{h:1.0,color:0xd8322a});S.scene.add(sg.g);const l1=label(S.scene,'TEST',V(3.6,6.9,1.2),V(G.X(.9),G.Y(.62)+1.9,.3),.85),l2=label(S.scene,'TRAINING',V(3.4,-1.6,1.2),V(G.X(.9),G.Y(.17)+1.9,.3),.85),rg=shock(S.scene,[G.X(x0),G.Y(.38)+1.9,.4],{color:0xffffff,r:4,flat:false});

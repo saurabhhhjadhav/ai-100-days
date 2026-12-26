@@ -4,8 +4,8 @@ import {chip,tile} from './tech.js';
 import {shock,burst,shake,paper,STATE} from './fx.js';
 export const DUR={goboard:3.1,stones:2.9,score100:2.7,hundred:2.6,welcome:4.0,selfplay:4.8,inaam:2.6,rl:2.9,nojawab:2.7,world:3.8,maze:2.8,pit:4.5,try2:3.1,try3:2.3,path:2.3,hazaar:1.9,treasure:3.7,arm:2.4,games:1.7,chat:3.0,rate:3.3,loop:5.6,loop2:2.9,next:4.3,follow:1.8};
 const PI=Math.PI;
-const pop=(q,k)=>{q.g.visible=k>.01;q.g.scale.setScalar(Math.max(.01,back(cl(k))));};
-function slam(q,hit,t,y=2.6,z=2.4){const k=t-hit,e=ss(0,1,cl(t/Math.max(hit,.01)))**2;q.g.position.set(0,L(13,y,e)+(k>0?Math.exp(-k*7)*Math.sin(k*26)*.35:0),z);q.g.rotation.set(L(-.9,-.28,e),L(.5,0,e),L(-.3,-.05,e));return k;}
+const pop=(q,k)=>{q.g.visible=k>.01;q.g.scale.setScalar(Math.max(.01,eo(cl(k))));};
+function slam(q,hit,t,y=2.6,z=2.4){const k=t-hit,e=ss(0,1,cl(t/Math.max(hit,.01)))**2;q.g.position.set(0,L(13,y,e),z);q.g.rotation.set(L(-.9,-.28,e),L(.5,0,e),L(-.3,-.05,e));return k;}
 // ---- Go board that plays against itself ----
 const r9=rng(9),MOVES=[...Array(90)].map((_,i)=>[Math.floor(r9()*19),Math.floor(r9()*19),i%2]);
 function goBoard(S){const g=new THREE.Group();S.scene.add(g);const P=paper((x,w,h)=>{x.fillStyle='#d8ab62';x.fillRect(0,0,w,h);for(let i=0;i<90;i++){x.fillStyle=`rgba(120,70,20,${.04+.05*Math.sin(i)})`;x.fillRect(0,i*h/90,w,h/180);}x.strokeStyle='#3b2410';x.lineWidth=4;const m=w*.06,s=(w-2*m)/18;for(let i=0;i<19;i++){x.beginPath();x.moveTo(m+i*s,m);x.lineTo(m+i*s,h-m);x.stroke();x.beginPath();x.moveTo(m,m+i*s);x.lineTo(w-m,m+i*s);x.stroke();}x.fillStyle='#3b2410';for(const a of[3,9,15])for(const b of[3,9,15]){x.beginPath();x.arc(m+a*s,m+b*s,9,0,7);x.fill();}},8.4,8.4);g.add(P.g);
@@ -35,7 +35,7 @@ export default async function(id,at){let S;const D=DUR[id];
   S.anim=t=>{pop(d3,(t-hd)/.35);d3.g.position.set(0,id==='hundred'?6.4:3.0,1);const k=id==='hundred'?slam(sc,hs,t,2.4):-1;sc.g.visible=id==='hundred';a.g.position.set(-2.6,-1.0,2);b.g.position.set(2.2,-1.0,2);pop(a,id==='hundred'?(t-hs-.15)/.3:0);pop(b,id==='hundred'?(t-hs-.3)/.3:0);rg.set(k);bu.set(k);
    look(S.cam,add3(L3([0,3.0,38],[0,2.6,35],ss(0,D,t)),hh(t,.05),shake(k,.25)),[0,1.8,0]);};}
  if(id==='welcome'){S=studio({r:10,key:2.4,dome:.7,c1:'#3f74a8',c0:'#1a3352',c2:'#0a1424',gy:.4});const c=chip('AI');c.g.scale.setScalar(.92);S.scene.add(c.g);const q=tile('DAY 10',{h:1.6,color:0xffc21f,ink:'#1b2230'});S.scene.add(q.g);
-  S.anim=t=>{c.set(ss(.1,.9,t)*.9,.6+.3*Math.sin(t*7));const k=back(cl((t-.35)/.5));q.g.position.set(0,L(.6,4.6,eo(cl((t-.35)/.6))),1.2);q.g.scale.setScalar(Math.max(.01,k));q.g.rotation.set(-.22,L(.6,0,eo(cl((t-.35)/.7))),0);c.g.rotation.y=.5+t*.2;look(S.cam,add3(L3([0,20,46],[0,17,42],ss(0,D,t)),hh(t,.06)),[0,1.2,0]);};}
+  S.anim=t=>{c.set(ss(.1,.9,t)*.9,.6+.3*Math.sin(t*7));const k=eo(cl((t-.35)/.5));q.g.position.set(0,L(.6,4.6,eo(cl((t-.35)/.6))),1.2);q.g.scale.setScalar(Math.max(.01,k));q.g.rotation.set(-.22,L(.6,0,eo(cl((t-.35)/.7))),0);c.g.rotation.y=.5+t*.2;look(S.cam,add3(L3([0,20,46],[0,17,42],ss(0,D,t)),hh(t,.06)),[0,1.2,0]);};}
  // millions of games against itself: the game counter runs
  if(id==='selfplay'){S=studio({r:10,key:3.2,c1:'#2d5a8c',gy:.4});const B=goBoard(S);B.g.scale.setScalar(.82);B.g.position.y=-1;const N=['10','1,000','1,00,000','10,00,000'].map(n=>{const q=tile(n+' GAMES',{h:1.1,color:0x7a4fd0});q.g.position.set(0,5.2,.6);S.scene.add(q.g);return q;});const h=at('l02',1,.1,1.0);
   S.anim=t=>{const k=t-h,ph=Math.floor(cl(k/2.2)*3.99);B.set(((t*30)%95));N.forEach((q,i)=>{q.g.visible=(k<0?i==0:i==ph);q.g.scale.setScalar(1+(k>0&&i==ph?Math.exp(-((k%(2.2/4)))*9)*.15:0));});B.g.rotation.z=Math.sin(t*1.3)*.08;look(S.cam,add3(L3([0,15,40],[0,14,37],ss(0,D,t)),hh(t,.05)),[0,.6,0]);};}
@@ -86,9 +86,9 @@ export default async function(id,at){let S;const D=DUR[id];
   const tl=[['ROBOTS',0x2f6fd6],['GAMES',0x7a4fd0],['CHATGPT',0x2f9e63]].map(([w,c],i)=>{const q=tile(w,{h:.85,color:c});q.g.position.set(X[i],3.2,0);S.scene.add(q.g);return q;});
   const show=[id==='arm'?at('l07',0,.3,.2):-9,id==='games'?at('l07',1,.1,.1):id==='arm'?99:-9,id==='chat'?at('l07',2,.3,.3):(id==='rate'?-9:99)],hr=id==='rate'?at('l07',3,.45,.8):99;
   S.anim=t=>{const vis=i=>t-show[i];[ [arm,cube,tl[0]], [B,tl[1]], [card,tl[2]] ];
-   const a0=cl(vis(0)/.4);arm.scale.setScalar(Math.max(.01,back(a0)));cube.visible=a0>0;s1.rotation.z=-.5+Math.sin(t*2.2)*.45;s2.rotation.z=-.9+Math.sin(t*2.2+1)*.5;pop(tl[0],vis(0)/.35);
-   const a1=cl(vis(1)/.4);B.g.visible=a1>0;B.g.scale.setScalar(.36*Math.max(.01,back(a1)));B.set(20+t*10);pop(tl[1],vis(1)/.35);
-   const a2=cl(vis(2)/.4);card.g.visible=a2>0;card.g.scale.setScalar(Math.max(.01,back(a2)));pop(tl[2],vis(2)/.35);ST.forEach((s,i)=>{const k=cl((t-hr-i*.12)/.25);s.visible=a2>0;s.material.color.set(k>0?0xffc21f:0x55606e);s.scale.setScalar(Math.max(.01,a2)*(1+(k>0&&k<1?.4*(1-k):0)));s.rotation.y=t*1.5+i;});
+   const a0=cl(vis(0)/.4);arm.scale.setScalar(Math.max(.01,eo(a0)));cube.visible=a0>0;s1.rotation.z=-.5+Math.sin(t*2.2)*.45;s2.rotation.z=-.9+Math.sin(t*2.2+1)*.5;pop(tl[0],vis(0)/.35);
+   const a1=cl(vis(1)/.4);B.g.visible=a1>0;B.g.scale.setScalar(.36*Math.max(.01,eo(a1)));B.set(20+t*10);pop(tl[1],vis(1)/.35);
+   const a2=cl(vis(2)/.4);card.g.visible=a2>0;card.g.scale.setScalar(Math.max(.01,eo(a2)));pop(tl[2],vis(2)/.35);ST.forEach((s,i)=>{const k=cl((t-hr-i*.12)/.25);s.visible=a2>0;s.material.color.set(k>0?0xffc21f:0x55606e);s.scale.setScalar(Math.max(.01,a2)*(1+(k>0&&k<1?.4*(1-k):0)));s.rotation.y=t*1.5+i;});
    ped.forEach((p,i)=>p.visible=true);const x=id==='rate'?X[2]*.7:id==='chat'?X[2]*.2:0,z=id==='rate'?30:44;look(S.cam,add3(L3([x,4,z+3],[x,3.4,z],ss(0,D,t)),hh(t,.06)),[x,-1,0]);};}
  // try, see the score, get better: a loop
  if(id==='loop'||id==='loop2'){S=studio({r:10,key:3.2,c1:'#2d5a8c',gy:.4});const R=4.2,ring=add(S.scene,new THREE.TorusGeometry(R,.09,12,140),mat({color:0x7fb4ff,emissive:0x2a6ad6,emissiveIntensity:.4,roughness:.3}),0,1.8,0);

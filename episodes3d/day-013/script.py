@@ -72,4 +72,4 @@ SHOTS=dict(
 BRAND=dict(top='100 DAYS',bottom='AI CHALLENGE',button='+ FOLLOW',bottomSize=112,badge='DAY 13 / 100')
 COLORS={};LOW=[];COUNTERS=[];TITLES=[]
 MUSIC=dict(build='l02',step2='l04',tension='l03',hit=('saza',.4))
-FLY=True
+FLY=False
