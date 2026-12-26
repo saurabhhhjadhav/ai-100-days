@@ -75,14 +75,14 @@ def render(k, n):
     job = json.load(open(BUILD3D / 'job.json'))
     mine = shares(n)[k]
     log(f'machine {k + 1} of {n}: {", ".join(mine)}')
-    if mine: run(P, 'make.py', 'render', *mine, *(['--draft'] if job['test'] else []), '--workers', max(2, min(4, os.cpu_count() or 2)))
+    if mine: run(P, 'make.py', 'render', *mine, '--workers', max(2, min(4, os.cpu_count() or 2)))
 
 
 def finish(day, duration, renders):
     """Cut the rendered shots into the final video. Returns (video, thumbnail or None, sheet)."""
     link_modules()
     job = json.load(open(BUILD3D / 'job.json')); test = job['test']
-    run(P, 'make.py', 'cut', *(['--draft'] if test else []))
+    run(P, 'make.py', 'cut')
     run(P, 'make.py', 'sheet')
     T = json.load(open(BUILD3D / 'timeline.json'))
     vid = BUILD3D / 'video.mp4'; vd = duration(vid)

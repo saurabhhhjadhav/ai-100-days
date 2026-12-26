@@ -18,7 +18,7 @@ on:
         type: boolean
         default: true
       test:
-        description: '3D check only: no voice, no ElevenLabs credits, small draft, never uploads'
+        description: '3D dress rehearsal: no voice, no ElevenLabs credits, full-quality render, never uploads'
         type: boolean
         default: false
 
