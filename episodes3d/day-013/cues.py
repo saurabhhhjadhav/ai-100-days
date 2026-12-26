@@ -1,0 +1,17 @@
+T_=lambda l,c,p=0:C(l,c)+(C(l,c,'b')-C(l,c))*p
+t=q('house');s(bb+'medium',.05,.9);s('data/data-bar-grow',t+.3,.5);h=T_('l00',0,.7);s('data/data-number-land',h,.6)
+h=T_('l00',1,.5);s('data/data-bar-grow',h,.55,.3);s('data/data-number-land',h+.3,.6,.3);h=T_('l00',2,.3);s(im+'deep-firm',h,.8);s(bb+'medium',h,.5)
+t=q('welcome');s(wh+'medium-soft',t+.1,.5);s(me+'slider-heavy',t+.2,.35,lp=3200);s(pop+'large-in',t+.55,.55);s(im+'medium-soft',t+.9,.5)
+t=q('meter');s(me+'slider-heavy',t+.2,.4,lp=3000);h=T_('l02',1,.4);s(wh+'fast-medium',h-.14,.7);s('cinematic-hits/cinematic-slam-big',h,1.0,lp=4000);s(bb+'strong',h,.8)
+t=q('formula');s(wh+'medium-soft',t+.3,.4,-.4);s(wh+'medium-soft',t+.6,.4,-.4);s(me+'lock-heavy',t+1.2,.5);s(wh+'medium-medium',t+1.6,.45,.4);h=T_('l02',3,.2);s(pop+'large-in',h,.5)
+t=q('square');s('data/data-bar-grow',t+.2,.5);s('data/data-bar-grow',t+1.3,.5,rate=.8);h=T_('l03',0,.6);s(pop+'medium-in',h,.45)
+h=T_('l03',1,.2);s(pop+'medium-in',h,.45,-.4);h=T_('l03',2,.5);s(wh+'fast-medium',h-.14,.7);s('cinematic-hits/cinematic-slam-big',h,1.0,lp=4000);s(bb+'strong',h,.8)
+h=T_('l03',3,.4);s(pop+'small-in',h,.45,.4);h=T_('l03',4,.4);s(pop+'small-in',h,.45,.4);h=T_('l03',5,.5);s(im+'deep-firm',h,.9);s(bb+'strong',h,.6)
+t=q('graph');[s(pop+'small-in',t+i*.05,.25,(-1)**i*.3) for i in range(8)];h=T_('l04',1,.1);s(wh+'medium-soft',h,.45);h=T_('l04',2,.3);[s(pop+'small-in',h+i*.05,.3,(-1)**i*.3,rate=1.3) for i in range(8)]
+h=T_('l05',0,.5);s(wh+'fast-medium',h-.14,.7);s(im+'deep-firm',h,.9);t=q('avg2');s(wh+'slow-medium',t+.2,.5);s(pop+'large-in',t+1.0,.55)
+t=q('train');[s('interface/click-mouse-soft',t+.3+k*.6,.35) for k in range(6)];s(wh+'slow-soft',t+.3,.4)
+h=T_('l07',0,.6);s(pop+'large-in',h,.5);h=T_('l07',1,.6);s(pop+'medium-in',h,.45,-.4);h=T_('l07',2,.7);s(pop+'medium-in',h,.45,.4);s('data/data-bar-grow',T_('l07',2,0)+.3,.45,.4)
+h=T_('l08',0,.3);s(pop+'large-in',h,.5);[s(pop+'small-in',h+.3+i*.12,.35,(i-1)*.4) for i in range(3)];h=T_('l08',1,.6);s(im+'medium-soft',h,.6);s(pop+'medium-in',h+.1,.45,.4)
+h=T_('l09',0,.5);s(pop+'large-in',h,.5);h=T_('l09',1,.5);s(me+'slider-heavy',h-.1,.4,lp=3000);s(pop+'large-in',h,.5)
+t=q('next');s(wh+'medium-soft',t,.4);h=T_('end',0,.5);s(pop+'large-in',h,.5);h=T_('end',1,.4);s(pop+'medium-in',h,.45,-.4);h=T_('end',1,.85);s(pop+'large-in',h,.5)
+t=q('follow');s(wh+'medium-soft',t,.4);s(pop+'large-in',t+.4,.45)

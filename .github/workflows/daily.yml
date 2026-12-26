@@ -25,22 +25,28 @@ on:
 permissions:
   contents: write
 
+env:
+  ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+  ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+  ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL || 'eleven_multilingual_v2' }}
+  GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+  GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+  GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+  DRIVE_FOLDER_NAME: ${{ vars.DRIVE_FOLDER_NAME || 'AI Series - Ready to post' }}
+  SHARDS: 4
+
 concurrency:
   group: daily-short
   cancel-in-progress: false
 
 jobs:
-  make:
+  # 1) voice + timing. A 2D day (or a failed 3D prep) is made and posted right here.
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
-    env:
-      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-      ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL || 'eleven_multilingual_v2' }}
-      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-      DRIVE_FOLDER_NAME: ${{ vars.DRIVE_FOLDER_NAME || 'AI Series - Ready to post' }}
+    timeout-minutes: 60
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+      mode: ${{ steps.make.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
       - name: Already posted today? (scheduled runs only)
@@ -70,36 +76,126 @@ jobs:
       - uses: actions/setup-python@v5
         if: steps.guard.outputs.skip != 'true'
         with: { python-version: '3.11', cache: 'pip' }
-      - name: Install ffmpeg + Python packages
+      - name: Install ffmpeg, Python packages and the 3D engine
         if: steps.guard.outputs.skip != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt
-      - name: Set up the 3D engine (three.js, Chrome, sound effects)
-        if: steps.guard.outputs.skip != 'true'
-        run: |
-          pip install -q numpy scipy soundfile opencv-python-headless
+          pip install -q -r requirements.txt numpy scipy soundfile opencv-python-headless
           bash engine3d/setup.sh --no-voice
-      - name: Make the video
+      - name: Voice and timing (or the whole 2D video)
+        id: make
         if: steps.guard.outputs.skip != 'true'
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.day }}" ]; then ARGS="$ARGS --day ${{ github.event.inputs.day }}"; fi
           if [ "${{ github.event.inputs.upload }}" = "false" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ github.event.inputs.test }}" = "true" ]; then ARGS="$ARGS --test"; fi
-          python pipeline/run_day.py $ARGS
+          python pipeline/run_day.py --stage prep $ARGS
+      - name: Hand the 3D project to the render machines
+        if: steps.make.outputs.mode == '3d'
+        run: rm -f build3d/node_modules
+      - uses: actions/upload-artifact@v4
+        if: steps.make.outputs.mode == '3d'
+        with:
+          name: build3d-${{ github.run_id }}
+          path: build3d/
+          retention-days: 2
+          include-hidden-files: true
       - name: Keep the video + contact sheet (14 days)
         if: always() && steps.guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: renders-${{ github.run_number }}
+          name: renders-${{ github.run_number }}-${{ github.job }}
           path: renders/
           retention-days: 14
           if-no-files-found: ignore
       - name: Save progress
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && steps.make.outputs.mode != '3d'
         run: |
           git config user.name "ai-100-days bot"
           git config user.email "actions@users.noreply.github.com"
           git add state/progress.json
-          git diff --cached --quiet || (git commit -m "Posted day $(python -c "import json;print(json.load(open('state/progress.json'))['next_day']-1)")" && git push)
+          git diff --cached --quiet || (git commit -m "Posted day $(python -c "import json;print(json.load(open('state/progress.json'))['next_day']-1)")" && (git push || (git pull --rebase && git push)))
+
+  # 2) 3D days: four machines render a share of the shots each
+  render:
+    needs: prep
+    if: needs.prep.outputs.mode == '3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { k: [0, 1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: 'pip' }
+      - name: Install ffmpeg, Python packages and the 3D engine
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt numpy scipy soundfile opencv-python-headless
+          bash engine3d/setup.sh --no-voice
+      - uses: actions/download-artifact@v4
+        with:
+          name: build3d-${{ github.run_id }}
+          path: build3d/
+      - name: Render my share of the shots
+        run: |
+          python pipeline/run_3d.py render ${{ matrix.k }} $SHARDS
+          mkdir -p segout && echo "machine ${{ matrix.k }}" > segout/info-${{ matrix.k }}.txt
+          for d in seg seg_draft; do [ -d build3d/$d ] && cp -r build3d/$d segout/; done; ls -R segout | head -50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ github.run_id }}-${{ matrix.k }}
+          path: segout/
+          retention-days: 2
+
+  # 3) join everything, upload, save progress (falls back to the 2D video if the 3D render failed)
+  finish:
+    needs: [prep, render]
+    if: always() && needs.prep.outputs.mode == '3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: 'pip' }
+      - name: Install ffmpeg, Python packages and the 3D engine
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt numpy scipy soundfile opencv-python-headless
+          bash engine3d/setup.sh --no-voice
+      - uses: actions/download-artifact@v4
+        with:
+          name: build3d-${{ github.run_id }}
+          path: build3d/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-${{ github.run_id }}-*
+          path: build3d/
+          merge-multiple: true
+      - name: Join, upload, post
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.day }}" ]; then ARGS="$ARGS --day ${{ github.event.inputs.day }}"; fi
+          if [ "${{ github.event.inputs.upload }}" = "false" ]; then ARGS="$ARGS --no-upload"; fi
+          if [ "${{ github.event.inputs.test }}" = "true" ]; then ARGS="$ARGS --test"; fi
+          python pipeline/run_day.py --stage finish $ARGS
+      - name: Keep the video + contact sheet (14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renders-${{ github.run_number }}-${{ github.job }}
+          path: renders/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Save progress
+        run: |
+          git config user.name "ai-100-days bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/progress.json
+          git diff --cached --quiet || (git commit -m "Posted day $(python -c "import json;print(json.load(open('state/progress.json'))['next_day']-1)")" && (git push || (git pull --rebase && git push)))

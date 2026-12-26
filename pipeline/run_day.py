@@ -251,9 +251,12 @@ def main():
     ap.add_argument('--no-upload', action='store_true'); ap.add_argument('--draft', action='store_true')
     ap.add_argument('--test', action='store_true', help='3D check: no voice, no credits, small draft, no upload')
     ap.add_argument('--no3d', action='store_true', help='make the old 2D video even if a 3D episode exists')
+    ap.add_argument('--stage', choices=['all', 'prep', 'finish'], default='all', help='prep/finish = the split GitHub run (render machines in between)')
     a = ap.parse_args()
     state = json.loads(STATE.read_text()) if STATE.exists() else {'next_day': 1, 'log': []}
     day = a.day or state['next_day']
+    if a.stage == 'finish':
+        job = json.loads((ROOT / 'build3d' / 'job.json').read_text()); day = job['day']; a.test = a.test or job['test']
     epf = ROOT / 'episodes' / f'day-{day:03d}.json'
     if not epf.exists(): raise SystemExit(f'No episode file for day {day}: {epf.name}. Add it (or the series is finished).')
     ep = add_welcome(json.loads(epf.read_text())); validate(ep)
@@ -267,17 +270,34 @@ def main():
     log(f'day {day}: {ep.get("topic")}')
 
     out = thumb = None
-    from run_3d import folder as folder3d, build as build3d
-    if folder3d(day).exists() and not a.no3d:
-        log('3D episode found: episodes3d/' + folder3d(day).name)
-        try:
-            out, thumb, _ = build3d(day, elevenlabs, duration, RENDERS, test=a.test or a.estimate,
-                                    speed=float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.15'))))
+    import run_3d
+    has3d = run_3d.folder(day).exists() and not a.no3d
+    if a.test and not has3d: raise SystemExit(f'--test needs a 3D episode in episodes3d/day-{day:03d}')
+    speed3d = float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.15')))
+    def gh_out(k, v):
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'{k}={v}\n')
+    if a.stage == 'prep':
+        mode = '2d'
+        if has3d:
+            log('3D episode found: episodes3d/' + run_3d.folder(day).name)
+            try: run_3d.prep(day, elevenlabs, duration, test=a.test or a.estimate, speed=speed3d); mode = '3d'
+            except Exception as ex:
+                if a.test: raise
+                log('3D prep failed, making the 2D video instead:', ex)
+        gh_out('mode', mode)
+        if mode == '3d': log('3D voice and timing ready; the render machines take over'); return
+    elif a.stage == 'finish':
+        try: out, thumb, _ = run_3d.finish(day, duration, RENDERS)
         except Exception as ex:
             if a.test: raise
             log('3D video failed, making the 2D video instead:', ex)
-    elif a.test:
-        raise SystemExit(f'--test needs a 3D episode in episodes3d/day-{day:03d}')
+    elif has3d:
+        log('3D episode found: episodes3d/' + run_3d.folder(day).name)
+        try: out, thumb, _ = run_3d.build(day, elevenlabs, duration, RENDERS, test=a.test or a.estimate, speed=speed3d)
+        except Exception as ex:
+            if a.test: raise
+            log('3D video failed, making the 2D video instead:', ex)
     if out is None:
         out, thumb = make_2d(ep, day, a)
 
