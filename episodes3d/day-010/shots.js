@@ -100,6 +100,6 @@ export default async function(id,at){let S;const D=DUR[id];
  // tomorrow: what is a model? a file? a brain?
  if(id==='next'){S=studio({r:10,key:2.4,dome:.7,c1:'#3f74a8',c0:'#1a3352',c2:'#0a1424',gy:.4});const c=chip('AI');c.g.scale.setScalar(.85);S.scene.add(c.g);const q0=tile('MODEL?',{h:1.3,color:0x2f6fd6}),q1=tile('FILE?',{h:1.1,color:0x7a4fd0}),q2=tile('DIMAAG?',{h:1.1,color:0xd9822b});S.scene.add(q0.g,q1.g,q2.g);
   const h1=at('end',1,.1,1.6),h2=at('end',2,.1,2.6);
-  S.anim=t=>{c.set(.9,.55+.35*Math.sin(t*6));c.g.rotation.y=.5+t*.2;q0.g.position.set(0,5.4,1);q1.g.position.set(-2.7,3.2,4.2);q2.g.position.set(2.7,3.2,4.2);pop(q0,(t-.15)/.35);pop(q1,(t-h1)/.3);pop(q2,(t-h2)/.3);look(S.cam,add3(L3([0,18,46],[0,16,42],ss(0,D,t)),hh(t,.06)),[0,1.6,0]);};}
+  S.anim=t=>{c.set(.9,.55+.35*Math.sin(t*6));c.g.rotation.y=.5+t*.2;q0.g.position.set(0,3.6,4.6);q1.g.position.set(-2.6,1.6,6.2);q2.g.position.set(2.6,1.6,6.2);pop(q0,(t-.15)/.35);pop(q1,(t-h1)/.3);pop(q2,(t-h2)/.3);look(S.cam,add3(L3([0,18,46],[0,16,42],ss(0,D,t)),hh(t,.06)),[0,1.6,0]);};}
  if(id==='follow'){S=studio({r:10,key:2.4,dome:.7,c1:'#2b4a6a',c0:'#14243a',gy:.62});const c=chip('AI');c.g.scale.setScalar(.8);c.g.position.y=-3;S.scene.add(c.g);S.anim=t=>{c.set(.85,.6+.3*Math.sin(t*7));c.g.rotation.y=.4+t*.3;look(S.cam,add3([0,16,44],hh(t,.06)),[0,-1.6,0]);};}
  S.dur=D;return S;}

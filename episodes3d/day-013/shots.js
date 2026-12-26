@@ -13,7 +13,7 @@ export default async function(id,at){let S;const D=DUR[id];
  if(id==='welcome')return welcomeShot(13)(id);
  if(id==='follow')return followShot();
  if(id==='next')return nextShot(D,[['LOSS NEECHE?',C.red,at('end',0,.5,1.0)]]);
- if(id==='pahaad'||id==='gd')return nextShot(D,[['LOSS NEECHE?',C.red,-9],['PAHAAD',C.purple,id==='pahaad'?at('end',1,.4,1.4):-9],['GRADIENT DESCENT',C.yellow,id==='gd'?at('end',1,.85,1.4):99,[0,7.2,1]]]);
+ if(id==='pahaad'||id==='gd')return nextShot(D,[['LOSS NEECHE?',C.red,-9],['PAHAAD',C.purple,id==='pahaad'?at('end',1,.4,1.4):-9],['GRADIENT DESCENT',C.yellow,id==='gd'?at('end',1,.85,1.4):99,[0,5.6,5.4]]]);
  // AI says 50 lakh, the real price is 80 lakh: how wrong?
  if(id==='house'||id==='asli'||id==='gap'){S=studio(ST.wide);const H=house(S,-1.4);const b1=new THREE.Group(),b2=new THREE.Group();S.scene.add(b1,b2);b1.position.set(3.2,-1.2,0);b2.position.set(5.0,-1.2,0);const m1=add(b1,rbox(1.4,1,1.4,.1),mat({color:C.blue,clearcoat:1,emissive:C.blue,emissiveIntensity:.3}),0,0,0),m2=add(b2,rbox(1.4,1,1.4,.1),mat({color:C.green,clearcoat:1,emissive:C.green,emissiveIntensity:.3}),0,0,0);
   const t1=word(S,'AI: 50 LAKH',C.blue,[3.2,4.6,1],id==='house'?at('l00',0,.7,1.4):-9,{h:.75}),t2=word(S,'ASLI: 80 LAKH',C.green,[5.0,7.6,1],id==='asli'?at('l00',1,.5,.8):(id==='gap'?-9:99),{h:.75});const gp=add(S.scene,rbox(1.5,1,1.5,.1),mat({color:C.red,emissive:C.red,emissiveIntensity:.6,transparent:true,opacity:.85}),3.2,0,0);const gw=word(S,'30 LAKH GALAT',C.red,[3.6,10.2,1.6],id==='gap'?at('l00',2,.3,.3):99,{h:.75});

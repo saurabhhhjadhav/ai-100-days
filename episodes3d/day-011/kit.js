@@ -20,7 +20,7 @@ export function welcomeShot(day){return id=>{const S=studio(ST.chip),D=4.2;const
  S.anim=t=>{c.set(ss(.1,.9,t)*.9,.6+.3*Math.sin(t*7));const k=back(cl((t-.35)/.5));q.g.position.set(0,L(.6,4.6,eo(cl((t-.35)/.6))),1.2);q.g.scale.setScalar(Math.max(.01,k));q.g.rotation.set(-.22,L(.6,0,eo(cl((t-.35)/.7))),0);c.g.rotation.y=.5+t*.2;look(S.cam,add3(L3([0,20,46],[0,17,42],ss(0,D,t)),hh(t,.06)),[0,1.2,0]);};S.dur=D;return S;};}
 export function followShot(){const S=studio(ST.out),D=1.9;const c=chip('AI');c.g.scale.setScalar(.8);c.g.position.y=-3;S.scene.add(c.g);S.anim=t=>{c.set(.85,.6+.3*Math.sin(t*7));c.g.rotation.y=.4+t*.3;look(S.cam,add3([0,16,44],hh(t,.06)),[0,-1.6,0]);};S.dur=D;return S;}
 // "tomorrow" shot: chip working, question tiles pop on given times
-export function nextShot(D,tiles){const S=studio(ST.chip);const c=chip('AI');c.g.scale.setScalar(.85);S.scene.add(c.g);const P=[[0,5.4,1],[-2.7,3.2,4.2],[2.7,3.2,4.2]];const W=tiles.map(([w,col,h],i)=>word(S,w,col,P[i],h,{h:i?1.1:1.3}));
+export function nextShot(D,tiles){const S=studio(ST.chip);const c=chip('AI');c.g.scale.setScalar(.85);S.scene.add(c.g);const P=[[0,3.6,4.6],[-2.6,1.6,6.2],[2.6,1.6,6.2]];const W=tiles.map(([w,col,h,pos],i)=>word(S,w,col,pos||P[i],h,{h:i?1.1:1.3}));
  S.anim=t=>{c.set(.9,.55+.35*Math.sin(t*6));c.g.rotation.y=.5+t*.2;W.forEach(w=>w.set(t));look(S.cam,add3(L3([0,18,46],[0,16,42],ss(0,D,t)),hh(t,.06)),[0,1.6,0]);};S.dur=D;return S;}
 // small glowing cubes that fly from a to b (data, numbers, inputs)
 export function packets(S,n,col,size=.5){const m=mat({color:col,roughness:.2,clearcoat:1,emissive:col,emissiveIntensity:.35});const B=[...Array(n)].map(()=>add(S.scene,rbox(size,size,size,size*.22),m,0,0,0));
