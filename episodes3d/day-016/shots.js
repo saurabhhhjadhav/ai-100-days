@@ -1,5 +1,7 @@
 // Day 16, overfitting: every line is one real object doing one thing. Hero = the AI chip and its light.
-import {V,cl,ss,L,L3,eo,back,look,hh,add3,studio,label,ray,sparks,glow,glass,add,rod,rbox,cyl,lathe,mat,M,rng,canvas,THREE,seeThrough,inst} from './parts.js';
+import {V,cl,ss,L,L3,eo,back,look as look0,hh,add3,studio,label,ray,sparks,glow,glass,add,rod,rbox,cyl,lathe,mat,M,rng,canvas,THREE,seeThrough,inst} from './parts.js';
+// wide view: every camera sits 1.35x further back from what it looks at
+const ZOOM=1.35,look=(c,p,t,r)=>look0(c,p.map((v,i)=>t[i]+(v-t[i])*ZOOM),t,r);
 import {chip,net,tile,graph,through,halo} from './tech.js';
 import {shock,burst,shake,paper,answer,stamp,glassBox,STATE} from './fx.js';
 export const DUR={dimaag:3.6,mock:1.4,exam:2.3,welcome:4.2,copy:2.7,aichip:2.3,naam:1.9,seedhi:3.8,gaps:2.6,coaster:4.0,zero:3.0,naya:4.9,noise:3.2,split:4.9,check:4.1,score:3.9,alert:3.0,moredata:3.4,small:1.3,stop:2.5,pattern:4.7,newtest:2.4,follow:2.6};

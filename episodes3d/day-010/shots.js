@@ -1,5 +1,7 @@
 // Day 10, reinforcement learning: a Go board that plays itself, then a ball that learns a maze by score.
-import {V,cl,ss,L,L3,eo,back,look,hh,add3,studio,glow,add,rod,rbox,cyl,mat,M,rng,canvas,THREE} from './parts.js';
+import {V,cl,ss,L,L3,eo,back,look as look0,hh,add3,studio,glow,add,rod,rbox,cyl,mat,M,rng,canvas,THREE} from './parts.js';
+// wide view: every camera sits 1.35x further back from what it looks at
+const ZOOM=1.35,look=(c,p,t,r)=>look0(c,p.map((v,i)=>t[i]+(v-t[i])*ZOOM),t,r);
 import {chip,tile} from './tech.js';
 import {shock,burst,shake,paper,STATE} from './fx.js';
 export const DUR={goboard:3.1,stones:2.9,score100:2.7,hundred:2.6,welcome:4.0,selfplay:4.8,inaam:2.6,rl:2.9,nojawab:2.7,world:3.8,maze:2.8,pit:4.5,try2:3.1,try3:2.3,path:2.3,hazaar:1.9,treasure:3.7,arm:2.4,games:1.7,chat:3.0,rate:3.3,loop:5.6,loop2:2.9,next:4.3,follow:1.8};

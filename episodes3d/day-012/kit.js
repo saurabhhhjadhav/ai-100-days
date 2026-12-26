@@ -1,5 +1,7 @@
 // Shared pieces for the 100 Days AI 3D episodes (copied into each episode folder).
-import {V,cl,ss,L,L3,eo,back,look,hh,add3,studio,glow,add,rod,rbox,cyl,mat,rng,canvas,label,THREE} from './parts.js';
+import {V,cl,ss,L,L3,eo,back,look as look0,hh,add3,studio,glow,add,rod,rbox,cyl,mat,rng,canvas,label,THREE} from './parts.js';
+// wide view: every camera sits 1.35x further back from what it looks at
+const ZOOM=1.35,look=(c,p,t,r)=>look0(c,p.map((v,i)=>t[i]+(v-t[i])*ZOOM),t,r);
 import {chip,net,tile,graph} from './tech.js';
 import {shock,burst,shake,paper,glassBox,STATE} from './fx.js';
 export const PI=Math.PI,C={blue:0x2f6fd6,purple:0x7a4fd0,green:0x2f9e63,red:0xd8322a,yellow:0xffc21f,orange:0xd9822b,grey:0x55606e,dark:0x1b2a44};
