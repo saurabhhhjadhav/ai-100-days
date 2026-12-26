@@ -1,5 +1,5 @@
 {
- "next_day": 8,
+ "next_day": 9,
  "log": [
   {
    "day": 1,
@@ -54,6 +54,12 @@
    "topic": "Data & Datasets",
    "at": "2026-12-25 05:25 UTC",
    "drive": "https://drive.google.com/file/d/1K1GEX5biDjlphGwJU-PALc-wimu4UXe4/view?usp=drivesdk"
+  },
+  {
+   "day": 8,
+   "topic": "Supervised Learning",
+   "at": "2026-12-26 05:13 UTC",
+   "drive": "https://drive.google.com/file/d/1x98LjL3_rSAcxuauiaWyIbO0QTSlSXPL/view?usp=drivesdk"
   }
  ]
 }
