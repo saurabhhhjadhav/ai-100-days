@@ -43,7 +43,9 @@ function bankCard(S){const g=new THREE.Group();S.scene.add(g);add(g,rbox(5.4,3.4
 function siren(S){const g=new THREE.Group();S.scene.add(g);add(g,cyl(1.6,.6,48,.1),mat({color:0x2b3442,metalness:.6,roughness:.3}),0,0,0);const dome=add(g,new THREE.SphereGeometry(1.3,48,24,0,PI*2,0,PI/2),mat({color:0xff3a2a,transparent:true,opacity:.85,emissive:0xff2a1a,emissiveIntensity:.8,roughness:.1,clearcoat:1}),0,.3,0);return{g,dome};}
 function trophy(S){const g=new THREE.Group();S.scene.add(g);add(g,lathe([[0,0],[1.6,0],[1.6,.5],[.6,.7],[.35,1.6],[.5,2.0],[1.7,2.6],[1.9,4.2],[1.75,4.2],[1.55,2.8],[.4,2.2],[0,2.2]],80,.02),mat({color:0xe2b437,metalness:1,roughness:.25}),0,0,0);
  [-1,1].forEach(s=>add(g,new THREE.TorusGeometry(.7,.13,12,40,PI),mat({color:0xe2b437,metalness:1,roughness:.25}),s*1.9,3.4,0,0,0,s*PI/2));return g;}
-const cam=(S,t,D,p0,p1,tg,sk)=>look(S.cam,add3(L3(p0,p1,ss(0,D,t)),hh(t,.05),sk||[0,0,0]),tg);
+// wide view: every camera sits 1.4x further back from what it looks at
+const ZOOM=1.4,far=(p,tg)=>p.map((v,i)=>tg[i]+(v-tg[i])*ZOOM);
+const cam=(S,t,D,p0,p1,tg,sk)=>look(S.cam,add3(L3(far(p0,tg),far(p1,tg),ss(0,D,t)),hh(t,.05),sk||[0,0,0]),tg);
 export default async function(id,at){let S;const D=DUR[id];
  // a stopwatch: three seconds to count the groups
  if(id==='stopwatch'){S=studio({r:10,key:3.2,c1:'#2d5a8c',gy:.4});const W=stopwatch(S);W.g.position.y=1.6;const T=['3','2','1'].map(n=>word(S,n,C.yellow,[0,1.6,1.2],{h:1.6}));
@@ -90,7 +92,7 @@ export default async function(id,at){let S;const D=DUR[id];
   S.anim=t=>{dots.forEach((d,i)=>{const k=id==='card'?up((t-.4-i*.07)/.5):1;d.s.visible=k>0;d.s.position.copy(Bc.position).lerp(d.p,k);});show(q,id==='card'?(t-1.2)/.3:1);const k=up((t-ho)/.6);odd.visible=k>0;odd.position.copy(V(14,8,0).lerp(OD,k));Bc.rotation.y=.35+Math.sin(t)*.1;
    cam(S,t,D,id==='card'?[0,3,34]:[2,3,34],id==='card'?[1,2.6,31]:[2.6,2.8,31],[1.0,.7,0]);};}
  // it fits no group: alarm, suspicion
- if(id==='shak'){S=studio({r:10,key:2.6,dome:.7,c1:'#6a3a3f',c0:'#30161f',c2:'#12070b',gy:.4});const Si=siren(S);Si.g.position.set(0,-1.2,0);const q=word(S,'SHAK!',C.red,[0,4.6,1],{h:1.5});const h=at('l07',2,.15,.25),rg=shock(S.scene,[0,0,0],{color:0xff6a5a,r:8});
+ if(id==='shak'){S=studio({r:10,key:2.6,dome:.7,c1:'#6a3a3f',c0:'#30161f',c2:'#12070b',gy:.4});const Si=siren(S);Si.g.position.set(0,.2,0);const q=word(S,'SHAK!',C.red,[0,4.6,1],{h:1.5});const h=at('l07',2,.15,.25),rg=shock(S.scene,[0,0,0],{color:0xff6a5a,r:8});
   S.anim=t=>{const k=t-h;show(q,k/.2);rg.set(k);Si.dome.material.emissiveIntensity=.4+(k>0?Math.abs(Math.sin(t*14))*1.6:0);Si.g.rotation.y=t*3;cam(S,t,D,[0,3.4,24],[0,3,22],[0,.6,0],shake(k,.2));};}
  // tomorrow: reward and punishment
  if(id==='trophy'||id==='inaam'){S=studio({r:10,key:2.6,dome:.7,c1:'#3f74a8',c0:'#1a3352',c2:'#0a1424',gy:.4});const Tr=trophy(S);Tr.position.set(id==='trophy'?0:-2.8,-2.2,0);const xm=new THREE.Group();xm.position.set(2.8,0,0);S.scene.add(xm);[1,-1].forEach(s=>add(xm,rbox(.7,4.2,.7,.2),mat({color:C.red,roughness:.3,clearcoat:1}),0,0,0,0,0,s*PI/4));
