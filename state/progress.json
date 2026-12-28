@@ -1,5 +1,5 @@
 {
- "next_day": 10,
+ "next_day": 11,
  "log": [
   {
    "day": 1,
@@ -66,6 +66,12 @@
    "topic": "Unsupervised Learning",
    "at": "2026-12-27 04:00 UTC",
    "drive": "https://drive.google.com/file/d/16W0hvOCkv1UolVQOv6ppEruZhQRGirQD/view?usp=drivesdk"
+  },
+  {
+   "day": 10,
+   "topic": "Reinforcement Learning",
+   "at": "2026-12-28 04:12 UTC",
+   "drive": "https://drive.google.com/file/d/1X6S5J7m2fbm7Yl2IVfH2X1iVlXt-rt7_/view?usp=drivesdk"
   }
  ]
 }
