@@ -1,5 +1,5 @@
 {
- "next_day": 12,
+ "next_day": 13,
  "log": [
   {
    "day": 1,
@@ -78,6 +78,12 @@
    "topic": "What is a Model?",
    "at": "2026-12-29 05:30 UTC",
    "drive": "https://drive.google.com/file/d/1mGbD2N-2AkMgyAT8dj0dRoMjtRO6JmRG/view?usp=drivesdk"
+  },
+  {
+   "day": 12,
+   "topic": "Parameters & Weights",
+   "at": "2026-12-30 04:12 UTC",
+   "drive": "https://drive.google.com/file/d/1Yj299lG7sDEf_ldgStpgGAoLcaVo2FcC/view?usp=drivesdk"
   }
  ]
 }
