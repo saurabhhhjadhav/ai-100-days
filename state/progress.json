@@ -1,5 +1,5 @@
 {
- "next_day": 13,
+ "next_day": 14,
  "log": [
   {
    "day": 1,
@@ -84,6 +84,12 @@
    "topic": "Parameters & Weights",
    "at": "2026-12-30 04:12 UTC",
    "drive": "https://drive.google.com/file/d/1Yj299lG7sDEf_ldgStpgGAoLcaVo2FcC/view?usp=drivesdk"
+  },
+  {
+   "day": 13,
+   "topic": "Loss Function",
+   "at": "2026-12-31 04:09 UTC",
+   "drive": "https://drive.google.com/file/d/1Z1piOy5Vb4rVGcOJQb_byQE6SFdoBMhv/view?usp=drivesdk"
   }
  ]
 }
