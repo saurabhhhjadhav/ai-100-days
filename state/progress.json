@@ -1,5 +1,5 @@
 {
- "next_day": 14,
+ "next_day": 15,
  "log": [
   {
    "day": 1,
@@ -90,6 +90,12 @@
    "topic": "Loss Function",
    "at": "2026-12-31 04:09 UTC",
    "drive": "https://drive.google.com/file/d/1Z1piOy5Vb4rVGcOJQb_byQE6SFdoBMhv/view?usp=drivesdk"
+  },
+  {
+   "day": 14,
+   "topic": "Gradient Descent",
+   "at": "2027-01-01 03:38 UTC",
+   "drive": "https://drive.google.com/file/d/1SQionb-uoGtpW_p78XBwOlwR_H3nlhxc/view?usp=drivesdk"
   }
  ]
 }
