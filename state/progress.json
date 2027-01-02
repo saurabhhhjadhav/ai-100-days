@@ -1,5 +1,5 @@
 {
- "next_day": 15,
+ "next_day": 16,
  "log": [
   {
    "day": 1,
@@ -96,6 +96,12 @@
    "topic": "Gradient Descent",
    "at": "2027-01-01 03:38 UTC",
    "drive": "https://drive.google.com/file/d/1SQionb-uoGtpW_p78XBwOlwR_H3nlhxc/view?usp=drivesdk"
+  },
+  {
+   "day": 15,
+   "topic": "Backpropagation",
+   "at": "2027-01-02 03:27 UTC",
+   "drive": "https://drive.google.com/file/d/1f3upunYxTdEYGGR5uQ1zIcdbB0TDHZoF/view?usp=drivesdk"
   }
  ]
 }
